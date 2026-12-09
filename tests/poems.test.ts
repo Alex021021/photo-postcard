@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest'
+import { POEMS, resolveSuggestion } from '../src/core/poems'
+
+describe('poem library', () => {
+  it('has Chinese, English, Korean, and Japanese for every entry', () => {
+    const ids = new Set<string>()
+    for (const poem of POEMS) {
+      expect(ids.has(poem.id)).toBe(false)
+      ids.add(poem.id)
+      for (const lang of ['zh', 'en', 'ko', 'ja'] as const) {
+        expect(poem.lines[lang].trim().length).toBeGreaterThan(0)
+      }
+      expect(poem.lines.zh).toMatch(/\p{Script=Han}/u)
+      expect(poem.lines.ko).toMatch(/\p{Script=Hangul}/u)
+      expect(poem.lines.ja).toMatch(/[\p{Script=Hiragana}\p{Script=Katakana}]/u)
+    }
+    expect(POEMS.length).toBeGreaterThanOrEqual(16)
+  })
+
+  it('replaces a wrong poet with the library poet and the library translations', () => {
+    const result = resolveSuggestion({
+      zh: '举头望明月，低头思故乡。',
+      en: 'wrong translation',
+      ko: '틀림',
+      ja: '違う',
+      author: '杜甫',
+      title: '春望',
+    })
+    expect(result.poemId).toBe('wang-yue-home')
+    expect(result.author).toBe('李白')
+    expect(result.title).toBe('静夜思')
+    expect(result.corrected).toBe(true)
+    expect(result.verified).toBe(true)
+    expect(result.lines.en).toContain('moon')
+    expect(result.lines.ko).toContain('달')
+  })
+
+  it('corrects a line that belongs to a different poet than the one named', () => {
+    const result = resolveSuggestion({
+      zh: '海内存知己，天涯若比邻',
+      en: '',
+      ko: '',
+      ja: '',
+      author: '李白',
+      title: '静夜思',
+    })
+    expect(result.poemId).toBe('hai-nei')
+    expect(result.author).toBe('王勃')
+    expect(result.corrected).toBe(true)
+  })
+
+  it('drops a library poet when the line is not that poem', () => {
+    const result = resolveSuggestion({
+      zh: '今天的风很轻',
+      en: 'The wind is light today.',
+      ko: '오늘 바람은 가볍다.',
+      ja: '今日の風は軽い。',
+      author: '李白',
+      title: '静夜思',
+    })
+    expect(result.poemId).toBeNull()
+    expect(result.author).toBe('')
+    expect(result.title).toBe('')
+    expect(result.attributionCleared).toBe(true)
+    expect(result.lines.zh).toBe('今天的风很轻')
+  })
+
+  it('keeps an unverified original phrase when the poet is not in the library', () => {
+    const result = resolveSuggestion({
+      zh: '今天的风很轻',
+      en: 'The wind is light today.',
+      ko: '오늘 바람은 가볍다.',
+      ja: '今日の風は軽い。',
+      author: '某诗人',
+      title: '无此篇',
+    })
+    expect(result.note).toBe('original')
+    expect(result.verified).toBe(false)
+    expect(result.author).toBe('某诗人')
+    expect(result.attributionCleared).toBe(false)
+  })
+})
