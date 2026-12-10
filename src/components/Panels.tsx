@@ -1,13 +1,15 @@
 import { useRef, useState } from 'react'
 import { POEMS, filterLibrary, type LibraryCategory } from '../core/poems'
 import { PRESET_GROUPS, type PresetGroupId } from '../core/presets'
-import { ADJUSTMENT_KEYS, ADJUSTMENT_RANGES, POEM_LANGS, type BorderSide, type PoemLang, type Writing } from '../core/types'
+import { langLabel, LANG_INFO } from '../core/langInfo'
+import { ADJUSTMENT_KEYS, ADJUSTMENT_RANGES, type BorderSide, type PoemLang, type Writing } from '../core/types'
 import { PresetThumb } from './PresetThumb'
 import { useEditor } from '../editor'
+import type { Copy } from '../i18n'
 import { FONT_CHOICES } from '../fonts'
 import { formatSlider, SliderField } from './SliderField'
 
-const SWATCHES = ['#ffffff', '#f6f1e7', '#241c17', '#a33b32', '#243044', '#3e5c4a']
+const SWATCHES = ['#ffffff', '#f6f1e7', '#241c17', '#a67c52', '#a33b32', '#243044']
 const SIDES: BorderSide[] = ['top', 'right', 'bottom', 'left']
 const GROUP_LABEL = {
   classic: 'groupClassic',
@@ -45,7 +47,6 @@ const SIDE_LABEL = {
 } as const
 
 const FONT_LABEL = { serif: 'fontSerif', sans: 'fontSans', brush: 'fontBrush' } as const
-const LANG_LABEL = { zh: 'langNameZh', en: 'langNameEn', ko: 'langNameKo', ja: 'langNameJa', fr: 'langNameFr' } as const
 const CATEGORY_LABEL = { all: 'categoryAll', poem: 'categoryPoem', film: 'categoryFilm', lyric: 'categoryLyric' } as const
 
 export function Panels() {
@@ -263,6 +264,33 @@ export function Panels() {
           ))}
         </div>
         <ColorRow label={c.borderColor} value={editor.borderColor} onChange={editor.setBorderColor} />
+        <p className="hint">{c.outerHint}</p>
+        <SliderField
+          label={c.outerWidth}
+          min={0}
+          max={240}
+          value={editor.outerBorders.top}
+          display={`${editor.outerBorders.top} px`}
+          onChange={editor.setOuterWidth}
+        />
+        <ColorRow label={c.outerColor} value={editor.outerColor} onChange={editor.setOuterColor} />
+      </section>
+
+      <section className="card" data-testid="writing-section">
+        <h2>{c.writing}</h2>
+        <div className="segmented">
+          {(['horizontal', 'vertical'] as const satisfies readonly Writing[]).map((item) => (
+            <button
+              key={item}
+              type="button"
+              data-testid={`writing-${item}`}
+              className={editor.writing === item ? 'chip active' : 'chip'}
+              onClick={() => editor.setWriting(item)}
+            >
+              {item === 'horizontal' ? c.writingHorizontal : c.writingVertical}
+            </button>
+          ))}
+        </div>
       </section>
 
       <section className="card">
@@ -285,14 +313,14 @@ export function Panels() {
           <button type="button" className={langFilter === 'all' ? 'chip active' : 'chip'} onClick={() => setLangFilter('all')}>
             {c.categoryAll}
           </button>
-          {POEM_LANGS.map((lang) => (
+          {LANG_INFO.map((lang) => (
             <button
-              key={lang}
+              key={lang.id}
               type="button"
-              className={langFilter === lang ? 'chip active' : 'chip'}
-              onClick={() => setLangFilter(lang)}
+              className={langFilter === lang.id ? 'chip active' : 'chip'}
+              onClick={() => setLangFilter(lang.id)}
             >
-              {c[LANG_LABEL[lang]]}
+              {langLabel(lang.id, editor.lang)}
             </button>
           ))}
         </div>
@@ -315,7 +343,7 @@ export function Panels() {
               <strong>{poem.lines.zh || poem.lines.en}</strong>
               <small>{poem.lines.en}</small>
               <em>
-                {c[CATEGORY_LABEL[poem.category ?? 'poem']]}
+                {categoryName(poem.category, c)}
                 {poem.authorZh ? ` · ${poem.speakerZh || poem.authorZh}` : ''}
                 {poem.titleZh ? ` · ${poem.titleZh}` : ''}
                 {poem.year ? ` · ${poem.year}` : ''}
@@ -324,22 +352,22 @@ export function Panels() {
           ))}
         </div>
         <div className="lang-switch">
-          {POEM_LANGS.map((lang) => (
-            <label key={lang} className="check">
+          {LANG_INFO.map((lang) => (
+            <label key={lang.id} className="check">
               <input
                 type="checkbox"
-                data-lang={lang}
-                checked={editor.langs.includes(lang)}
-                onChange={() => editor.toggleLang(lang)}
+                data-lang={lang.id}
+                checked={editor.langs.includes(lang.id)}
+                onChange={() => editor.toggleLang(lang.id)}
               />
-              {c[LANG_LABEL[lang]]}
+              {langLabel(lang.id, editor.lang)}
             </label>
           ))}
         </div>
         {editor.langs.map((lang) => (
           <label key={lang} className="field">
-            <span>{c[LANG_LABEL[lang]]}</span>
-            <textarea rows={2} value={editor.texts[lang]} onChange={(event) => editor.setText(lang, event.target.value)} />
+            <span>{langLabel(lang, editor.lang)}</span>
+            <textarea rows={2} value={editor.texts[lang] ?? ''} onChange={(event) => editor.setText(lang, event.target.value)} />
           </label>
         ))}
         {editor.langs.length === 0 ? <p className="hint">{c.noLang}</p> : null}
@@ -359,20 +387,6 @@ export function Panels() {
           display={editor.leading.toFixed(2)}
           onChange={(value) => editor.setLeading(value / 100)}
         />
-        <p className="hint">{c.writing}</p>
-        <div className="segmented">
-          {(['horizontal', 'vertical'] as const satisfies readonly Writing[]).map((item) => (
-            <button
-              key={item}
-              type="button"
-              data-testid={`writing-${item}`}
-              className={editor.writing === item ? 'chip active' : 'chip'}
-              onClick={() => editor.setWriting(item)}
-            >
-              {item === 'horizontal' ? c.writingHorizontal : c.writingVertical}
-            </button>
-          ))}
-        </div>
         <p className="hint">{c.placement}</p>
         <div className="segmented">
           {SIDES.map((item) => (
@@ -410,6 +424,13 @@ export function Panels() {
       </section>
     </div>
   )
+}
+
+function categoryName(category: string | undefined, c: Copy): string {
+  if (category === 'film') return c.categoryFilm
+  if (category === 'lyric') return c.categoryLyric
+  if (!category || category === 'poem') return c.categoryPoem
+  return category
 }
 
 function ColorRow({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {

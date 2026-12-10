@@ -1,0 +1,123 @@
+[
+  {
+    "id": "chungking",
+    "category": "film",
+    "lang": "zh",
+    "text": "我和她最接近的时候，距离只有0.01公分。",
+    "translations": {
+      "zh": "我和她最接近的时候，距离只有0.01公分。",
+      "en": "At our closest, only 0.01 cm was between us.",
+      "ko": "우리 가장 가까웠을 때, 거리는 0.01센티미터였다.",
+      "ja": "いちばん近づいたとき、距離は0.01センチだった。"
+    },
+    "author": "何志武",
+    "source": "重庆森林",
+    "year": 1994,
+    "tags": [
+      "film"
+    ],
+    "authorEn": "He Zhiwu",
+    "sourceEn": "Chungking Express"
+  },
+  {
+    "id": "mood-love",
+    "category": "film",
+    "lang": "zh",
+    "text": "如果有多一张船票，你会不会跟我一起走？",
+    "translations": {
+      "zh": "如果有多一张船票，你会不会跟我一起走？",
+      "en": "If there were one more ticket, would you leave with me?",
+      "ko": "표가 한 장 더 있다면, 나랑 같이 떠날래요?",
+      "ja": "切符がもう一枚あったら、一緒に行ってくれる？"
+    },
+    "author": "周慕云",
+    "source": "花样年华",
+    "year": 2000,
+    "tags": [
+      "film"
+    ],
+    "authorEn": "Chow Mo-wan",
+    "sourceEn": "In the Mood for Love"
+  },
+  {
+    "id": "casablanca",
+    "category": "film",
+    "lang": "zh",
+    "text": "孩子，我看着你呢。",
+    "translations": {
+      "zh": "孩子，我看着你呢。",
+      "en": "Here's looking at you, kid.",
+      "ko": "당신을 바라보고 있어요, 키드.",
+      "ja": "君を見ているよ。"
+    },
+    "author": "里克",
+    "source": "卡萨布兰卡",
+    "year": 1942,
+    "tags": [
+      "film"
+    ],
+    "authorEn": "Rick",
+    "sourceEn": "Casablanca"
+  },
+  {
+    "id": "wizard",
+    "category": "film",
+    "lang": "zh",
+    "text": "没有一个地方比得上家。",
+    "translations": {
+      "zh": "没有一个地方比得上家。",
+      "en": "There's no place like home.",
+      "ko": "집만큼 좋은 곳은 없어요.",
+      "ja": "家にまさる場所はない。"
+    },
+    "author": "多萝西",
+    "source": "绿野仙踪",
+    "year": 1939,
+    "tags": [
+      "film"
+    ],
+    "authorEn": "Dorothy",
+    "sourceEn": "The Wizard of Oz"
+  },
+  {
+    "id": "amelie-line",
+    "category": "film",
+    "lang": "zh",
+    "text": "对做梦的人来说，日子不好过。",
+    "translations": {
+      "zh": "对做梦的人来说，日子不好过。",
+      "en": "Times are hard for dreamers.",
+      "ko": "꿈꾸는 이에게 시절은 가혹하다.",
+      "ja": "夢見る者にとって、時代は厳しい。",
+      "fr": "Les temps sont durs pour les rêveurs."
+    },
+    "author": "艾米莉",
+    "source": "天使艾米莉",
+    "year": 2001,
+    "tags": [
+      "film"
+    ],
+    "authorEn": "Amélie",
+    "sourceEn": "Amélie"
+  },
+  {
+    "id": "force",
+    "category": "film",
+    "lang": "zh",
+    "text": "愿原力与你同在。",
+    "translations": {
+      "zh": "愿原力与你同在。",
+      "en": "May the Force be with you.",
+      "ko": "포스가 함께하기를.",
+      "ja": "フォースとともにあらんことを。"
+    },
+    "author": "众角色",
+    "source": "星球大战",
+    "year": 1977,
+    "tags": [
+      "film"
+    ],
+    "authorEn": "the company",
+    "sourceEn": "Star Wars"
+  }
+]

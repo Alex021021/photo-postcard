@@ -11,11 +11,14 @@ import type { Borders } from './types'
 export const MAX_EXPORT_EDGE = 4096
 export const MAX_EXPORT_PIXELS = 16_777_216
 
+const ZERO_BORDERS: Borders = { top: 0, right: 0, bottom: 0, left: 0 }
+
 export interface ExportFit {
   scale: number
   photoWidth: number
   photoHeight: number
   borders: Borders
+  outer: Borders
   width: number
   height: number
   capped: boolean
@@ -34,16 +37,36 @@ export function photoDecodeScale(width: number, height: number): number {
  * Photo size and border, in pixels, for an export that stays inside the canvas cap.
  * When `capped` is false the photo is unchanged and the border is only normalized.
  */
-export function exportFit(photoWidth: number, photoHeight: number, borders: Borders): ExportFit {
+function fitBorders(borders: Borders, scale: number): Borders {
+  return {
+    top: Math.floor(borders.top * scale),
+    right: Math.floor(borders.right * scale),
+    bottom: Math.floor(borders.bottom * scale),
+    left: Math.floor(borders.left * scale),
+  }
+}
+
+/**
+ * Photo size plus the inner border and the outer border, kept inside the canvas cap.
+ * Omit `outer` for a single border. When `capped` is false the photo is unchanged.
+ */
+export function exportFit(
+  photoWidth: number,
+  photoHeight: number,
+  borders: Borders,
+  outer: Borders = ZERO_BORDERS,
+): ExportFit {
   const frame = normalizeBorders(borders)
-  const fullW = Math.max(0, Math.round(photoWidth)) + frame.left + frame.right
-  const fullH = Math.max(0, Math.round(photoHeight)) + frame.top + frame.bottom
+  const shell = normalizeBorders(outer)
+  const fullW = Math.max(0, Math.round(photoWidth)) + frame.left + frame.right + shell.left + shell.right
+  const fullH = Math.max(0, Math.round(photoHeight)) + frame.top + frame.bottom + shell.top + shell.bottom
   if (!(photoWidth > 0) || !(photoHeight > 0) || fullW === 0 || fullH === 0) {
     return {
       scale: 1,
       photoWidth: Math.max(0, Math.round(photoWidth)),
       photoHeight: Math.max(0, Math.round(photoHeight)),
       borders: frame,
+      outer: shell,
       width: fullW,
       height: fullH,
       capped: false,
@@ -61,17 +84,14 @@ export function exportFit(photoWidth: number, photoHeight: number, borders: Bord
       photoWidth: Math.round(photoWidth),
       photoHeight: Math.round(photoHeight),
       borders: frame,
+      outer: shell,
       width: fullW,
       height: fullH,
       capped: false,
     }
   }
-  const fitted = {
-    top: Math.floor(frame.top * scale),
-    right: Math.floor(frame.right * scale),
-    bottom: Math.floor(frame.bottom * scale),
-    left: Math.floor(frame.left * scale),
-  }
+  const fitted = fitBorders(frame, scale)
+  const fittedOuter = fitBorders(shell, scale)
   const pw = Math.max(1, Math.floor(photoWidth * scale))
   const ph = Math.max(1, Math.floor(photoHeight * scale))
   return {
@@ -79,8 +99,9 @@ export function exportFit(photoWidth: number, photoHeight: number, borders: Bord
     photoWidth: pw,
     photoHeight: ph,
     borders: fitted,
-    width: pw + fitted.left + fitted.right,
-    height: ph + fitted.top + fitted.bottom,
+    outer: fittedOuter,
+    width: pw + fitted.left + fitted.right + fittedOuter.left + fittedOuter.right,
+    height: ph + fitted.top + fitted.bottom + fittedOuter.top + fittedOuter.bottom,
     capped: true,
   }
 }

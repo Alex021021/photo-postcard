@@ -1,0 +1,422 @@
+[
+  {
+    "id": "ode-joy",
+    "category": "poem",
+    "lang": "de",
+    "text": "Alle Menschen werden Brüder.",
+    "translations": {
+      "de": "Alle Menschen werden Brüder.",
+      "zh": "人人都成了兄弟。",
+      "en": "All people become brothers."
+    },
+    "author": "Friedrich Schiller",
+    "source": "An die Freude",
+    "year": 1785,
+    "tags": [
+      "poem",
+      "de"
+    ]
+  },
+  {
+    "id": "wanderers",
+    "category": "poem",
+    "lang": "de",
+    "text": "Über allen Gipfeln ist Ruh.",
+    "translations": {
+      "de": "Über allen Gipfeln ist Ruh.",
+      "zh": "群峰之上，一片安宁。",
+      "en": "Over all the peaks is rest."
+    },
+    "author": "Johann Wolfgang von Goethe",
+    "source": "Wandrers Nachtlied",
+    "year": 1780,
+    "tags": [
+      "poem",
+      "de"
+    ]
+  },
+  {
+    "id": "mancha",
+    "category": "poem",
+    "lang": "es",
+    "text": "En un lugar de la Mancha.",
+    "translations": {
+      "es": "En un lugar de la Mancha.",
+      "zh": "在拉曼却的一个地方。",
+      "en": "In a village of La Mancha."
+    },
+    "author": "Miguel de Cervantes",
+    "source": "Don Quijote",
+    "year": 1605,
+    "tags": [
+      "poem",
+      "es"
+    ]
+  },
+  {
+    "id": "camino",
+    "category": "poem",
+    "lang": "es",
+    "text": "Caminante, no hay camino.",
+    "translations": {
+      "es": "Caminante, no hay camino.",
+      "zh": "旅人啊，本没有路。",
+      "en": "Traveller, there is no path."
+    },
+    "author": "Antonio Machado",
+    "source": "Proverbios y cantares",
+    "year": 1912,
+    "tags": [
+      "poem",
+      "es"
+    ]
+  },
+  {
+    "id": "i-loved",
+    "category": "poem",
+    "lang": "ru",
+    "text": "Я вас любил.",
+    "translations": {
+      "ru": "Я вас любил.",
+      "zh": "我曾经爱过你。",
+      "en": "I loved you."
+    },
+    "author": "Александр Пушкин",
+    "source": "Я вас любил",
+    "year": 1829,
+    "tags": [
+      "poem",
+      "ru"
+    ]
+  },
+  {
+    "id": "oak",
+    "category": "poem",
+    "lang": "ru",
+    "text": "У лукоморья дуб зелёный.",
+    "translations": {
+      "ru": "У лукоморья дуб зелёный.",
+      "zh": "弯弯的海岸上有一棵绿橡树。",
+      "en": "A green oak stands by the curved shore."
+    },
+    "author": "Александр Пушкин",
+    "source": "Руслан и Людмила",
+    "year": 1820,
+    "tags": [
+      "poem",
+      "ru"
+    ]
+  },
+  {
+    "id": "ye-dharma",
+    "category": "poem",
+    "lang": "bo",
+    "text": "ཆོས་ཐམས་ཅད་རྒྱུ་ལས་བྱུང་།",
+    "translations": {
+      "bo": "ཆོས་ཐམས་ཅད་རྒྱུ་ལས་བྱུང་།",
+      "zh": "诸法由因而起。",
+      "en": "All things arise from a cause."
+    },
+    "author": "传统",
+    "source": "缘起偈",
+    "tags": [
+      "poem",
+      "bo"
+    ]
+  },
+  {
+    "id": "mani",
+    "category": "poem",
+    "lang": "bo",
+    "text": "ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ།",
+    "translations": {
+      "bo": "ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ།",
+      "zh": "嗡嘛呢叭咪吽。",
+      "en": "Om mani padme hum."
+    },
+    "author": "传统",
+    "source": "六字真言",
+    "tags": [
+      "poem",
+      "bo"
+    ]
+  },
+  {
+    "id": "eternal-heaven",
+    "category": "poem",
+    "lang": "mn-mong",
+    "text": "ᠮᠥᠩᠬᠡ ᠲᠩᠷᠢ",
+    "translations": {
+      "mn-mong": "ᠮᠥᠩᠬᠡ ᠲᠩᠷᠢ",
+      "zh": "长生天。",
+      "en": "Eternal Heaven."
+    },
+    "author": "传统",
+    "source": "蒙古诏书",
+    "tags": [
+      "poem",
+      "mn-mong"
+    ]
+  },
+  {
+    "id": "sain-baina",
+    "category": "poem",
+    "lang": "mn-mong",
+    "text": "ᠰᠠᠶᠢᠨ ᠪᠠᠶᠢᠨ᠎ᠠ ᠤᠤ",
+    "translations": {
+      "mn-mong": "ᠰᠠᠶᠢᠨ ᠪᠠᠶᠢᠨ᠎ᠠ ᠤᠤ",
+      "zh": "你好吗？",
+      "en": "Are you well?"
+    },
+    "author": "传统",
+    "source": "问候",
+    "tags": [
+      "poem",
+      "mn-mong"
+    ]
+  },
+  {
+    "id": "eternal-heaven-cyr",
+    "category": "poem",
+    "lang": "mn",
+    "text": "Мөнх тэнгэр.",
+    "translations": {
+      "mn": "Мөнх тэнгэр.",
+      "zh": "长生天。",
+      "en": "Eternal Heaven."
+    },
+    "author": "уламжлал",
+    "source": "зарлиг",
+    "tags": [
+      "poem",
+      "mn"
+    ]
+  },
+  {
+    "id": "learning-ornament",
+    "category": "poem",
+    "lang": "mn",
+    "text": "Эрдэм бол хүний чимэг.",
+    "translations": {
+      "mn": "Эрдэм бол хүний чимэг.",
+      "zh": "学问是人的装饰。",
+      "en": "Learning is a person's ornament."
+    },
+    "author": "уламжлал",
+    "source": "зүйр цэцэн үг",
+    "tags": [
+      "poem",
+      "mn"
+    ]
+  },
+  {
+    "id": "dante-dark",
+    "category": "poem",
+    "lang": "it",
+    "text": "Nel mezzo del cammin di nostra vita.",
+    "translations": {
+      "it": "Nel mezzo del cammin di nostra vita.",
+      "zh": "在我们人生旅程的中途。",
+      "en": "Midway upon the journey of our life."
+    },
+    "author": "Dante Alighieri",
+    "source": "Inferno",
+    "year": 1320,
+    "tags": [
+      "poem",
+      "it"
+    ]
+  },
+  {
+    "id": "dante-stars",
+    "category": "poem",
+    "lang": "it",
+    "text": "L'amor che move il sole e l'altre stelle.",
+    "translations": {
+      "it": "L'amor che move il sole e l'altre stelle.",
+      "zh": "那推动太阳和其他星辰的爱。",
+      "en": "The love that moves the sun and the other stars."
+    },
+    "author": "Dante Alighieri",
+    "source": "Paradiso",
+    "year": 1320,
+    "tags": [
+      "poem",
+      "it"
+    ]
+  },
+  {
+    "id": "navegar",
+    "category": "poem",
+    "lang": "pt",
+    "text": "Navegar é preciso.",
+    "translations": {
+      "pt": "Navegar é preciso.",
+      "zh": "航行是必须的。",
+      "en": "To sail is necessary."
+    },
+    "author": "Luís de Camões",
+    "source": "tradição",
+    "year": 1572,
+    "tags": [
+      "poem",
+      "pt"
+    ]
+  },
+  {
+    "id": "camoes-love",
+    "category": "poem",
+    "lang": "pt",
+    "text": "Amor é um fogo que arde sem se ver.",
+    "translations": {
+      "pt": "Amor é um fogo que arde sem se ver.",
+      "zh": "爱是看不见的火。",
+      "en": "Love is a fire that burns unseen."
+    },
+    "author": "Luís de Camões",
+    "source": "Sonetos",
+    "year": 1595,
+    "tags": [
+      "poem",
+      "pt"
+    ]
+  },
+  {
+    "id": "ilm",
+    "category": "poem",
+    "lang": "ar",
+    "text": "اطلبوا العلم من المهد إلى اللحد.",
+    "translations": {
+      "ar": "اطلبوا العلم من المهد إلى اللحد.",
+      "zh": "从摇篮到坟墓都要求学。",
+      "en": "Seek knowledge from the cradle to the grave."
+    },
+    "author": "قول مأثور",
+    "source": "حكمة",
+    "tags": [
+      "poem",
+      "ar"
+    ]
+  },
+  {
+    "id": "ilm-nur",
+    "category": "poem",
+    "lang": "ar",
+    "text": "العلم نور والجهل ظلام.",
+    "translations": {
+      "ar": "العلم نور والجهل ظلام.",
+      "zh": "知识是光，无知是暗。",
+      "en": "Knowledge is light and ignorance is darkness."
+    },
+    "author": "قول مأثور",
+    "source": "حكمة",
+    "tags": [
+      "poem",
+      "ar"
+    ]
+  },
+  {
+    "id": "fish-rice",
+    "category": "poem",
+    "lang": "th",
+    "text": "ในน้ำมีปลา ในนามีข้าว",
+    "translations": {
+      "th": "ในน้ำมีปลา ในนามีข้าว",
+      "zh": "水中有鱼，田中有稻。",
+      "en": "In the water there are fish, in the fields there is rice."
+    },
+    "author": "สำนวน",
+    "source": "คำพังเพย",
+    "tags": [
+      "poem",
+      "th"
+    ]
+  },
+  {
+    "id": "slow-knife",
+    "category": "poem",
+    "lang": "th",
+    "text": "ช้าๆ ได้พร้าเล่มงาม",
+    "translations": {
+      "th": "ช้าๆ ได้พร้าเล่มงาม",
+      "zh": "慢工出好刀。",
+      "en": "Going slowly yields a fine blade."
+    },
+    "author": "สำนวน",
+    "source": "สุภาษิต",
+    "tags": [
+      "poem",
+      "th"
+    ]
+  },
+  {
+    "id": "nam-quoc",
+    "category": "poem",
+    "lang": "vi",
+    "text": "Nam quốc sơn hà nam đế cư.",
+    "translations": {
+      "vi": "Nam quốc sơn hà nam đế cư.",
+      "zh": "南国山河，南帝居。",
+      "en": "The southern mountains and rivers, the southern emperor dwells."
+    },
+    "author": "Lý Thường Kiệt",
+    "source": "Nam quốc sơn hà",
+    "year": 1077,
+    "tags": [
+      "poem",
+      "vi"
+    ]
+  },
+  {
+    "id": "bau-oi",
+    "category": "poem",
+    "lang": "vi",
+    "text": "Bầu ơi thương lấy bí cùng.",
+    "translations": {
+      "vi": "Bầu ơi thương lấy bí cùng.",
+      "zh": "葫芦啊，要爱护同根的瓜。",
+      "en": "Gourd, love the squash that shares your vine."
+    },
+    "author": "ca dao",
+    "source": "ca dao",
+    "tags": [
+      "poem",
+      "vi"
+    ]
+  },
+  {
+    "id": "vasudhaiva",
+    "category": "poem",
+    "lang": "hi",
+    "text": "वसुधैव कुटुम्बकम्।",
+    "translations": {
+      "hi": "वसुधैव कुटुम्बकम्।",
+      "zh": "世界是一家。",
+      "en": "The world is one family."
+    },
+    "author": "पारंपरिक",
+    "source": "महा उपनिषद्",
+    "tags": [
+      "poem",
+      "hi"
+    ]
+  },
+  {
+    "id": "kabir-see",
+    "category": "poem",
+    "lang": "hi",
+    "text": "बुरा जो देखन मैं चला, बुरा न मिलिया कोय।",
+    "translations": {
+      "hi": "बुरा जो देखन मैं चला, बुरा न मिलिया कोय।",
+      "zh": "我去找别人的不好，却一个人也没找到。",
+      "en": "I went looking for the bad in others, and found none."
+    },
+    "author": "कबीर",
+    "source": "दोहा",
+    "year": 1500,
+    "tags": [
+      "poem",
+      "hi"
+    ]
+  }
+]

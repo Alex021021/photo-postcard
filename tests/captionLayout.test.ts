@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   estimateWidth,
   layoutCaption,
+  verticalBehavior,
   verticalGlyph,
   verticalScript,
   widenForVertical,
@@ -97,6 +98,30 @@ describe('caption layout', () => {
     )
     expect(layout.placements.map((item) => item.text)).toEqual(['only english', '只有中文'])
     expect(estimateWidth('只有中文', 16)).toBeGreaterThan(estimateWidth('only', 16))
+  })
+
+  it('keeps traditional Mongolian vertical and left to right, and rotates Arabic', () => {
+    expect(verticalBehavior('mn-mong', 'ᠮᠥᠩᠬᠡ')).toBe('native-ltr')
+    expect(verticalBehavior('ar', 'نور')).toBe('rotate')
+    expect(verticalBehavior('bo', 'ཆོས')).toBe('rotate')
+    const layout = layoutCaption(
+      box,
+      [
+        { text: 'ᠮᠥᠩᠬᠡ', lang: 'mn-mong' },
+        { text: 'ᠲᠩᠷᠢ', lang: 'mn-mong' },
+      ],
+      { fontSize: 20, align: 'center', writing: 'vertical', leading: 1.2, side: 'left' },
+    )
+    expect(layout.placements).toHaveLength(2)
+    expect(layout.placements[0].run).toBe('mongolian')
+    expect(layout.placements[0].x).toBeLessThan(layout.placements[1].x)
+    const arabic = layoutCaption(
+      box,
+      [{ text: 'العلم نور', lang: 'ar' }],
+      { fontSize: 20, align: 'start', writing: 'horizontal', leading: 1.2, side: 'bottom' },
+    )
+    expect(arabic.placements[0].direction).toBe('rtl')
+    expect(arabic.placements[0].x).toBe(box.x + box.width)
   })
 
   it('widens the side used for vertical type', () => {

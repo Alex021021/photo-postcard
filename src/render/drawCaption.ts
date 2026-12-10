@@ -1,4 +1,5 @@
 import { layoutCaption, type CaptionLineInput } from '../core/captionLayout'
+import { mongolianRunCanvas } from './verticalRun'
 import type { ContentBox } from '../core/postcard'
 import type { Align, BorderSide, Writing } from '../core/types'
 
@@ -42,7 +43,16 @@ export function drawCaption(
     ctx.rotate(place.rotation)
     ctx.font = `${style.fontWeight} ${size}px ${style.fontFamily}`
     ctx.textAlign = place.align
+    ctx.direction = place.direction ?? 'ltr'
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'
+    if (place.run === 'mongolian') {
+      const run = mongolianRunCanvas(place.text, size, style.color)
+      if (run) {
+        ctx.drawImage(run, -run.width / 2, 0)
+        ctx.restore()
+        continue
+      }
+    }
     ctx.fillText(place.text, 0, 0)
     ctx.restore()
   }

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "teng-moon",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "你问我爱你有多深，我爱你有几分。",
+    "translations": {
+      "zh": "你问我爱你有多深，我爱你有几分。",
+      "en": "You ask how deep my love is, and how much of it is yours.",
+      "ko": "사랑이 얼마나 깊은지, 얼마만큼 당신 것인지 묻네요.",
+      "ja": "愛はどれほど深いか、どれほどあなたのものかと問う。"
+    },
+    "author": "邓丽君",
+    "source": "月亮代表我的心",
+    "year": 1977,
+    "tags": [
+      "lyric"
+    ],
+    "authorEn": "Teresa Teng",
+    "sourceEn": "The Moon Represents My Heart"
+  },
+  {
+    "id": "imagine",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "想象所有的人。",
+    "translations": {
+      "zh": "想象所有的人。",
+      "en": "Imagine all the people.",
+      "ko": "모든 사람들을 상상해 봐.",
+      "ja": "すべての人を想像してごらん。"
+    },
+    "author": "约翰·列侬",
+    "source": "想象",
+    "year": 1971,
+    "tags": [
+      "lyric"
+    ],
+    "authorEn": "John Lennon",
+    "sourceEn": "Imagine"
+  },
+  {
+    "id": "vie-en-rose",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "当他把我拥进怀里。",
+    "translations": {
+      "zh": "当他把我拥进怀里。",
+      "en": "When he takes me in his arms.",
+      "ko": "그가 나를 품에 안을 때.",
+      "ja": "彼が腕の中に抱きしめるとき。",
+      "fr": "Quand il me prend dans ses bras."
+    },
+    "author": "埃迪特·皮雅芙",
+    "source": "玫瑰人生",
+    "year": 1946,
+    "tags": [
+      "lyric"
+    ],
+    "authorEn": "Édith Piaf",
+    "sourceEn": "La Vie en rose"
+  },
+  {
+    "id": "ue-wo",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "昂首向前走，不让泪掉下来。",
+    "translations": {
+      "zh": "昂首向前走，不让泪掉下来。",
+      "en": "I walk looking up, so the tears will not fall.",
+      "ko": "위를 보고 걸어요, 눈물이 떨어지지 않게.",
+      "ja": "上を向いて歩こう、涙がこぼれないように。"
+    },
+    "author": "坂本九",
+    "source": "昂首向前走",
+    "year": 1961,
+    "tags": [
+      "lyric"
+    ],
+    "authorEn": "Kyu Sakamoto",
+    "sourceEn": "Sukiyaki"
+  },
+  {
+    "id": "busan",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "茶花岛上花开了，春天却已不是从前。",
+    "translations": {
+      "zh": "茶花岛上花开了，春天却已不是从前。",
+      "en": "Camellias bloom on the island, but spring is not what it was.",
+      "ko": "꽃피는 동백섬에 봄이 왔건만.",
+      "ja": "椿の島に花は咲いたが、春はもう昔の春ではない。"
+    },
+    "author": "조용필",
+    "source": "回到釜山港",
+    "year": 1976,
+    "tags": [
+      "lyric"
+    ],
+    "authorEn": "Cho Yong-pil",
+    "sourceEn": "Return to Busan Harbor"
+  }
+]

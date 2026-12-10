@@ -49,6 +49,8 @@ export interface EditorApi {
   borders: Borders
   linked: boolean
   borderColor: string
+  outerBorders: Borders
+  outerColor: string
   texts: Record<PoemLang, string>
   poemId: string | null
   langs: PoemLang[]
@@ -92,6 +94,8 @@ export interface EditorApi {
   setBorder: (side: BorderSide, value: number) => void
   setLinked: (value: boolean) => void
   setBorderColor: (value: string) => void
+  setOuterWidth: (value: number) => void
+  setOuterColor: (value: string) => void
   setText: (lang: PoemLang, value: string) => void
   selectPoem: (id: string) => void
   toggleLang: (lang: PoemLang) => void
@@ -178,6 +182,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [borders, setBorders] = useState<Borders>({ top: 72, right: 72, bottom: 200, left: 72 })
   const [linked, setLinkedState] = useState(false)
   const [borderColor, setBorderColor] = useState('#ffffff')
+  const [outerWidth, setOuterWidth] = useState(48)
+  const [outerColor, setOuterColor] = useState('#a67c52')
   const [texts, setTexts] = useState<Record<PoemLang, string>>({ ...linesOfPoem(START_POEM) })
   const [poemId, setPoemId] = useState<string | null>(START_POEM.id)
   const [langs, setLangs] = useState<PoemLang[]>(['zh', 'en'])
@@ -482,6 +488,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
         compare,
         borders,
         borderColor,
+        outerBorders: equalizeBorders(outerWidth),
+        outerColor,
         texts,
         poemId,
         langs,
@@ -549,6 +557,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     borders,
     linked,
     borderColor,
+    outerBorders: equalizeBorders(outerWidth),
+    outerColor,
     texts,
     poemId,
     langs,
@@ -595,6 +605,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     setBorder,
     setLinked,
     setBorderColor,
+    setOuterWidth,
+    setOuterColor,
     setText,
     selectPoem,
     toggleLang,
@@ -610,7 +622,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     setLeading,
     setShowAuthor,
     clearWords: () => {
-      setTexts({ zh: '', en: '', ko: '', ja: '', fr: '' })
+      setTexts(emptyLines())
       setPoemId(null)
     },
     suggestPoem,

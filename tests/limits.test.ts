@@ -2,6 +2,16 @@ import { describe, expect, it } from 'vitest'
 import { exportFit, photoDecodeScale, readImageSize, MAX_EXPORT_EDGE, MAX_EXPORT_PIXELS } from '../src/core/limits'
 
 describe('export canvas cap', () => {
+  it('counts the outer border in the export size', () => {
+    const inner = { top: 10, right: 10, bottom: 20, left: 10 }
+    const outer = { top: 8, right: 8, bottom: 8, left: 8 }
+    const fit = exportFit(100, 80, inner, outer)
+    expect(fit.capped).toBe(false)
+    expect(fit.width).toBe(100 + 10 + 10 + 8 + 8)
+    expect(fit.height).toBe(80 + 10 + 20 + 8 + 8)
+    expect(fit.outer).toEqual(outer)
+  })
+
   it('keeps a 12MP photo when the card fits', () => {
     const fit = exportFit(4032, 3024, { top: 0, right: 0, bottom: 0, left: 0 })
     expect(fit.capped).toBe(false)

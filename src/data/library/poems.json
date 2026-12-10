@@ -1,0 +1,428 @@
+[
+  {
+    "id": "wang-yue-home",
+    "category": "poem",
+    "lang": "zh",
+    "text": "举头望明月，低头思故乡。",
+    "translations": {
+      "zh": "举头望明月，低头思故乡。",
+      "en": "I lift my eyes to the bright moon, then lower them, thinking of home.",
+      "ko": "고개 들어 밝은 달을 보고, 고개 숙여 고향을 생각한다.",
+      "ja": "頭を上げて明月を望み、頭を下げて故郷を思う。"
+    },
+    "author": "李白",
+    "source": "静夜思",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Li Bai",
+    "sourceEn": "Quiet Night Thoughts",
+    "also": [
+      "举头望明月",
+      "低头思故乡"
+    ]
+  },
+  {
+    "id": "chuang-qian",
+    "category": "poem",
+    "lang": "zh",
+    "text": "床前明月光，疑是地上霜。",
+    "translations": {
+      "zh": "床前明月光，疑是地上霜。",
+      "en": "Moonlight at the bedside; I wonder if it is frost on the ground.",
+      "ko": "침대 앞의 달빛, 땅 위의 서리인가 싶구나.",
+      "ja": "床前の月光、地に降りた霜かと疑う。"
+    },
+    "author": "李白",
+    "source": "静夜思",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Li Bai",
+    "sourceEn": "Quiet Night Thoughts",
+    "also": [
+      "床前明月光",
+      "疑是地上霜"
+    ]
+  },
+  {
+    "id": "hai-nei",
+    "category": "poem",
+    "lang": "zh",
+    "text": "海内存知己，天涯若比邻。",
+    "translations": {
+      "zh": "海内存知己，天涯若比邻。",
+      "en": "A true friend somewhere in the world, and the far horizon feels close.",
+      "ko": "세상에 마음이 통하는 벗이 있으니, 하늘 끝도 이웃과 같다.",
+      "ja": "海の内に知己あり、天の涯も隣のように近い。"
+    },
+    "author": "王勃",
+    "source": "送杜少府之任蜀州",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Wang Bo",
+    "sourceEn": "Seeing a Friend Off to Shu"
+  },
+  {
+    "id": "geng-shang",
+    "category": "poem",
+    "lang": "zh",
+    "text": "欲穷千里目，更上一层楼。",
+    "translations": {
+      "zh": "欲穷千里目，更上一层楼。",
+      "en": "To see a thousand miles, climb one story higher.",
+      "ko": "천 리를 끝까지 보려면, 한 층 더 올라서라.",
+      "ja": "千里の眺めを極めたいなら、もう一階上へ。"
+    },
+    "author": "王之涣",
+    "source": "登鹳雀楼",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Wang Zhihuan",
+    "sourceEn": "Climbing Stork Tower"
+  },
+  {
+    "id": "ye-huo",
+    "category": "poem",
+    "lang": "zh",
+    "text": "野火烧不尽，春风吹又生。",
+    "translations": {
+      "zh": "野火烧不尽，春风吹又生。",
+      "en": "Wildfire never burns it all away; the spring wind raises it again.",
+      "ko": "들불이 다 태우지 못하고, 봄바람이 불면 다시 돋는다.",
+      "ja": "野火にも焼き尽くされず、春風が吹けばまた芽吹く。"
+    },
+    "author": "白居易",
+    "source": "赋得古原草送别",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Bai Juyi",
+    "sourceEn": "Grass on the Ancient Plain"
+  },
+  {
+    "id": "jue-ding",
+    "category": "poem",
+    "lang": "zh",
+    "text": "会当凌绝顶，一览众山小。",
+    "translations": {
+      "zh": "会当凌绝顶，一览众山小。",
+      "en": "I shall stand on the highest peak and see the other mountains small.",
+      "ko": "반드시 정상에 올라, 뭇 산이 작게 내려다보이게 하리라.",
+      "ja": "いつか必ず絶頂に立ち、見渡せば山々は小さく見える。"
+    },
+    "author": "杜甫",
+    "source": "望岳",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Du Fu",
+    "sourceEn": "Gazing at the Peak"
+  },
+  {
+    "id": "ming-yue-wen",
+    "category": "poem",
+    "lang": "zh",
+    "text": "明月几时有，把酒问青天。",
+    "translations": {
+      "zh": "明月几时有，把酒问青天。",
+      "en": "When will the bright moon come? Wine in hand, I ask the blue sky.",
+      "ko": "밝은 달은 언제 뜨는가, 술잔을 들고 푸른 하늘에 묻는다.",
+      "ja": "明月はいつの日にある、杯を手に青空へ問う。"
+    },
+    "author": "苏轼",
+    "source": "水调歌头",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Su Shi",
+    "sourceEn": "Prelude to Water Melody"
+  },
+  {
+    "id": "shan-zhong",
+    "category": "poem",
+    "lang": "zh",
+    "text": "山重水复疑无路，柳暗花明又一村。",
+    "translations": {
+      "zh": "山重水复疑无路，柳暗花明又一村。",
+      "en": "Hills and streams seem to end the path; willows and flowers open on another village.",
+      "ko": "산 겹치고 물길 꺾여 길이 끊긴 듯하더니, 버드나무 그늘과 꽃 너머 또 마을이 나타난다.",
+      "ja": "山かさなり水めぐりて道絶ゆと思えば、柳暗く花明るくまた一つの村。"
+    },
+    "author": "陆游",
+    "source": "游山西村",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Lu You",
+    "sourceEn": "Visiting a Village West of the Mountain"
+  },
+  {
+    "id": "luo-xia",
+    "category": "poem",
+    "lang": "zh",
+    "text": "落霞与孤鹜齐飞，秋水共长天一色。",
+    "translations": {
+      "zh": "落霞与孤鹜齐飞，秋水共长天一色。",
+      "en": "Sunset clouds fly with a lone duck; autumn water and the far sky share one color.",
+      "ko": "저녁놀이 외로운 물새와 함께 날고, 가을 물은 먼 하늘과 한빛이다.",
+      "ja": "落ちゆく霞は一羽の鴨と飛び、秋の水は長い空と同じ色。"
+    },
+    "author": "王勃",
+    "source": "滕王阁序",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Wang Bo",
+    "sourceEn": "Preface to the Pavilion of the Prince of Teng"
+  },
+  {
+    "id": "cai-ju",
+    "category": "poem",
+    "lang": "zh",
+    "text": "采菊东篱下，悠然见南山。",
+    "translations": {
+      "zh": "采菊东篱下，悠然见南山。",
+      "en": "Picking chrysanthemums by the eastern hedge, I see the southern hills, unhurried.",
+      "ko": "동쪽 울타리 아래에서 국화를 따며, 한가로이 남산을 바라본다.",
+      "ja": "東の垣根で菊を摘めば、ゆったりと南山が目に入る。"
+    },
+    "author": "陶渊明",
+    "source": "饮酒·其五",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Tao Yuanming",
+    "sourceEn": "Drinking Wine, No. 5"
+  },
+  {
+    "id": "da-mo",
+    "category": "poem",
+    "lang": "zh",
+    "text": "大漠孤烟直，长河落日圆。",
+    "translations": {
+      "zh": "大漠孤烟直，长河落日圆。",
+      "en": "One straight plume of smoke over the vast desert; a round sun setting on the long river.",
+      "ko": "넓은 사막에 외로운 연기 곧게 서고, 긴 강 위로 해는 둥글게 진다.",
+      "ja": "大砂漠に一筋の煙がまっすぐ立ち、長い川に沈む日は丸い。"
+    },
+    "author": "王维",
+    "source": "使至塞上",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Wang Wei",
+    "sourceEn": "On Mission to the Frontier"
+  },
+  {
+    "id": "chun-xiao",
+    "category": "poem",
+    "lang": "zh",
+    "text": "春眠不觉晓，处处闻啼鸟。",
+    "translations": {
+      "zh": "春眠不觉晓，处处闻啼鸟。",
+      "en": "Asleep in spring, I do not notice the dawn; everywhere, birds are singing.",
+      "ko": "봄잠에 새벽이 온 줄 모르고, 어디서나 새 우는 소리가 들린다.",
+      "ja": "春の眠りに夜明けを知らず、いたるところで鳥の声。"
+    },
+    "author": "孟浩然",
+    "source": "春晓",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Meng Haoran",
+    "sourceEn": "Spring Dawn"
+  },
+  {
+    "id": "xing-yuan",
+    "category": "poem",
+    "lang": "zh",
+    "text": "行到水穷处，坐看云起时。",
+    "translations": {
+      "zh": "行到水穷处，坐看云起时。",
+      "en": "I walk to where the stream ends, and sit to watch the clouds rise.",
+      "ko": "물이 끝나는 곳까지 걸어가, 앉아 구름이 피어오르는 것을 본다.",
+      "ja": "水の尽きるところまで歩き、座って雲の湧くのを見る。"
+    },
+    "author": "王维",
+    "source": "终南别业",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Wang Wei",
+    "sourceEn": "My Cottage at Mount Zhongnan"
+  },
+  {
+    "id": "jing-ting",
+    "category": "poem",
+    "lang": "zh",
+    "text": "相看两不厌，只有敬亭山。",
+    "translations": {
+      "zh": "相看两不厌，只有敬亭山。",
+      "en": "Never tiring of each other: only Jingting Mountain and I.",
+      "ko": "서로 보아도 질리지 않는 것은, 오직 경정산뿐이다.",
+      "ja": "向かい合って飽きないのは、敬亭山だけだ。"
+    },
+    "author": "李白",
+    "source": "独坐敬亭山",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Li Bai",
+    "sourceEn": "Sitting Alone on Jingting Mountain"
+  },
+  {
+    "id": "hai-shang",
+    "category": "poem",
+    "lang": "zh",
+    "text": "海上生明月，天涯共此时。",
+    "translations": {
+      "zh": "海上生明月，天涯共此时。",
+      "en": "A bright moon rises from the sea; far apart, we share this hour.",
+      "ko": "바다 위로 밝은 달이 뜨고, 하늘 끝에서도 이 시각을 함께한다.",
+      "ja": "海の上に明月が昇り、天の涯でも今この時を共にする。"
+    },
+    "author": "张九龄",
+    "source": "望月怀远",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Zhang Jiuling",
+    "sourceEn": "Gazing at the Moon"
+  },
+  {
+    "id": "han-jiang",
+    "category": "poem",
+    "lang": "zh",
+    "text": "孤舟蓑笠翁，独钓寒江雪。",
+    "translations": {
+      "zh": "孤舟蓑笠翁，独钓寒江雪。",
+      "en": "In a lone boat, an old man in a straw cape fishes the snowy river.",
+      "ko": "외딴 배의 도롱이 노인, 눈 내리는 차가운 강에서 홀로 낚시한다.",
+      "ja": "蓑笠の翁が小舟にひとり、雪の寒江で釣る。"
+    },
+    "author": "柳宗元",
+    "source": "江雪",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Liu Zongyuan",
+    "sourceEn": "River Snow"
+  },
+  {
+    "id": "ci-xin",
+    "category": "poem",
+    "lang": "zh",
+    "text": "此心安处是吾乡。",
+    "translations": {
+      "zh": "此心安处是吾乡。",
+      "en": "Where the heart finds peace, that place is home.",
+      "ko": "마음이 편안한 곳이 바로 나의 고향이다.",
+      "ja": "この心の安らぐところが、私の故郷。"
+    },
+    "author": "苏轼",
+    "source": "定风波",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Su Shi",
+    "sourceEn": "Calming the Wind and Waves"
+  },
+  {
+    "id": "chu-jian",
+    "category": "poem",
+    "lang": "zh",
+    "text": "人生若只如初见。",
+    "translations": {
+      "zh": "人生若只如初见。",
+      "en": "If only life could stay as it was at first meeting.",
+      "ko": "삶이 그저 처음 만나던 그때 같다면.",
+      "ja": "人生がただ初対面のときのままであれば。"
+    },
+    "author": "纳兰性德",
+    "source": "木兰花令",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "Nalan Xingde",
+    "sourceEn": "To the Tune of Magnolia"
+  },
+  {
+    "id": "sui-yue",
+    "category": "poem",
+    "lang": "zh",
+    "text": "岁月静好。",
+    "translations": {
+      "zh": "岁月静好。",
+      "en": "May the years stay quiet and kind.",
+      "ko": "세월이 고요하고 곱기를.",
+      "ja": "歳月よ、静かであれ。"
+    },
+    "author": "",
+    "source": "",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "",
+    "sourceEn": ""
+  },
+  {
+    "id": "yi-hua",
+    "category": "poem",
+    "lang": "zh",
+    "text": "一花一世界。",
+    "translations": {
+      "zh": "一花一世界。",
+      "en": "One flower, one world.",
+      "ko": "꽃 한 송이에 하나의 세계.",
+      "ja": "一輪の花に、一つの世界。"
+    },
+    "author": "",
+    "source": "",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "",
+    "sourceEn": ""
+  },
+  {
+    "id": "feng-yin",
+    "category": "poem",
+    "lang": "zh",
+    "text": "且听风吟。",
+    "translations": {
+      "zh": "且听风吟。",
+      "en": "For now, listen to the wind.",
+      "ko": "잠시 바람의 노래에 귀를 기울이자.",
+      "ja": "しばらく、風の歌を聞こう。"
+    },
+    "author": "",
+    "source": "",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "",
+    "sourceEn": ""
+  },
+  {
+    "id": "shan-he",
+    "category": "poem",
+    "lang": "zh",
+    "text": "山河无恙，人间烟火。",
+    "translations": {
+      "zh": "山河无恙，人间烟火。",
+      "en": "The rivers and mountains are well, and kitchens are warm.",
+      "ko": "산하는 무탈하고, 사람 사는 곳에는 따뜻한 불빛이 있다.",
+      "ja": "山河はつつがなく、人の世には煙と灯火。"
+    },
+    "author": "",
+    "source": "",
+    "tags": [
+      "poem"
+    ],
+    "authorEn": "",
+    "sourceEn": ""
+  }
+]

@@ -63,6 +63,51 @@ function isLatinLetter(ch: string): boolean {
  * CJK columns stay upright. Korean and Latin (including French) rotate as a line,
  * which is the readable fallback when the script has no vertical tradition here.
  */
+export type VerticalBehavior = 'stack-rtl' | 'native-ltr' | 'rotate'
+
+function isMongolianLetter(ch: string): boolean {
+  const code = ch.codePointAt(0) ?? 0
+  return code >= 0x1800 && code <= 0x18af
+}
+
+function isArabicLetter(ch: string): boolean {
+  const code = ch.codePointAt(0) ?? 0
+  return (code >= 0x0600 && code <= 0x06ff) || (code >= 0x0750 && code <= 0x077f) || (code >= 0x08a0 && code <= 0x08ff)
+}
+
+/**
+ * Traditional Mongolian is already vertical, top to bottom, columns left to right.
+ * CJK stacks in right-to-left columns. Arabic and other scripts rotate as one line.
+ */
+export function verticalBehavior(lang: string, text: string): VerticalBehavior {
+  if (lang === 'mn-mong' || [...text].some(isMongolianLetter)) return 'native-ltr'
+  if (lang === 'zh' || lang === 'ja') return 'stack-rtl'
+  if (
+    lang === 'ko' ||
+    lang === 'ar' ||
+    lang === 'th' ||
+    lang === 'hi' ||
+    lang === 'bo' ||
+    lang === 'ru' ||
+    lang === 'mn' ||
+    lang === 'de' ||
+    lang === 'es' ||
+    lang === 'it' ||
+    lang === 'pt' ||
+    lang === 'vi' ||
+    lang === 'fr' ||
+    lang === 'en'
+  ) {
+    return 'rotate'
+  }
+  if (verticalScript(text) === 'stack') return 'stack-rtl'
+  return 'rotate'
+}
+
+export function isRtlLang(lang: string, text: string): boolean {
+  return lang === 'ar' || [...text].some(isArabicLetter)
+}
+
 export function verticalScript(text: string): 'stack' | 'rotate' {
   let hangul = 0
   let han = 0
@@ -105,6 +150,9 @@ export interface GlyphPlacement {
   y: number
   rotation: number
   align: CanvasTextAlign
+  direction?: 'ltr' | 'rtl'
+  /** Whole-line vertical run. Traditional Mongolian is shaped by the font, not split into letters. */
+  run?: 'mongolian'
 }
 
 export interface CaptionLayout {
@@ -138,7 +186,16 @@ function layoutHorizontal(
   for (const line of lines) {
     const width = estimateWidth(line.text, size)
     if (width > box.width + 1) fits = false
-    placements.push({ text: line.text, x, y, rotation: 0, align: anchor })
+    const rtl = isRtlLang(line.lang, line.text)
+    const lineAlign: CanvasTextAlign = rtl ? (align === 'start' ? 'right' : align === 'end' ? 'left' : 'center') : anchor
+    const lineX = rtl
+      ? align === 'start'
+        ? box.x + box.width
+        : align === 'end'
+          ? box.x
+          : x
+      : x
+    placements.push({ text: line.text, x: lineX, y, rotation: 0, align: lineAlign, direction: rtl ? 'rtl' : 'ltr' })
     y += lineHeight
   }
   return { placements, fits }
@@ -153,12 +210,25 @@ function layoutVertical(
 ): CaptionLayout {
   const colW = size * Math.max(leading, 1.05)
   const totalW = lines.length * colW
-  const rightEdge = box.x + (box.width + totalW) / 2 - colW / 2
+  const order = lines.every((line) => verticalBehavior(line.lang, line.text) === 'native-ltr') ? 'ltr' : 'rtl'
   const placements: GlyphPlacement[] = []
   let fits = totalW <= box.width + 1
   lines.forEach((line, index) => {
-    const x = rightEdge - index * colW
-    if (verticalScript(line.text) === 'rotate') {
+    const x = columnCenter(box, colW, lines.length, index, order)
+    const behavior = verticalBehavior(line.lang, line.text)
+    if (behavior === 'native-ltr') {
+      const length = Math.max(size, estimateWidth(line.text, size))
+      if (length > box.height + 1) fits = false
+      const top =
+        style.align === 'start'
+          ? box.y
+          : style.align === 'end'
+            ? box.y + box.height - length
+            : box.y + (box.height - length) / 2
+      placements.push({ text: line.text, x, y: top, rotation: 0, align: 'center', run: 'mongolian' })
+      return
+    }
+    if (behavior === 'rotate') {
       const length = estimateWidth(line.text, size)
       if (length > box.height + 1) fits = false
       const pivot =
@@ -198,6 +268,13 @@ export function estimateWidth(text: string, size: number): number {
     else width += size * 0.55
   }
   return width
+}
+
+function columnCenter(box: CaptionBox, colW: number, count: number, index: number, order: 'ltr' | 'rtl'): number {
+  const totalW = count * colW
+  if (order === 'ltr') return box.x + (box.width - totalW) / 2 + colW / 2 + index * colW
+  const rightEdge = box.x + (box.width + totalW) / 2 - colW / 2
+  return rightEdge - index * colW
 }
 
 /**

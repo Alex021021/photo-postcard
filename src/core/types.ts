@@ -1,6 +1,41 @@
-export type PoemLang = 'zh' | 'en' | 'ko' | 'ja' | 'fr'
+export type PoemLang =
+  | 'zh'
+  | 'en'
+  | 'ko'
+  | 'ja'
+  | 'fr'
+  | 'de'
+  | 'es'
+  | 'ru'
+  | 'bo'
+  | 'mn-mong'
+  | 'mn'
+  | 'it'
+  | 'pt'
+  | 'ar'
+  | 'th'
+  | 'vi'
+  | 'hi'
 export type Writing = 'horizontal' | 'vertical'
-export const POEM_LANGS: readonly PoemLang[] = ['zh', 'en', 'ko', 'ja', 'fr']
+export const POEM_LANGS: readonly PoemLang[] = [
+  'zh',
+  'en',
+  'ko',
+  'ja',
+  'fr',
+  'de',
+  'es',
+  'ru',
+  'bo',
+  'mn-mong',
+  'mn',
+  'it',
+  'pt',
+  'ar',
+  'th',
+  'vi',
+  'hi',
+]
 
 export interface Raster {
   width: number

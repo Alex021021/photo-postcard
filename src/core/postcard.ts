@@ -55,6 +55,38 @@ export function composeBorders(
   return out
 }
 
+/** Inner border around the photo, then an outer border around that. */
+export function composeFrame(
+  image: Raster,
+  inner: Borders,
+  innerColor: [number, number, number],
+  outer: Borders,
+  outerColor: [number, number, number],
+): Raster {
+  const framed = composeBorders(image, inner, innerColor)
+  return composeBorders(framed, outer, outerColor)
+}
+
+/**
+ * Caption box inside one side of the inner border, after the outer border
+ * has been added around it.
+ */
+export function frameContentBox(
+  outputWidth: number,
+  outputHeight: number,
+  inner: Borders,
+  outer: Borders,
+  side: BorderSide,
+  padding: number,
+): ContentBox | null {
+  const shell = normalizeBorders(outer)
+  const innerWidth = outputWidth - shell.left - shell.right
+  const innerHeight = outputHeight - shell.top - shell.bottom
+  const box = contentBox(innerWidth, innerHeight, inner, side, padding)
+  if (!box) return null
+  return { ...box, x: box.x + shell.left, y: box.y + shell.top }
+}
+
 /** Inner rectangle of one border band, inset by padding. Null when the band is too thin. */
 export function contentBox(
   outputWidth: number,

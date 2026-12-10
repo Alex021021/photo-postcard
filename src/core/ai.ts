@@ -1,6 +1,6 @@
 import { describeLocalLook, measureLook, mergeLook, type StyleHints } from './look'
 import { resolveSuggestion, type PoemSuggestion, type RawCaption } from './poems'
-import type { Adjustments, Raster } from './types'
+import { POEM_LANGS, type Adjustments, type Raster } from './types'
 
 /**
  * Free OpenRouter models checked on 9 Dec 2026.
@@ -126,6 +126,18 @@ const LANG_NAME: Record<string, string> = {
   ko: 'Korean',
   ja: 'Japanese',
   fr: 'French',
+  de: 'German',
+  es: 'Spanish',
+  it: 'Italian',
+  pt: 'Portuguese',
+  ru: 'Russian',
+  bo: 'Tibetan',
+  'mn-mong': 'traditional Mongolian script',
+  mn: 'Mongolian in Cyrillic',
+  ar: 'Arabic',
+  th: 'Thai',
+  vi: 'Vietnamese',
+  hi: 'Hindi',
 }
 
 export function buildPoemPrompt(description: string, langs: readonly string[] = ['zh', 'en', 'ko', 'ja']): string {
@@ -399,18 +411,29 @@ export function extractJsonObject(text: string): Record<string, unknown> {
 
 export function parseCaptionJson(text: string): RawCaption {
   const obj = extractJsonObject(text)
-  const zh = pickString(obj, ['zh', 'chinese', 'line', 'text'])
-  const en = pickString(obj, ['en', 'english'])
-  const ko = pickString(obj, ['ko', 'korean'])
-  const ja = pickString(obj, ['ja', 'japanese'])
-  const fr = pickString(obj, ['fr', 'french'])
-  if (!zh && !en && !ko && !ja && !fr) throw new Error('missing line')
+  const extra: Record<string, string> = {}
+  for (const lang of POEM_LANGS) {
+    const value = pickString(obj, [lang])
+    if (value) extra[lang] = value
+  }
+  const zh = extra.zh || pickString(obj, ['chinese', 'line', 'text'])
+  const en = extra.en || pickString(obj, ['english'])
+  const ko = extra.ko || pickString(obj, ['korean'])
+  const ja = extra.ja || pickString(obj, ['japanese'])
+  const fr = extra.fr || pickString(obj, ['french'])
+  if (zh) extra.zh = zh
+  if (en) extra.en = en
+  if (ko) extra.ko = ko
+  if (ja) extra.ja = ja
+  if (fr) extra.fr = fr
+  if (!Object.values(extra).some((value) => value.trim())) throw new Error('missing line')
   return {
     zh,
     en,
     ko,
     ja,
     fr,
+    extra,
     author: pickString(obj, ['author', 'poet', 'authorZh']),
     title: pickString(obj, ['title', 'poem', 'source']),
   }
