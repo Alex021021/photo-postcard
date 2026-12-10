@@ -76,6 +76,7 @@ Then open [http://127.0.0.1:5173](http://127.0.0.1:5173). Drop in a JPEG or PNG,
 - **排字方向**：横排或竖排的开关在「题字」那一栏的前面。竖排时中文和日文自上而下、列从右到左，标点用竖排字形。传统蒙古文本身就是竖写，列从左到右。英文、藏文、阿拉伯文、泰文等整行旋转。选了某种文字才加载对应字体。
 - **题字**：横排或竖排。竖排时中文和日文自上而下、列从右到左，标点用竖排字形；英文、法文和韩文改成整行旋转。可以调字体（宋体、黑体、行书）、字号、颜色、行距和对齐。选竖排且还没手动改过边框时，靠右的白边会自动加宽。
 - **文字库**：条目放在 `src/data/library/*.json`。每条有 id、category、lang、text、translations（至少中文和英文）、author、source、year、tags。时调里的换行会按行排。没有年份的条目不显示年份。类别有古诗、新诗、俳句、时调、西诗、谚语、行旅、电影、歌词。语言还可以选拉丁语、梵语、土耳其语、波斯语、斯瓦希里语、爱尔兰语、希腊语、希伯来语。AI 只翻译勾选的语言。
+- **一键翻译**：在题字里点「翻译」，把当前这句译成已勾选的其他语言。每条译文可以改，取消勾选就不再印到明信片上。顺序是：诗库里已有的译文优先；没有的走免密钥的 [MyMemory](https://mymemory.translated.net/doc/spec.php)（`api.mymemory.translated.net`，匿名大约每天 5000 字符，按 IP 计）；设置里保存了 OpenRouter 密钥并勾选「文学翻译」时，改用免费模型，失败再退回 MyMemory。译文缓存在这台浏览器的 localStorage。传统蒙古文先译成西里尔蒙古语，再用 [gege-converter](https://github.com/gege-mn/gege-converter)（MIT）转成传统蒙古文，这是词典转写，请核对。某个语言译不出来时那一栏会标明，其他语言照常留下。照片不会因为翻译被上传。
 - **字体**：打包了 Noto Serif SC、Noto Serif JP、Noto Sans KR、Noto Sans SC、Noto Serif 和马善政楷书，中日韩都能画。
 - **预览和导出**：预览是缩小的。下载的 JPG / PNG 按原图像素再加上边框；只有成片超过手机画布上限（边长 4096、约 1677 万像素）时才整张缩小。详见上面「在手机上用」。
 
@@ -110,6 +111,10 @@ The horizontal / vertical control sits above the caption section. Vertical Chine
 
 Library entries live in `src/data/library/*.json` with id, category, lang, text, translations (zh and en, plus any other language), author, source, year, and tags. Line breaks inside an entry, such as a sijo, are drawn as separate lines. A missing year is left off the card. Categories include classical and modern poems, haiku, sijo, western verse, proverbs, travel, film, and lyrics. Languages also include Latin, Sanskrit, Turkish, Persian, Swahili, Irish, Greek, and Hebrew. An AI suggestion is translated only into the languages that are on.
 
+**Translate** turns the current line into the other checked languages. Each result stays editable, and unchecking a language takes it off the card. A translation already stored on the library entry is used first. Anything missing goes to [MyMemory](https://mymemory.translated.net/doc/spec.php) (`api.mymemory.translated.net`), which needs no key and allows about 5,000 characters a day per IP address. If an OpenRouter key is saved and **Literary translation** is checked, a free model translates instead, and a failure falls back to MyMemory. Results are cached in this browser's localStorage. Traditional Mongolian is translated into Cyrillic first, then converted with [gege-converter](https://github.com/gege-mn/gege-converter) (MIT). That converter is a dictionary, so the line should be checked. A language that cannot be translated is marked and the others are kept. Translation does not upload the photo.
+
+Firefox Translations ([mozilla/translations](https://github.com/mozilla/translations), Bergamot WASM, MPL-2.0) was not used: each direction is a 15–40 MB download, and the model list does not cover Tibetan, Mongolian, or Sanskrit. [transformers.js](https://github.com/xenova/transformers.js) with NLLB-200 does cover those scripts, but the model is hundreds of megabytes, which is a poor fit for a phone on a static page. LibreTranslate and Argos need a server, and the public language packs also miss those scripts. MyMemory answered `bo`, `sa`, and `mn` from the browser on 10 Dec 2026. The only app language it does not take directly is traditional Mongolian (`mn-mong`), which is the Cyrillic conversion above.
+
 Checked on 9 Dec 2026: vision defaults to `meta/muse-ember-1.1:free` (backups `nvidia/nemotron-3.5-super-vl:free`, `particle-ai/particle-1:free`). Those models misjudge warmth, so exposure, contrast, saturation, and warmth are measured from pixels; the model only supplies style words for tint, highlights, shadows, sharpness, and vignette. Poems default to `nvidia/nemotron-3-ultra-550b-a55b:free`, which is text-only and often takes about a minute, with a visible wait. A vision model describes the photo first. Poet and title are checked against the built-in list. There is no free image-editing model, so retouching stays local. Requests send `max_tokens` of at least 6000 so reasoning models do not come back empty. Change the ids in Settings, or the defaults in `src/core/ai.ts`.
 
 ## 给以后的命令行或 agent 用
@@ -139,7 +144,7 @@ The same functions are the stable core for a later CLI or agent skill. `npm run 
 npm test
 ```
 
-覆盖滑块、预设分组、竖排（右起列、竖排标点、拉丁文和韩文旋转）、边框加宽、诗库作者校正、电影和歌词的短句与署名、只要求所选语言的提示词、Lab 往返、两种色彩迁移、肤色遮罩、本地冷暖测量，以及 429 / 空回复时的模型切换和 `max_tokens >= 6000`。
+覆盖滑块、预设分组、竖排（右起列、竖排标点、拉丁文和韩文旋转）、边框加宽、诗库作者校正、电影和歌词的短句与署名、只要求所选语言的提示词、翻译（诗库优先、MyMemory、OpenRouter 回退、传统蒙古文转写、额度用尽）、Lab 往返、两种色彩迁移、肤色遮罩、本地冷暖测量，以及 429 / 空回复时的模型切换和 `max_tokens >= 6000`。
 
 The tests also cover preset groups, vertical layout (right-to-left columns, vertical punctuation, rotated Latin and Korean), the widened side border, short attributed film lines and lyrics, and a prompt that asks only for the selected languages.
 

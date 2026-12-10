@@ -16,7 +16,8 @@ function Shell() {
   const editor = useEditor()
   const { c, aiJob, now } = editor
   const elapsed = aiJob ? Math.max(0, Math.round((now - aiJob.started) / 1000)) : 0
-  const phase = aiJob?.phase === 'see' ? c.phaseSee : aiJob?.phase === 'grade' ? c.phaseGrade : c.phaseWrite
+  const phase =
+    aiJob?.phase === 'see' ? c.phaseSee : aiJob?.phase === 'grade' ? c.phaseGrade : aiJob?.phase === 'translate' ? c.phaseTranslate : c.phaseWrite
 
   return (
     <div className="app" data-testid="app">
