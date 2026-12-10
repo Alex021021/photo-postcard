@@ -15,13 +15,17 @@ import {
   type StyleAnalysis,
   type SuggestResult,
 } from './core/ai'
-import { IDENTITY_ADJUSTMENTS, type Adjustments, type Align, type BorderSide, type Borders, type PoemLang, type Raster, type StyleMethod } from './core/types'
+import { widenForVertical } from './core/captionLayout'
+import { IDENTITY_ADJUSTMENTS, type Adjustments, type Align, type BorderSide, type Borders, type PoemLang, type Raster, type StyleMethod, type Writing } from './core/types'
 import { matchingPreset, presetById } from './core/presets'
 import { equalizeBorders, normalizeBorders } from './core/postcard'
-import { matchPoemLine, normalizePoemKey, poemById, POEMS } from './core/poems'
-import { copy, type Copy, type UiLang } from './i18n'
+import { emptyLines, linesOfPoem, matchPoemLine, normalizePoemKey, poemById, POEMS } from './core/poems'
+import { copy, formatCopy, type Copy, type UiLang } from './i18n'
 import type { FontId } from './fonts'
-import { bitmapFromFile, bitmapFromUrl, fitSize, jpegDataUrl, rasterFromSource } from './render/images'
+import { publicUrl } from './publicUrl'
+import { exportPostcardAs } from './render/exportPostcard'
+import { bitmapFromFile, bitmapFromUrl, fitSize, jpegDataUrl, rasterFromSource, type LoadedBitmap } from './render/images'
+import { currentClientEnv, savePlan, shareOrOpen, triggerDownload } from './render/saveImage'
 
 const STORAGE_KEY = 'photo-postcard-settings-v1'
 const START_POEM = poemById('xing-yuan') ?? POEMS[0]
@@ -53,6 +57,8 @@ export interface EditorApi {
   textColor: string
   side: BorderSide
   align: Align
+  writing: Writing
+  leading: number
   showAuthor: boolean
   compare: boolean
   settingsOpen: boolean
@@ -63,6 +69,8 @@ export interface EditorApi {
   poemModel: string
   poemFallbacks: string
   loadError: string
+  resolutionNote: string
+  saveSheet: SaveSheetState | null
   styleMessage: string
   poemMessage: string
   exporting: boolean
@@ -92,12 +100,16 @@ export interface EditorApi {
   setTextColor: (value: string) => void
   setSide: (side: BorderSide) => void
   setAlign: (align: Align) => void
+  setWriting: (writing: Writing) => void
+  setLeading: (value: number) => void
   setShowAuthor: (value: boolean) => void
   clearWords: () => void
   suggestPoem: () => Promise<void>
   readStyle: () => Promise<void>
   cancelAi: () => void
   exportImage: (type: 'jpeg' | 'png') => Promise<void>
+  closeSaveSheet: () => void
+  shareSave: () => Promise<void>
   setSettingsOpen: (value: boolean) => void
   setApiKey: (value: string) => void
   setShowKey: (value: boolean) => void
@@ -108,6 +120,12 @@ export interface EditorApi {
 }
 
 const EditorContext = createContext<EditorApi | null>(null)
+
+export interface SaveSheetState {
+  url: string
+  filename: string
+  mode: 'ios' | 'android'
+}
 
 interface Stored {
   lang?: UiLang
@@ -160,7 +178,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [borders, setBorders] = useState<Borders>({ top: 72, right: 72, bottom: 200, left: 72 })
   const [linked, setLinkedState] = useState(false)
   const [borderColor, setBorderColor] = useState('#ffffff')
-  const [texts, setTexts] = useState<Record<PoemLang, string>>({ ...START_POEM.lines })
+  const [texts, setTexts] = useState<Record<PoemLang, string>>({ ...linesOfPoem(START_POEM) })
   const [poemId, setPoemId] = useState<string | null>(START_POEM.id)
   const [langs, setLangs] = useState<PoemLang[]>(['zh', 'en'])
   const [fontId, setFontId] = useState<FontId>('serif')
@@ -168,6 +186,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [textColor, setTextColor] = useState('#241c17')
   const [side, setSide] = useState<BorderSide>('bottom')
   const [align, setAlign] = useState<Align>('center')
+  const [writing, setWritingState] = useState<Writing>('horizontal')
+  const [leading, setLeading] = useState(1.36)
   const [showAuthor, setShowAuthor] = useState(true)
   const [compare, setCompare] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -182,6 +202,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     stored.poemFallbacks ?? 'meta/muse-ember-1.1:free\nnvidia/nemotron-3.5-lightning:free',
   )
   const [loadError, setLoadError] = useState('')
+  const [scaledTo, setScaledTo] = useState<{ w: number; h: number } | null>(null)
+  const [saveSheet, setSaveSheet] = useState<SaveSheetState | null>(null)
+  const saveBlob = useRef<Blob | null>(null)
   const [styleMessage, setStyleMessage] = useState('')
   const [poemMessage, setPoemMessage] = useState('')
   const [exporting, setExporting] = useState(false)
@@ -211,7 +234,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const c = copy[lang]
   const activePreset = useMemo(() => matchingPreset(adjustments), [adjustments])
 
-  function adoptPhoto(next: ImageBitmap, name: string) {
+  function adoptPhoto(loaded: LoadedBitmap, name: string) {
+    const next = loaded.bitmap
     setBitmap((prev) => {
       prev?.close()
       return next
@@ -219,19 +243,27 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     setPhotoName(name)
     setPhotoWidth(next.width)
     setPhotoHeight(next.height)
+    const reduced = loaded.originalWidth * loaded.originalHeight > next.width * next.height * 1.02
+    setScaledTo(reduced ? { w: next.width, h: next.height } : null)
     const fit = fitSize(next.width, next.height, 1200)
     setPreview(rasterFromSource(next, fit.width, fit.height))
     setPhotoScale(fit.width / next.width)
     setLoadError('')
     if (!frameTouched.current) {
       const short = Math.min(next.width, next.height)
-      const margin = Math.round(short * 0.05)
-      setBorders({
-        top: margin,
-        left: margin,
-        right: margin,
-        bottom: Math.round(short * 0.16),
-      })
+      if (writing === 'vertical') {
+        const nextSide: BorderSide = side === 'top' || side === 'bottom' ? 'right' : side
+        setSide(nextSide)
+        setBorders(widenForVertical({ top: 0, right: 0, bottom: 0, left: 0 }, nextSide, next.width, next.height))
+      } else {
+        const margin = Math.round(short * 0.05)
+        setBorders({
+          top: margin,
+          left: margin,
+          right: margin,
+          bottom: Math.round(short * 0.16),
+        })
+      }
     }
     if (!fontTouched.current) setFontSizeState(Math.round(Math.min(next.width, next.height) * 0.042))
   }
@@ -246,9 +278,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 
   async function loadFile(file: File, target: 'photo' | 'reference' = 'photo') {
     try {
-      const next = await bitmapFromFile(file)
-      if (target === 'reference') adoptReference(next, file.name)
-      else adoptPhoto(next, file.name)
+      const loaded = await bitmapFromFile(file)
+      if (target === 'reference') adoptReference(loaded.bitmap, file.name)
+      else adoptPhoto(loaded, file.name)
     } catch {
       setLoadError(copy[langRef.current].loadFailed)
     }
@@ -256,9 +288,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 
   async function loadSample(kind: 'landscape' | 'golden' | 'portrait', target: 'photo' | 'reference' = 'photo') {
     try {
-      const next = await bitmapFromUrl(`/samples/${kind}.jpg`)
-      if (target === 'reference') adoptReference(next, `${kind}.jpg`)
-      else adoptPhoto(next, `${kind}.jpg`)
+      const loaded = await bitmapFromUrl(publicUrl(`samples/${kind}.jpg`))
+      if (target === 'reference') adoptReference(loaded.bitmap, `${kind}.jpg`)
+      else adoptPhoto(loaded, `${kind}.jpg`)
     } catch {
       setLoadError(copy[langRef.current].loadFailed)
     }
@@ -271,6 +303,14 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   function applyPreset(id: string) {
     const preset = presetById(id)
     if (preset) setAdjustments(preset)
+  }
+
+  function setWriting(value: Writing) {
+    setWritingState(value)
+    if (value !== 'vertical' || photoWidth <= 0) return
+    const nextSide: BorderSide = side === 'top' || side === 'bottom' ? 'right' : side
+    setSide(nextSide)
+    if (!frameTouched.current) setBorders(widenForVertical(borders, nextSide, photoWidth, photoHeight))
   }
 
   function setBorder(edge: BorderSide, value: number) {
@@ -297,7 +337,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     const poem = poemById(id)
     if (!poem) return
     setPoemId(poem.id)
-    setTexts({ ...poem.lines })
+    setTexts(linesOfPoem(poem))
     if (poem.authorZh) setShowAuthor(true)
   }
 
@@ -338,6 +378,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
         poemFallbacks: linesOf(poemFallbacks),
         visionModel,
         visionFallbacks: linesOf(visionFallbacks),
+        langs: langs.length ? langs : ['zh'],
         imageDataUrl: jpegDataUrl(small, 0.8),
         signal: ctrl.signal,
         onPhase: (phase) => {
@@ -358,7 +399,12 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   function applySuggestion(result: SuggestResult) {
     const text = copy[langRef.current]
     const suggestion = result.suggestion
-    setTexts(suggestion.lines)
+    setTexts(() => {
+      const next = emptyLines()
+      const chosen = langs.length ? langs : (['zh'] as PoemLang[])
+      for (const lang of chosen) next[lang] = suggestion.lines[lang] ?? ''
+      return next
+    })
     setPoemId(suggestion.poemId)
     if (suggestion.author) setShowAuthor(true)
     const bits: string[] = []
@@ -426,8 +472,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     if (!bitmap || !preview) return
     setExporting(true)
     try {
-      const { exportPostcardAs } = await import('./render/exportPostcard')
-      const blob = await exportPostcardAs({
+      const { blob } = await exportPostcardAs({
         bitmap,
         adjustments,
         beauty: beautyOn ? beautyAmount : 0,
@@ -445,22 +490,44 @@ export function EditorProvider({ children }: { children: ReactNode }) {
         textColor,
         side,
         align,
+        writing,
+        leading,
         showAuthor,
       }, type === 'jpeg' ? 'image/jpeg' : 'image/png')
       const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')
-      const anchor = document.createElement('a')
+      const filename = `postcard-${stamp}.${type === 'jpeg' ? 'jpg' : 'png'}`
+      const plan = savePlan(currentClientEnv())
+      if (plan !== 'ios-sheet') triggerDownload(blob, filename)
+      if (plan === 'download') return
       const url = URL.createObjectURL(blob)
-      anchor.href = url
-      anchor.download = `postcard-${stamp}.${type === 'jpeg' ? 'jpg' : 'png'}`
-      document.body.appendChild(anchor)
-      anchor.click()
-      anchor.remove()
-      setTimeout(() => URL.revokeObjectURL(url), 2500)
+      saveBlob.current = blob
+      setSaveSheet((current) => {
+        if (current) URL.revokeObjectURL(current.url)
+        return {
+          url,
+          filename,
+          mode: plan === 'ios-sheet' ? 'ios' : 'android',
+        }
+      })
     } catch {
       setLoadError(copy[langRef.current].aiFailed)
     } finally {
       setExporting(false)
     }
+  }
+
+  function closeSaveSheet() {
+    setSaveSheet((current) => {
+      if (current) URL.revokeObjectURL(current.url)
+      return null
+    })
+    saveBlob.current = null
+  }
+
+  async function shareSave() {
+    const blob = saveBlob.current
+    if (!blob || !saveSheet) return
+    await shareOrOpen(blob, saveSheet.filename, saveSheet.url)
   }
 
   const api: EditorApi = {
@@ -490,6 +557,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     textColor,
     side,
     align,
+    writing,
+    leading,
     showAuthor,
     compare,
     settingsOpen,
@@ -500,6 +569,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     poemModel,
     poemFallbacks,
     loadError,
+    resolutionNote: scaledTo ? formatCopy(c.scaledPhoto, scaledTo) : '',
+    saveSheet,
     styleMessage,
     poemMessage,
     exporting,
@@ -535,15 +606,19 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     setTextColor,
     setSide,
     setAlign,
+    setWriting,
+    setLeading,
     setShowAuthor,
     clearWords: () => {
-      setTexts({ zh: '', en: '', ko: '', ja: '' })
+      setTexts({ zh: '', en: '', ko: '', ja: '', fr: '' })
       setPoemId(null)
     },
     suggestPoem,
     readStyle,
     cancelAi,
     exportImage,
+    closeSaveSheet,
+    shareSave,
     setSettingsOpen,
     setApiKey,
     setShowKey,

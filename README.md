@@ -1,8 +1,10 @@
 # 照片明信片 / Photo Postcard
 
-在浏览器里把一张普通照片修一修，配上白边和一句诗，再按原图分辨率导出。修图、配色和排版都在本地完成，不需要装 Python，也不需要会写代码。
+在浏览器里把一张普通照片修一修，配上白边和一句诗，再导出。修图、配色和排版都在本地完成，不需要装 Python，也不需要会写代码。
 
-Retouch an ordinary photo in the browser, set it in a white margin with a line of poetry, and download it at the original resolution. Grading, color transfer, and layout all run on your machine.
+手机直接打开：**[https://alex021021.github.io/photo-postcard/](https://alex021021.github.io/photo-postcard/)**
+
+Retouch an ordinary photo in the browser, set it in a white margin with a line of poetry, and download it. Grading, color transfer, and layout all run on your machine. On a phone, open **[https://alex021021.github.io/photo-postcard/](https://alex021021.github.io/photo-postcard/)**.
 
 ![中文界面](docs/screenshots/ui-zh.png)
 
@@ -17,6 +19,32 @@ Retouch an ordinary photo in the browser, set it in a white margin with a line o
 ![四种语言](docs/screenshots/postcard-languages.jpg)
 
 手机上界面会改成上下排列。窄屏截图：`docs/screenshots/ui-mobile.png`。
+
+## 在手机上用
+
+用 Safari 或 Chrome 打开 [https://alex021021.github.io/photo-postcard/](https://alex021021.github.io/photo-postcard/)。可以加到主屏幕，下次就不用找链接。
+
+1. 点「选择照片」从相册选，或点「拍照」用相机拍。也可以先打开漓江、人像或暖色示例。
+2. 滑块的可点区域有大约 44 像素高，手指拖得动。边框、字体和语言开关同样按手指的大小留了空隙。
+3. 点「下载 JPG」或「下载 PNG」。
+   - **iPhone：** Safari 经常忽略这种下载链接。页面会打开「保存到手机」：点「分享保存」放进照片，或长按图片选「存储图像」，也可以「在新标签页打开」再保存。
+   - **Android：** Chrome 会直接开始下载。如果下载列表里没有文件，用同一个面板里的分享或新标签页。
+4. 设置里的 OpenRouter 密钥只存在这台手机的浏览器里（localStorage）。仓库和 GitHub Actions 里都没有这把密钥，工作流也不会读取它。不填密钥，修图和明信片都能用。
+
+预览最长边是 1200 像素。导出尽量保持照片原来的像素。iOS Safari 能稳定绘制的画布大约是边长 4096、总像素 16,777,216。一张 12MP 照片（约 4032×3024）在加上白边之后如果还在这个范围里，就按原图导出；默认白边会让横构图的 12MP 成片宽大约 4334 像素，这时整张明信片（照片、白边和字一起）会缩到长边 4096 以内，仍然超过一千万像素。更大的照片（例如 48MP）会在解码后先缩小到这个上限再编辑，避免手机浏览器因为内存被关掉。成片尺寸显示在预览下面，被缩小的时候会注明「已按画布上限缩小」。
+
+## On a phone
+
+Open [https://alex021021.github.io/photo-postcard/](https://alex021021.github.io/photo-postcard/) in Safari or Chrome. Add it to the home screen if you want it one tap away.
+
+1. Tap **Choose photo** for the gallery, or **Take photo** for the camera. The Li River, portrait, and warm samples are on the page as well.
+2. Slider hit areas are about 44px tall, so a finger can drag them. Border fields, font choices, and language toggles use the same touch size.
+3. Tap **Download JPG** or **Download PNG**.
+   - **iPhone:** Safari often ignores a download link for this kind of file. A **Save on this phone** sheet opens: tap **Share to save** to put it in Photos, long-press the picture and choose Save Image, or **Open in a new tab** and save from there.
+   - **Android:** Chrome starts the download. If the file does not show up, use Share or the new tab in the same sheet.
+4. An OpenRouter key typed into Settings stays in that browser's localStorage only. It is not in the repository, and the GitHub Actions workflow does not read a key. The retouch and postcard tools work with no key.
+
+The preview long edge is 1200px. Export keeps the photo's own pixels when the finished card fits on a phone canvas. iOS Safari reliably paints canvases up to 4096px on a side and 16,777,216 pixels. A 12MP photo (about 4032×3024) exports at the original size when the white border stays inside that limit. The default border makes a landscape 12MP card about 4334px wide, so the whole card — photo, border, and type — is scaled to a 4096px long edge, still above ten megapixels. Larger photos (for example 48MP) are reduced to that cap as they are decoded, so the browser tab is not killed for memory. The size under the preview says when this happened.
 
 ## 运行
 
@@ -41,13 +69,14 @@ Then open [http://127.0.0.1:5173](http://127.0.0.1:5173). Drop in a JPEG or PNG,
 ## 功能
 
 - **影调滑块**：曝光（±100 约等于 ±2 档）、对比、饱和、色温、色调、高光、阴影、锐化、暗角。调完还能再改。
-- **一键预设**：柔光清晨、黄金时刻、胶片、冷调电影、日系清透、黑白。预设会换掉滑块，叠在色彩迁移之上。
+- **影调预设**：分三组。经典（原片、柔光清晨、黄金时刻、胶片、冷调电影、日系清透、黑白），电影感（王家卫、韦斯·安德森、橙青、矩阵绿、艾米莉、是枝裕和、张艺谋红），杂志与获奖（波特拉、维尔维亚、国家地理、马格南、风光）。这些是滑块参数做出的近似，不是电影或杂志的原片，仓库里也不放那些图片。缩略图用自带的示例照片现算。喜欢某一幕，把截图当作参考图上传即可。
 - **参照样片**：上传一张喜欢的照片，用 Lab 色彩统计（Reinhard）或直方图匹配把它的颜色迁过来，强度可调。迁移之后滑块仍然有效。
 - **肤色柔化**：可选。只模糊检测到的肤色，并尽量保住轮廓。没有人脸时几乎看不出变化。
-- **明信片边框**：四边各自调像素，也可以四边联动；边框颜色自选。
-- **题字**：内置古诗词和短句，每句都有中文、英文、韩文、日文。可选语言、字体（宋体、黑体、行书）、字号、颜色、放在哪一条边、对齐，以及要不要印作者。
+- **明信片边框**：四边各自调像素，也可以四边联动；边框颜色自选。文字可以放在上、下、左、右任意一边。
+- **题字**：横排或竖排。竖排时中文和日文自上而下、列从右到左，标点用竖排字形；英文、法文和韩文改成整行旋转。可以调字体（宋体、黑体、行书）、字号、颜色、行距和对齐。选竖排且还没手动改过边框时，靠右的白边会自动加宽。
+- **文字库**：古诗词，加上一两句广泛引用的电影对白和歌词，注明片名或歌名、年份和说话的人。可以按类别和语言筛选，也可以自己写。语言是可多选的，可以只留中文或只留英文，顺序按点选的先后。AI 建议只翻译你勾选的语言。
 - **字体**：打包了 Noto Serif SC、Noto Serif JP、Noto Sans KR、Noto Sans SC、Noto Serif 和马善政楷书，中日韩都能画。
-- **预览和导出**：预览是缩小的，下载的 JPG / PNG 按原图像素再加上边框，不把照片缩小。
+- **预览和导出**：预览是缩小的。下载的 JPG / PNG 按原图像素再加上边框；只有成片超过手机画布上限（边长 4096、约 1677 万像素）时才整张缩小。详见上面「在手机上用」。
 
 ## 可选的 AI
 
@@ -71,6 +100,12 @@ Then open [http://127.0.0.1:5173](http://127.0.0.1:5173). Drop in a JPEG or PNG,
 - 推理模型如果 `max_tokens` 太小会返回空内容。请求固定带上至少 6000。
 
 An OpenRouter key is optional and stays in this browser. Free models still require a key, and the free tier is about 20 requests per minute and 50 per day. A 429, an empty reply, or unparseable text falls through to the next model.
+
+Presets are grouped: Classic, Film looks (inspired by Wong Kar-wai, Wes Anderson, an orange-and-teal grade, The Matrix, Amélie, Kore-eda, and Zhang Yimou), and Magazine & awards (Portra, Velvia, National Geographic, Magnum, landscape). They are slider grades, not film stills or magazine photos, and the repo does not ship those pictures. Thumbnails are rendered from the bundled sample. Upload your own screenshot of a scene as the reference photo.
+
+Borders stay independent on all four sides, and the line can sit on any side. Writing is horizontal or vertical. Vertical Chinese and Japanese run top to bottom in right-to-left columns, with vertical punctuation; English, French, and Korean rotate as a line. Font, size, color, line spacing, and alignment are all adjustable. Choosing vertical before you edit the frame widens the right border.
+
+The library holds classical poems plus short, widely cited film lines and lyrics, each with title, year, and speaker or artist. Filter by category and language, or type your own text. Languages are a multi-select: one language is enough, and the order is the order you turn them on. An AI suggestion is translated only into the languages you selected.
 
 Checked on 9 Dec 2026: vision defaults to `meta/muse-ember-1.1:free` (backups `nvidia/nemotron-3.5-super-vl:free`, `particle-ai/particle-1:free`). Those models misjudge warmth, so exposure, contrast, saturation, and warmth are measured from pixels; the model only supplies style words for tint, highlights, shadows, sharpness, and vignette. Poems default to `nvidia/nemotron-3-ultra-550b-a55b:free`, which is text-only and often takes about a minute, with a visible wait. A vision model describes the photo first. Poet and title are checked against the built-in list. There is no free image-editing model, so retouching stays local. Requests send `max_tokens` of at least 6000 so reasoning models do not come back empty. Change the ids in Settings, or the defaults in `src/core/ai.ts`.
 
@@ -101,7 +136,9 @@ The same functions are the stable core for a later CLI or agent skill. `npm run 
 npm test
 ```
 
-覆盖滑块、Lab 往返、两种色彩迁移、肤色遮罩、边框几何、诗库作者校正、本地冷暖测量（忽略模型给的色温数字），以及 429 / 空回复时的模型切换和 `max_tokens >= 6000`。
+覆盖滑块、预设分组、竖排（右起列、竖排标点、拉丁文和韩文旋转）、边框加宽、诗库作者校正、电影和歌词的短句与署名、只要求所选语言的提示词、Lab 往返、两种色彩迁移、肤色遮罩、本地冷暖测量，以及 429 / 空回复时的模型切换和 `max_tokens >= 6000`。
+
+The tests also cover preset groups, vertical layout (right-to-left columns, vertical punctuation, rotated Latin and Korean), the widened side border, short attributed film lines and lyrics, and a prompt that asks only for the selected languages.
 
 ## 示例照片
 
@@ -115,3 +152,15 @@ npm test
 - 命令行也能画中日韩文字
 - 包成 agent skill 时直接调用 `src/core`
 - 如果以后免费目录里出现改图模型，再考虑接到同一套滑块后面。截至 2026-12-09 还没有。
+
+## 发布到 GitHub Pages
+
+推送到 `main` 时，`.github/workflows/pages.yml` 会安装依赖、跑 `npm test`，用 `actions/configure-pages` 读到的 base path 执行 `npm run build`（这个仓库是 `/photo-postcard/`，样图、字体和打包出来的脚本都带这个前缀），再用 `actions/upload-pages-artifact` 和 `actions/deploy-pages` 发布。工作流里没有密钥。
+
+**第一次部署之前**，要在仓库里打开 Settings → Pages → Build and deployment → Source，选 **GitHub Actions**。`actions/configure-pages` 默认用 `GITHUB_TOKEN`，不能替你打开 Pages（自动打开需要另外的管理员令牌，这个仓库没有放）。没选这项时，第一次部署会失败；选好之后重新跑那次工作流，或再推一次 `main`，网站就会出现在 [https://alex021021.github.io/photo-postcard/](https://alex021021.github.io/photo-postcard/)。
+
+## Deploying to GitHub Pages
+
+A push to `main` runs `.github/workflows/pages.yml`: install, `npm test`, `npm run build` with the base path from `actions/configure-pages` (`/photo-postcard/` for this repo, so sample photos, fonts, and bundled scripts load under that prefix), then `actions/upload-pages-artifact` and `actions/deploy-pages`. The workflow has no secrets.
+
+**Before the first deploy**, set Settings → Pages → Build and deployment → Source to **GitHub Actions**. `actions/configure-pages` uses the default `GITHUB_TOKEN` and will not turn Pages on for you (doing that automatically needs a separate admin token, which this repo does not store). Until that source is selected, the first deploy fails. After you select it, re-run the workflow or push to `main` again. The site is [https://alex021021.github.io/photo-postcard/](https://alex021021.github.io/photo-postcard/).

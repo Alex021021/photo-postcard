@@ -1,4 +1,6 @@
-export type PoemLang = 'zh' | 'en' | 'ko' | 'ja'
+export type PoemLang = 'zh' | 'en' | 'ko' | 'ja' | 'fr'
+export type Writing = 'horizontal' | 'vertical'
+export const POEM_LANGS: readonly PoemLang[] = ['zh', 'en', 'ko', 'ja', 'fr']
 
 export interface Raster {
   width: number

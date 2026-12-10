@@ -1,5 +1,6 @@
 import { Panels } from './components/Panels'
 import { PreviewPane } from './components/PreviewPane'
+import { SaveSheet } from './components/SaveSheet'
 import { SettingsDialog } from './components/SettingsDialog'
 import { EditorProvider, useEditor } from './editor'
 
@@ -59,6 +60,7 @@ function Shell() {
         <Panels />
       </main>
       <SettingsDialog />
+      <SaveSheet />
     </div>
   )
 }

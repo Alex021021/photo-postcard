@@ -1,7 +1,8 @@
 import { parseHex } from '../core/color'
+import { exportFit, type ExportFit } from '../core/limits'
 import { processPhoto } from '../core/pipeline'
 import { composeBorders, contentBox, formatAttribution, poemById, scaleBorders } from '../core'
-import type { Adjustments, Align, BorderSide, Borders, PoemLang, Raster, StyleMethod } from '../core/types'
+import type { Adjustments, Align, BorderSide, Borders, PoemLang, Raster, StyleMethod, Writing } from '../core/types'
 import { ensureFonts, fontChoice, type FontId } from '../fonts'
 import { drawCaption } from './drawCaption'
 import { rasterFromSource } from './images'
@@ -24,52 +25,61 @@ export interface ExportRequest {
   textColor: string
   side: BorderSide
   align: Align
+  writing: Writing
+  leading: number
   showAuthor: boolean
   /** When set, the photo is already this raster and borders/font are already scaled. */
   framed?: Raster
   scale?: number
 }
 
-export async function exportPostcard(request: ExportRequest): Promise<Blob> {
-  const full = rasterFromSource(request.bitmap, request.bitmap.width, request.bitmap.height)
-  const processed = request.compare
-    ? full
-    : processPhoto(full, {
-        adjustments: request.adjustments,
-        beauty: request.beauty,
-        reference: request.reference,
-        styleMethod: request.styleMethod,
-        styleStrength: request.styleStrength,
-      })
-  const framed = composeBorders(processed, request.borders, parseHex(request.borderColor))
-  await ensureFonts(request.fontSize)
-  const canvas = document.createElement('canvas')
-  paintFramed(canvas, framed, request, 1)
-  const type = 'image/jpeg'
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((value) => (value ? resolve(value) : reject(new Error('export'))), type, 0.92)
-  })
-  return blob
+export interface ExportedPostcard {
+  blob: Blob
+  fit: ExportFit
 }
 
-export async function exportPostcardAs(request: ExportRequest, mime: 'image/jpeg' | 'image/png'): Promise<Blob> {
-  const full = rasterFromSource(request.bitmap, request.bitmap.width, request.bitmap.height)
-  const processed = request.compare
-    ? full
-    : processPhoto(full, {
+async function renderExport(request: ExportRequest, mime: 'image/jpeg' | 'image/png'): Promise<ExportedPostcard> {
+  const fit = exportFit(request.bitmap.width, request.bitmap.height, request.borders)
+  let source: Raster | null = rasterFromSource(request.bitmap, fit.photoWidth, fit.photoHeight)
+  let processed: Raster | null = request.compare
+    ? source
+    : processPhoto(source, {
         adjustments: request.adjustments,
         beauty: request.beauty,
         reference: request.reference,
         styleMethod: request.styleMethod,
         styleStrength: request.styleStrength,
       })
-  const framed = composeBorders(processed, request.borders, parseHex(request.borderColor))
-  await ensureFonts(request.fontSize)
+  if (processed !== source) source = null
+  let framed: Raster | null = composeBorders(processed, fit.borders, parseHex(request.borderColor))
+  if (framed !== processed) processed = null
+  const fontScale = request.bitmap.width > 0 ? fit.photoWidth / request.bitmap.width : 1
+  await ensureFonts(request.fontSize * fontScale)
   const canvas = document.createElement('canvas')
-  paintFramed(canvas, framed, request, 1)
-  return await new Promise<Blob>((resolve, reject) => {
+  paintFramed(
+    canvas,
+    framed,
+    { ...request, borders: fit.borders, fontSize: request.fontSize * fontScale },
+    1,
+  )
+  framed = null
+  const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((value) => (value ? resolve(value) : reject(new Error('export'))), mime, 0.92)
   })
+  canvas.width = 0
+  canvas.height = 0
+  return { blob, fit }
+}
+
+export async function exportPostcard(request: ExportRequest): Promise<Blob> {
+  return (await renderExport(request, 'image/jpeg')).blob
+}
+
+export async function exportPostcardAs(
+  request: ExportRequest,
+  mime: 'image/jpeg' | 'image/png',
+): Promise<ExportedPostcard> {
+  return renderExport(request, mime)
 }
 
 export function paintFramed(
@@ -77,7 +87,18 @@ export function paintFramed(
   framed: Raster,
   request: Pick<
     ExportRequest,
-    'borders' | 'texts' | 'poemId' | 'langs' | 'fontId' | 'fontSize' | 'textColor' | 'side' | 'align' | 'showAuthor'
+    | 'borders'
+    | 'texts'
+    | 'poemId'
+    | 'langs'
+    | 'fontId'
+    | 'fontSize'
+    | 'textColor'
+    | 'side'
+    | 'align'
+    | 'writing'
+    | 'leading'
+    | 'showAuthor'
   >,
   scale: number,
 ): void {
@@ -107,21 +128,22 @@ export function paintFramed(
     color: request.textColor,
     align: request.align,
     side: request.side,
+    writing: request.writing,
+    leading: request.leading,
   })
 }
 
 export function captionLines(
   request: Pick<ExportRequest, 'texts' | 'langs' | 'poemId' | 'showAuthor'>,
 ): { text: string; lang: string }[] {
-  const order: PoemLang[] = ['zh', 'en', 'ko', 'ja']
-  const lines = order
-    .filter((lang) => request.langs.includes(lang) && request.texts[lang].trim())
+  const lines = request.langs
+    .filter((lang) => (request.texts[lang] ?? '').trim())
     .map((lang) => ({ text: request.texts[lang].trim(), lang }))
   if (request.showAuthor && request.poemId) {
     const poem = poemById(request.poemId)
-    const english = !request.langs.includes('zh') && request.langs.includes('en')
-    const credit = poem ? formatAttribution(poem, english) : ''
-    if (credit) lines.push({ text: credit, lang: english ? 'en' : 'zh' })
+    const primary = request.langs.find((lang) => (request.texts[lang] ?? '').trim())
+    const credit = poem ? formatAttribution(poem, primary !== 'zh') : ''
+    if (credit) lines.push({ text: credit, lang: primary === 'zh' ? 'zh' : 'en' })
   }
   return lines
 }

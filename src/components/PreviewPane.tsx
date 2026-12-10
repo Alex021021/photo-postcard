@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { parseHex } from '../core/color'
+import { exportFit } from '../core/limits'
 import { composeBorders, scaleBorders } from '../core/postcard'
 import { processPhoto } from '../core/pipeline'
 import { useEditor } from '../editor'
@@ -35,6 +36,8 @@ export function PreviewPane() {
     textColor,
     side,
     align,
+    writing,
+    leading,
     showAuthor,
     exporting,
     bitmap,
@@ -96,6 +99,8 @@ export function PreviewPane() {
         textColor,
         side,
         align,
+        writing,
+        leading,
         showAuthor,
       },
       photoScale,
@@ -121,13 +126,14 @@ export function PreviewPane() {
     textColor,
     side,
     align,
+    writing,
+    leading,
     showAuthor,
     photoScale,
     fontTick,
   ])
 
-  const outW = photoWidth ? photoWidth + borders.left + borders.right : 0
-  const outH = photoHeight ? photoHeight + borders.top + borders.bottom : 0
+  const fit = photoWidth > 0 ? exportFit(photoWidth, photoHeight, borders) : null
 
   return (
     <section
@@ -166,9 +172,10 @@ export function PreviewPane() {
           {c.compare}
         </button>
         <p className="dims">
-          {outW > 0 ? (
+          {fit ? (
             <>
-              {c.outputSize} {photoWidth}×{photoHeight} → {outW}×{outH}
+              {c.outputSize} {photoWidth}×{photoHeight} → {fit.width}×{fit.height}
+              {fit.capped ? <span className="dims-note"> · {c.cappedShort}</span> : null}
             </>
           ) : (
             c.subtitle
