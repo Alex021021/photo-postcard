@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { parseHex } from '../core/color'
 import { exportFit } from '../core/limits'
-import { composeBorders, scaleBorders } from '../core/postcard'
+import { composeFrame, scaleBorders } from '../core/postcard'
 import { processPhoto } from '../core/pipeline'
 import { useEditor } from '../editor'
-import { ensureFonts } from '../fonts'
+import { ensureFonts, ensureLangFonts } from '../fonts'
+import { prepareCaptionRuns } from '../render/verticalRun'
 import { paintFramed } from '../render/exportPostcard'
 
 export function PreviewPane() {
@@ -27,7 +28,9 @@ export function PreviewPane() {
     styleStrength,
     compare,
     borders,
+    outerBorders,
     borderColor,
+    outerColor,
     texts,
     poemId,
     langs,
@@ -57,7 +60,13 @@ export function PreviewPane() {
           styleMethod,
           styleStrength,
         })
-    return composeBorders(photo, scaleBorders(borders, photoScale), parseHex(borderColor))
+    return composeFrame(
+      photo,
+      scaleBorders(borders, photoScale),
+      parseHex(borderColor),
+      scaleBorders(outerBorders, photoScale),
+      parseHex(outerColor),
+    )
   }, [
     preview,
     compare,
@@ -68,8 +77,10 @@ export function PreviewPane() {
     styleMethod,
     styleStrength,
     borders,
+    outerBorders,
     photoScale,
     borderColor,
+    outerColor,
   ])
 
   useEffect(() => {
@@ -86,38 +97,54 @@ export function PreviewPane() {
     const canvas = canvasRef.current
     const stage = stageRef.current
     if (!canvas || !stage || !framed) return
-    paintFramed(
-      canvas,
-      framed,
-      {
-        borders,
-        texts,
-        poemId,
-        langs,
-        fontId,
-        fontSize,
-        textColor,
-        side,
-        align,
-        writing,
-        leading,
-        showAuthor,
-      },
-      photoScale,
-    )
-    const fit = () => {
-      const rect = stage.getBoundingClientRect()
-      const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height, 1)
-      canvas.style.width = `${Math.max(1, canvas.width * scale)}px`
-      canvas.style.height = `${Math.max(1, canvas.height * scale)}px`
+    let alive = true
+    let observer: ResizeObserver | null = null
+    const fontSizePx = Math.max(10, fontSize * photoScale)
+    const lines = langs
+      .filter((lang) => (texts[lang] ?? '').trim())
+      .map((lang) => ({ text: texts[lang].trim(), lang }))
+    void (async () => {
+      await ensureLangFonts(langs, fontSizePx)
+      await prepareCaptionRuns(lines, fontSizePx, textColor)
+      if (!alive || !canvasRef.current || !stageRef.current) return
+      paintFramed(
+        canvas,
+        framed,
+        {
+          borders,
+          outerBorders,
+          texts,
+          poemId,
+          langs,
+          fontId,
+          fontSize,
+          textColor,
+          side,
+          align,
+          writing,
+          leading,
+          showAuthor,
+        },
+        photoScale,
+      )
+      const fitCanvas = () => {
+        const rect = stage.getBoundingClientRect()
+        const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height, 1)
+        canvas.style.width = `${Math.max(1, canvas.width * scale)}px`
+        canvas.style.height = `${Math.max(1, canvas.height * scale)}px`
+      }
+      fitCanvas()
+      observer = new ResizeObserver(fitCanvas)
+      observer.observe(stage)
+    })()
+    return () => {
+      alive = false
+      observer?.disconnect()
     }
-    fit()
-    const observer = new ResizeObserver(fit)
-    observer.observe(stage)
-    return () => observer.disconnect()
   }, [
     framed,
     borders,
+    outerBorders,
     texts,
     poemId,
     langs,
@@ -133,7 +160,7 @@ export function PreviewPane() {
     fontTick,
   ])
 
-  const fit = photoWidth > 0 ? exportFit(photoWidth, photoHeight, borders) : null
+  const fit = photoWidth > 0 ? exportFit(photoWidth, photoHeight, borders, outerBorders) : null
 
   return (
     <section

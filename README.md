@@ -72,9 +72,10 @@ Then open [http://127.0.0.1:5173](http://127.0.0.1:5173). Drop in a JPEG or PNG,
 - **影调预设**：分三组。经典（原片、柔光清晨、黄金时刻、胶片、冷调电影、日系清透、黑白），电影感（王家卫、韦斯·安德森、橙青、矩阵绿、艾米莉、是枝裕和、张艺谋红），杂志与获奖（波特拉、维尔维亚、国家地理、马格南、风光）。这些是滑块参数做出的近似，不是电影或杂志的原片，仓库里也不放那些图片。缩略图用自带的示例照片现算。喜欢某一幕，把截图当作参考图上传即可。
 - **参照样片**：上传一张喜欢的照片，用 Lab 色彩统计（Reinhard）或直方图匹配把它的颜色迁过来，强度可调。迁移之后滑块仍然有效。
 - **肤色柔化**：可选。只模糊检测到的肤色，并尽量保住轮廓。没有人脸时几乎看不出变化。
-- **明信片边框**：四边各自调像素，也可以四边联动；边框颜色自选。文字可以放在上、下、左、右任意一边。
+- **双层边框**：内框四边各自调像素，文字写在内框里。外面再加一圈外框，宽度统一，颜色可以选（白、米、黑、牛皮纸色、深红、海军蓝，或自己用取色器）。
+- **排字方向**：横排或竖排的开关在「题字」那一栏的前面。竖排时中文和日文自上而下、列从右到左，标点用竖排字形。传统蒙古文本身就是竖写，列从左到右。英文、藏文、阿拉伯文、泰文等整行旋转。选了某种文字才加载对应字体。
 - **题字**：横排或竖排。竖排时中文和日文自上而下、列从右到左，标点用竖排字形；英文、法文和韩文改成整行旋转。可以调字体（宋体、黑体、行书）、字号、颜色、行距和对齐。选竖排且还没手动改过边框时，靠右的白边会自动加宽。
-- **文字库**：古诗词，加上一两句广泛引用的电影对白和歌词，注明片名或歌名、年份和说话的人。可以按类别和语言筛选，也可以自己写。语言是可多选的，可以只留中文或只留英文，顺序按点选的先后。AI 建议只翻译你勾选的语言。
+- **文字库**：条目放在 `src/data/library/*.json`。每条有 id、category、lang、text、translations（至少中文和英文）、author、source、year、tags。把更大的 JSON 放进这个目录就会出现在筛选和搜索里。语言可以多选，包括德语、西班牙语、俄语、藏语、传统蒙古文、西里尔蒙古文、意大利语、葡萄牙语、阿拉伯语、泰语、越南语、印地语。AI 只翻译勾选的语言。
 - **字体**：打包了 Noto Serif SC、Noto Serif JP、Noto Sans KR、Noto Sans SC、Noto Serif 和马善政楷书，中日韩都能画。
 - **预览和导出**：预览是缩小的。下载的 JPG / PNG 按原图像素再加上边框；只有成片超过手机画布上限（边长 4096、约 1677 万像素）时才整张缩小。详见上面「在手机上用」。
 
@@ -103,9 +104,11 @@ An OpenRouter key is optional and stays in this browser. Free models still requi
 
 Presets are grouped: Classic, Film looks (inspired by Wong Kar-wai, Wes Anderson, an orange-and-teal grade, The Matrix, Amélie, Kore-eda, and Zhang Yimou), and Magazine & awards (Portra, Velvia, National Geographic, Magnum, landscape). They are slider grades, not film stills or magazine photos, and the repo does not ship those pictures. Thumbnails are rendered from the bundled sample. Upload your own screenshot of a scene as the reference photo.
 
-Borders stay independent on all four sides, and the line can sit on any side. Writing is horizontal or vertical. Vertical Chinese and Japanese run top to bottom in right-to-left columns, with vertical punctuation; English, French, and Korean rotate as a line. Font, size, color, line spacing, and alignment are all adjustable. Choosing vertical before you edit the frame widens the right border.
+The postcard has two borders. The inner border is still sized per side and holds the words. The outer border has one width and its own color (white, cream, black, kraft, deep red, navy, or a picked color).
 
-The library holds classical poems plus short, widely cited film lines and lyrics, each with title, year, and speaker or artist. Filter by category and language, or type your own text. Languages are a multi-select: one language is enough, and the order is the order you turn them on. An AI suggestion is translated only into the languages you selected.
+The horizontal / vertical control sits above the caption section. Vertical Chinese and Japanese run top to bottom in right-to-left columns. Traditional Mongolian stays in its own vertical writing, columns left to right. Arabic and the other new scripts rotate as a line in vertical mode, and Arabic stays right to left when horizontal. Fonts for Tibetan, Mongolian, Arabic, Thai, Devanagari, Cyrillic, and Vietnamese load only after that language is selected.
+
+Library entries live in `src/data/library/*.json` with id, category, lang, text, translations (zh and en, plus any other language), author, source, year, and tags. Drop a larger file in that folder and it shows up in the category filter, language filter, and search. Languages are still a multi-select, now including German, Spanish, Russian, Tibetan, traditional and Cyrillic Mongolian, Italian, Portuguese, Arabic, Thai, Vietnamese, and Hindi. An AI suggestion is translated only into the languages that are on.
 
 Checked on 9 Dec 2026: vision defaults to `meta/muse-ember-1.1:free` (backups `nvidia/nemotron-3.5-super-vl:free`, `particle-ai/particle-1:free`). Those models misjudge warmth, so exposure, contrast, saturation, and warmth are measured from pixels; the model only supplies style words for tint, highlights, shadows, sharpness, and vignette. Poems default to `nvidia/nemotron-3-ultra-550b-a55b:free`, which is text-only and often takes about a minute, with a visible wait. A vision model describes the photo first. Poet and title are checked against the built-in list. There is no free image-editing model, so retouching stays local. Requests send `max_tokens` of at least 6000 so reasoning models do not come back empty. Change the ids in Settings, or the defaults in `src/core/ai.ts`.
 

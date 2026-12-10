@@ -1,9 +1,10 @@
 import { parseHex } from '../core/color'
 import { exportFit, type ExportFit } from '../core/limits'
 import { processPhoto } from '../core/pipeline'
-import { composeBorders, contentBox, formatAttribution, poemById, scaleBorders } from '../core'
+import { composeFrame, formatAttribution, frameContentBox, poemById, scaleBorders } from '../core'
 import type { Adjustments, Align, BorderSide, Borders, PoemLang, Raster, StyleMethod, Writing } from '../core/types'
-import { ensureFonts, fontChoice, type FontId } from '../fonts'
+import { ensureFonts, ensureLangFonts, fontChoice, type FontId } from '../fonts'
+import { prepareCaptionRuns } from './verticalRun'
 import { drawCaption } from './drawCaption'
 import { rasterFromSource } from './images'
 
@@ -17,6 +18,8 @@ export interface ExportRequest {
   compare: boolean
   borders: Borders
   borderColor: string
+  outerBorders: Borders
+  outerColor: string
   texts: Record<PoemLang, string>
   poemId: string | null
   langs: PoemLang[]
@@ -39,7 +42,7 @@ export interface ExportedPostcard {
 }
 
 async function renderExport(request: ExportRequest, mime: 'image/jpeg' | 'image/png'): Promise<ExportedPostcard> {
-  const fit = exportFit(request.bitmap.width, request.bitmap.height, request.borders)
+  const fit = exportFit(request.bitmap.width, request.bitmap.height, request.borders, request.outerBorders)
   let source: Raster | null = rasterFromSource(request.bitmap, fit.photoWidth, fit.photoHeight)
   let processed: Raster | null = request.compare
     ? source
@@ -51,15 +54,24 @@ async function renderExport(request: ExportRequest, mime: 'image/jpeg' | 'image/
         styleStrength: request.styleStrength,
       })
   if (processed !== source) source = null
-  let framed: Raster | null = composeBorders(processed, fit.borders, parseHex(request.borderColor))
+  let framed: Raster | null = composeFrame(
+    processed,
+    fit.borders,
+    parseHex(request.borderColor),
+    fit.outer,
+    parseHex(request.outerColor),
+  )
   if (framed !== processed) processed = null
   const fontScale = request.bitmap.width > 0 ? fit.photoWidth / request.bitmap.width : 1
-  await ensureFonts(request.fontSize * fontScale)
+  const fontSize = request.fontSize * fontScale
+  await ensureFonts(fontSize)
+  await ensureLangFonts(request.langs, fontSize)
+  await prepareCaptionRuns(captionLines(request), fontSize, request.textColor)
   const canvas = document.createElement('canvas')
   paintFramed(
     canvas,
     framed,
-    { ...request, borders: fit.borders, fontSize: request.fontSize * fontScale },
+    { ...request, borders: fit.borders, outerBorders: fit.outer, fontSize },
     1,
   )
   framed = null
@@ -88,6 +100,7 @@ export function paintFramed(
   request: Pick<
     ExportRequest,
     | 'borders'
+    | 'outerBorders'
     | 'texts'
     | 'poemId'
     | 'langs'
@@ -109,6 +122,7 @@ export function paintFramed(
   const copy = new Uint8ClampedArray(framed.data)
   ctx.putImageData(new ImageData(copy, framed.width, framed.height), 0, 0)
   const borders = scale === 1 ? request.borders : scaleBorders(request.borders, scale)
+  const outer = scale === 1 ? request.outerBorders : scaleBorders(request.outerBorders, scale)
   const band =
     request.side === 'top'
       ? borders.top
@@ -117,7 +131,14 @@ export function paintFramed(
         : request.side === 'left'
           ? borders.left
           : borders.right
-  const box = contentBox(framed.width, framed.height, borders, request.side, Math.max(6, Math.round(band * 0.12)))
+  const box = frameContentBox(
+    framed.width,
+    framed.height,
+    borders,
+    outer,
+    request.side,
+    Math.max(6, Math.round(band * 0.12)),
+  )
   if (!box) return
   const font = fontChoice(request.fontId)
   const lines = captionLines(request)

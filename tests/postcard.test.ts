@@ -4,6 +4,8 @@ import { ADJUSTMENT_KEYS, ADJUSTMENT_RANGES, IDENTITY_ADJUSTMENTS } from '../src
 import {
   clampBorder,
   composeBorders,
+  composeFrame,
+  frameContentBox,
   contentBox,
   cjkRatio,
   equalizeBorders,
@@ -13,6 +15,28 @@ import {
 import { pixel, solid } from './helpers'
 
 describe('postcard frame', () => {
+  it('adds an outer border around the inner border', () => {
+    const photo = solid(4, 4, 10, 20, 30)
+    const framed = composeFrame(photo, { top: 1, right: 1, bottom: 1, left: 1 }, [255, 255, 255], { top: 2, right: 2, bottom: 2, left: 2 }, [40, 20, 10])
+    expect(framed.width).toBe(10)
+    expect(framed.height).toBe(10)
+    expect(pixel(framed, 0, 0).slice(0, 3)).toEqual([40, 20, 10])
+    expect(pixel(framed, 2, 2).slice(0, 3)).toEqual([255, 255, 255])
+    expect(pixel(framed, 3, 3).slice(0, 3)).toEqual([10, 20, 30])
+    const box = frameContentBox(
+      200,
+      160,
+      { top: 20, right: 20, bottom: 40, left: 20 },
+      { top: 10, right: 10, bottom: 10, left: 10 },
+      'bottom',
+      4,
+    )
+    expect(box).not.toBeNull()
+    expect(box!.y).toBeGreaterThanOrEqual(10 + 20 + 80)
+    expect(box!.x).toBeGreaterThanOrEqual(10)
+    expect(box!.y + box!.height).toBeLessThanOrEqual(160)
+  })
+
   it('adds a colored margin without changing the photo', () => {
     const photo = solid(10, 8, 200, 10, 10)
     const framed = composeBorders(photo, { top: 2, right: 3, bottom: 4, left: 5 }, [255, 255, 255])

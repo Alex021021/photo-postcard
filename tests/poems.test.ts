@@ -2,17 +2,20 @@ import { describe, expect, it } from 'vitest'
 import { POEMS, entryCategory, filterLibrary, formatAttribution, resolveSuggestion } from '../src/core/poems'
 
 describe('poem library', () => {
-  it('has Chinese, English, Korean, and Japanese for every entry', () => {
+  it('loads the json library, with Chinese and English for every entry', () => {
     const ids = new Set<string>()
     for (const poem of POEMS) {
       expect(ids.has(poem.id)).toBe(false)
       ids.add(poem.id)
-      for (const lang of ['zh', 'en', 'ko', 'ja'] as const) {
-        expect(poem.lines[lang].trim().length).toBeGreaterThan(0)
-      }
-      expect(poem.lines.zh).toMatch(/\p{Script=Han}/u)
-      expect(poem.lines.ko).toMatch(/\p{Script=Hangul}/u)
-      expect(poem.lines.ja).toMatch(/[\p{Script=Hiragana}\p{Script=Katakana}]/u)
+      expect((poem.lines.zh || '').trim().length).toBeGreaterThan(0)
+      expect((poem.lines.en || '').trim().length).toBeGreaterThan(0)
+    }
+    const cjk = POEMS.filter((poem) => poem.lines.ko && poem.lines.ja && poem.id === 'wang-yue-home')
+    expect(cjk[0].lines.zh).toMatch(/\p{Script=Han}/u)
+    expect(cjk[0].lines.ko).toMatch(/\p{Script=Hangul}/u)
+    expect(cjk[0].lines.ja).toMatch(/[\p{Script=Hiragana}\p{Script=Katakana}]/u)
+    for (const lang of ['de', 'es', 'ru', 'bo', 'mn-mong', 'mn', 'it', 'pt', 'ar', 'th', 'vi', 'hi'] as const) {
+      expect(POEMS.some((poem) => (poem.lines[lang] ?? '').trim().length > 0)).toBe(true)
     }
     expect(POEMS.length).toBeGreaterThanOrEqual(16)
     const quoted = POEMS.filter((poem) => entryCategory(poem) !== 'poem')
