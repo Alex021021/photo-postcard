@@ -75,7 +75,7 @@ Then open [http://127.0.0.1:5173](http://127.0.0.1:5173). Drop in a JPEG or PNG,
 - **双层边框**：内框四边各自调像素，文字写在内框里。外面再加一圈外框，宽度统一，颜色可以选（白、米、黑、牛皮纸色、深红、海军蓝，或自己用取色器）。
 - **排字方向**：横排或竖排的开关在「题字」那一栏的前面。竖排时中文和日文自上而下、列从右到左，标点用竖排字形。传统蒙古文本身就是竖写，列从左到右。英文、藏文、阿拉伯文、泰文等整行旋转。选了某种文字才加载对应字体。
 - **题字**：横排或竖排。竖排时中文和日文自上而下、列从右到左，标点用竖排字形；英文、法文和韩文改成整行旋转。可以调字体（宋体、黑体、行书）、字号、颜色、行距和对齐。选竖排且还没手动改过边框时，靠右的白边会自动加宽。
-- **文字库**：条目放在 `src/data/library/*.json`。每条有 id、category、lang、text、translations（至少中文和英文）、author、source、year、tags。把更大的 JSON 放进这个目录就会出现在筛选和搜索里。语言可以多选，包括德语、西班牙语、俄语、藏语、传统蒙古文、西里尔蒙古文、意大利语、葡萄牙语、阿拉伯语、泰语、越南语、印地语。AI 只翻译勾选的语言。
+- **文字库**：条目放在 `src/data/library/*.json`。每条有 id、category、lang、text、translations（至少中文和英文）、author、source、year、tags。时调里的换行会按行排。没有年份的条目不显示年份。类别有古诗、新诗、俳句、时调、西诗、谚语、行旅、电影、歌词。语言还可以选拉丁语、梵语、土耳其语、波斯语、斯瓦希里语、爱尔兰语、希腊语、希伯来语。AI 只翻译勾选的语言。
 - **字体**：打包了 Noto Serif SC、Noto Serif JP、Noto Sans KR、Noto Sans SC、Noto Serif 和马善政楷书，中日韩都能画。
 - **预览和导出**：预览是缩小的。下载的 JPG / PNG 按原图像素再加上边框；只有成片超过手机画布上限（边长 4096、约 1677 万像素）时才整张缩小。详见上面「在手机上用」。
 
@@ -108,7 +108,7 @@ The postcard has two borders. The inner border is still sized per side and holds
 
 The horizontal / vertical control sits above the caption section. Vertical Chinese and Japanese run top to bottom in right-to-left columns. Traditional Mongolian stays in its own vertical writing, columns left to right. Arabic and the other new scripts rotate as a line in vertical mode, and Arabic stays right to left when horizontal. Fonts for Tibetan, Mongolian, Arabic, Thai, Devanagari, Cyrillic, and Vietnamese load only after that language is selected.
 
-Library entries live in `src/data/library/*.json` with id, category, lang, text, translations (zh and en, plus any other language), author, source, year, and tags. Drop a larger file in that folder and it shows up in the category filter, language filter, and search. Languages are still a multi-select, now including German, Spanish, Russian, Tibetan, traditional and Cyrillic Mongolian, Italian, Portuguese, Arabic, Thai, Vietnamese, and Hindi. An AI suggestion is translated only into the languages that are on.
+Library entries live in `src/data/library/*.json` with id, category, lang, text, translations (zh and en, plus any other language), author, source, year, and tags. Line breaks inside an entry, such as a sijo, are drawn as separate lines. A missing year is left off the card. Categories include classical and modern poems, haiku, sijo, western verse, proverbs, travel, film, and lyrics. Languages also include Latin, Sanskrit, Turkish, Persian, Swahili, Irish, Greek, and Hebrew. An AI suggestion is translated only into the languages that are on.
 
 Checked on 9 Dec 2026: vision defaults to `meta/muse-ember-1.1:free` (backups `nvidia/nemotron-3.5-super-vl:free`, `particle-ai/particle-1:free`). Those models misjudge warmth, so exposure, contrast, saturation, and warmth are measured from pixels; the model only supplies style words for tint, highlights, shadows, sharpness, and vignette. Poems default to `nvidia/nemotron-3-ultra-550b-a55b:free`, which is text-only and often takes about a minute, with a visible wait. A vision model describes the photo first. Poet and title are checked against the built-in list. There is no free image-editing model, so retouching stays local. Requests send `max_tokens` of at least 6000 so reasoning models do not come back empty. Change the ids in Settings, or the defaults in `src/core/ai.ts`.
 

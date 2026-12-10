@@ -18,6 +18,14 @@ export const LANG_INFO: readonly { id: PoemLang; zh: string; en: string }[] = [
   { id: 'th', zh: '泰语', en: 'Thai' },
   { id: 'vi', zh: '越南语', en: 'Vietnamese' },
   { id: 'hi', zh: '印地语', en: 'Hindi' },
+  { id: 'la', zh: '拉丁语', en: 'Latin' },
+  { id: 'sa', zh: '梵语', en: 'Sanskrit' },
+  { id: 'tr', zh: '土耳其语', en: 'Turkish' },
+  { id: 'fa', zh: '波斯语', en: 'Persian' },
+  { id: 'sw', zh: '斯瓦希里语', en: 'Swahili' },
+  { id: 'ga', zh: '爱尔兰语', en: 'Irish' },
+  { id: 'el', zh: '希腊语', en: 'Greek' },
+  { id: 'he', zh: '希伯来语', en: 'Hebrew' },
 ]
 
 export function langLabel(id: PoemLang, ui: 'zh' | 'en'): string {

@@ -1,0 +1,1220 @@
+[
+  {
+    "id": "wp-001",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Shall I compare thee to a summer's day?",
+    "translations": {
+      "zh": "我能把你比作夏日吗？",
+      "en": "Shall I compare thee to a summer's day?"
+    },
+    "author": "William Shakespeare",
+    "source": "Sonnet 18",
+    "year": 1609,
+    "tags": [
+      "love",
+      "summer",
+      "spring"
+    ]
+  },
+  {
+    "id": "wp-002",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "I wandered lonely as a cloud",
+    "translations": {
+      "zh": "我孤独地漫游，像一朵云",
+      "en": "I wandered lonely as a cloud"
+    },
+    "author": "William Wordsworth",
+    "source": "I Wandered Lonely as a Cloud",
+    "year": 1807,
+    "tags": [
+      "nature",
+      "mountain",
+      "journey"
+    ]
+  },
+  {
+    "id": "wp-003",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "A thing of beauty is a joy for ever",
+    "translations": {
+      "zh": "美好的事物是永恒的喜悦",
+      "en": "A thing of beauty is a joy for ever"
+    },
+    "author": "John Keats",
+    "source": "Endymion",
+    "year": 1818,
+    "tags": [
+      "nature",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-004",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "O wild West Wind, thou breath of Autumn's being",
+    "translations": {
+      "zh": "哦，狂野的西风，你是秋天的呼吸",
+      "en": "O wild West Wind, thou breath of Autumn's being"
+    },
+    "author": "Percy Bysshe Shelley",
+    "source": "Ode to the West Wind",
+    "year": null,
+    "tags": [
+      "autumn",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-005",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "She walks in beauty, like the night",
+    "translations": {
+      "zh": "她行走在美之中，如同夜晚",
+      "en": "She walks in beauty, like the night"
+    },
+    "author": "Lord Byron",
+    "source": "She Walks in Beauty",
+    "year": null,
+    "tags": [
+      "love",
+      "night"
+    ]
+  },
+  {
+    "id": "wp-006",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Tyger Tyger, burning bright",
+    "translations": {
+      "zh": "老虎，老虎，燃烧着明亮的光芒",
+      "en": "Tyger Tyger, burning bright"
+    },
+    "author": "William Blake",
+    "source": "The Tyger",
+    "year": 1794,
+    "tags": [
+      "night",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-007",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "In Xanadu did Kubla Khan",
+    "translations": {
+      "zh": "在上都，忽必烈汗",
+      "en": "In Xanadu did Kubla Khan"
+    },
+    "author": "Samuel Taylor Coleridge",
+    "source": "Kubla Khan",
+    "year": null,
+    "tags": [
+      "nature",
+      "river",
+      "mountain"
+    ]
+  },
+  {
+    "id": "wp-008",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Tears, idle tears, I know not what they mean",
+    "translations": {
+      "zh": "眼泪，徒然的眼泪，我不知它们意味着什么",
+      "en": "Tears, idle tears, I know not what they mean"
+    },
+    "author": "Alfred Tennyson",
+    "source": "The Princess (Tears, Idle Tears)",
+    "year": 1847,
+    "tags": [
+      "friendship",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-009",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Grow old along with me!",
+    "translations": {
+      "zh": "和我一起变老吧！",
+      "en": "Grow old along with me!"
+    },
+    "author": "Robert Browning",
+    "source": "Rabbi Ben Ezra",
+    "year": 1864,
+    "tags": [
+      "love",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-010",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Hope is the thing with feathers",
+    "translations": {
+      "zh": "希望是长着羽毛的东西",
+      "en": "Hope is the thing with feathers"
+    },
+    "author": "Emily Dickinson",
+    "source": "Hope is the thing with feathers",
+    "year": null,
+    "tags": [
+      "hope",
+      "nature",
+      "home"
+    ]
+  },
+  {
+    "id": "wp-011",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "I celebrate myself, and sing myself",
+    "translations": {
+      "zh": "我赞美我自己，我歌唱我自己",
+      "en": "I celebrate myself, and sing myself"
+    },
+    "author": "Walt Whitman",
+    "source": "Song of Myself",
+    "year": 1855,
+    "tags": [
+      "life",
+      "journey"
+    ]
+  },
+  {
+    "id": "wp-012",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Two roads diverged in a yellow wood",
+    "translations": {
+      "zh": "两条道路在黄色的树林中分岔",
+      "en": "Two roads diverged in a yellow wood"
+    },
+    "author": "Robert Frost",
+    "source": "The Road Not Taken",
+    "year": 1915,
+    "tags": [
+      "journey",
+      "autumn",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-013",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Remember me when I am gone away",
+    "translations": {
+      "zh": "当我离去时，请记得我",
+      "en": "Remember me when I am gone away"
+    },
+    "author": "Christina Rossetti",
+    "source": "Remember",
+    "year": 1862,
+    "tags": [
+      "love",
+      "time",
+      "memory"
+    ]
+  },
+  {
+    "id": "wp-014",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "I will arise and go now, and go to Innisfree",
+    "translations": {
+      "zh": "我现在就要起身前往，去往英尼斯弗里岛",
+      "en": "I will arise and go now, and go to Innisfree"
+    },
+    "author": "William Butler Yeats",
+    "source": "The Lake Isle of Innisfree",
+    "year": 1890,
+    "tags": [
+      "home",
+      "nature",
+      "journey"
+    ]
+  },
+  {
+    "id": "wp-015",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "By the rude bridge that arched the flood",
+    "translations": {
+      "zh": "在那座横跨洪流的简朴石桥旁",
+      "en": "By the rude bridge that arched the flood"
+    },
+    "author": "Ralph Waldo Emerson",
+    "source": "Concord Hymn",
+    "year": null,
+    "tags": [
+      "river",
+      "home",
+      "journey"
+    ]
+  },
+  {
+    "id": "wp-016",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Tell me not, in mournful numbers",
+    "translations": {
+      "zh": "不要用悲伤的诗句告诉我",
+      "en": "Tell me not, in mournful numbers"
+    },
+    "author": "Henry Wadsworth Longfellow",
+    "source": "A Psalm of Life",
+    "year": 1838,
+    "tags": [
+      "life",
+      "time",
+      "journey"
+    ]
+  },
+  {
+    "id": "wp-017",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Once upon a midnight dreary, while I pondered, weak and weary",
+    "translations": {
+      "zh": "在一个阴郁的午夜，我虚弱疲惫地沉思时",
+      "en": "Once upon a midnight dreary, while I pondered, weak and weary"
+    },
+    "author": "Edgar Allan Poe",
+    "source": "The Raven",
+    "year": 1845,
+    "tags": [
+      "night",
+      "moon",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-018",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "O my Luve is like a red, red rose",
+    "translations": {
+      "zh": "哦，我的爱人像一朵红红的玫瑰",
+      "en": "O my Luve is like a red, red rose"
+    },
+    "author": "Robert Burns",
+    "source": "A Red, Red Rose",
+    "year": 1794,
+    "tags": [
+      "love",
+      "spring",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-019",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Death, be not proud, though some have called thee",
+    "translations": {
+      "zh": "死啊，不要骄傲，尽管有人这样称呼你",
+      "en": "Death, be not proud, though some have called thee"
+    },
+    "author": "John Donne",
+    "source": "Holy Sonnet X",
+    "year": null,
+    "tags": [
+      "time",
+      "death"
+    ]
+  },
+  {
+    "id": "wp-020",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Had we but world enough, and time",
+    "translations": {
+      "zh": "如果我们有足够的时间和世界",
+      "en": "Had we but world enough, and time"
+    },
+    "author": "Andrew Marvell",
+    "source": "To His Coy Mistress",
+    "year": null,
+    "tags": [
+      "love",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-021",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Of Man's first disobedience, and the fruit",
+    "translations": {
+      "zh": "论人类最初的违抗，以及那果实",
+      "en": "Of Man's first disobedience, and the fruit"
+    },
+    "author": "John Milton",
+    "source": "Paradise Lost",
+    "year": 1667,
+    "tags": [
+      "nature",
+      "home"
+    ]
+  },
+  {
+    "id": "wp-022",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "The world is charged with the grandeur of God.",
+    "translations": {
+      "zh": "世界充满了上帝的伟大",
+      "en": "The world is charged with the grandeur of God."
+    },
+    "author": "Gerard Manley Hopkins",
+    "source": "God's Grandeur",
+    "year": null,
+    "tags": [
+      "nature",
+      "spring"
+    ]
+  },
+  {
+    "id": "wp-023",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Roll on, thou deep and dark blue Ocean—roll!",
+    "translations": {
+      "zh": "翻滚吧，你深暗的蓝海洋——翻滚吧！",
+      "en": "Roll on, thou deep and dark blue Ocean—roll!"
+    },
+    "author": "Lord Byron",
+    "source": "Childe Harold's Pilgrimage",
+    "year": null,
+    "tags": [
+      "sea",
+      "journey",
+      "night"
+    ]
+  },
+  {
+    "id": "wp-024",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "And miles to go before I sleep",
+    "translations": {
+      "zh": "在我入睡之前，还有几英里要走",
+      "en": "And miles to go before I sleep"
+    },
+    "author": "Robert Frost",
+    "source": "Stopping by Woods on a Snowy Evening",
+    "year": 1923,
+    "tags": [
+      "snow",
+      "journey",
+      "night"
+    ]
+  },
+  {
+    "id": "wp-025",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Like to the lark at break of day arising",
+    "translations": {
+      "zh": "像黎明时分升起的云雀",
+      "en": "Like to the lark at break of day arising"
+    },
+    "author": "William Shakespeare",
+    "source": "Sonnet 29",
+    "year": 1609,
+    "tags": [
+      "morning",
+      "spring",
+      "hope"
+    ]
+  },
+  {
+    "id": "wp-026",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Love is not love which alters when it alteration finds",
+    "translations": {
+      "zh": "爱不是爱，若它在变化面前改变",
+      "en": "Love is not love which alters when it alteration finds"
+    },
+    "author": "William Shakespeare",
+    "source": "Sonnet 116",
+    "year": 1609,
+    "tags": [
+      "love",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-027",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "The world is too much with us; late and soon,",
+    "translations": {
+      "zh": "世事太过纠缠我们，迟早如此",
+      "en": "The world is too much with us; late and soon,"
+    },
+    "author": "William Wordsworth",
+    "source": "The World Is Too Much With Us",
+    "year": 1807,
+    "tags": [
+      "nature",
+      "time",
+      "city"
+    ]
+  },
+  {
+    "id": "wp-028",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Season of mists and mellow fruitfulness",
+    "translations": {
+      "zh": "雾气弥漫、果实成熟的季节",
+      "en": "Season of mists and mellow fruitfulness"
+    },
+    "author": "John Keats",
+    "source": "To Autumn",
+    "year": 1820,
+    "tags": [
+      "autumn",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-029",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Hail to thee, blithe Spirit!",
+    "translations": {
+      "zh": "向你致敬，欢快的精灵！",
+      "en": "Hail to thee, blithe Spirit!"
+    },
+    "author": "Percy Bysshe Shelley",
+    "source": "To a Skylark",
+    "year": 1820,
+    "tags": [
+      "sky",
+      "nature",
+      "joy"
+    ]
+  },
+  {
+    "id": "wp-030",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "To strive, to seek, to find, and not to yield",
+    "translations": {
+      "zh": "去奋斗，去探寻，去发现，永不屈服",
+      "en": "To strive, to seek, to find, and not to yield"
+    },
+    "author": "Alfred, Lord Tennyson",
+    "source": "Ulysses",
+    "year": 1842,
+    "tags": [
+      "journey",
+      "courage",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-031",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "'Tis better to have loved and lost",
+    "translations": {
+      "zh": "爱过又失去，总比从未爱过好",
+      "en": "'Tis better to have loved and lost"
+    },
+    "author": "Alfred, Lord Tennyson",
+    "source": "In Memoriam A.H.H.",
+    "year": 1850,
+    "tags": [
+      "love",
+      "loss",
+      "memory"
+    ]
+  },
+  {
+    "id": "wp-032",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Because I could not stop for Death",
+    "translations": {
+      "zh": "因为我无法停下脚步等待死亡",
+      "en": "Because I could not stop for Death"
+    },
+    "author": "Emily Dickinson",
+    "source": "Because I could not stop for Death",
+    "year": 1890,
+    "tags": [
+      "death",
+      "time",
+      "journey"
+    ]
+  },
+  {
+    "id": "wp-033",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Yes. I remember Adlestrop",
+    "translations": {
+      "zh": "是的，我记得阿德勒斯特罗普",
+      "en": "Yes. I remember Adlestrop"
+    },
+    "author": "Edward Thomas",
+    "source": "Adlestrop",
+    "year": 1917,
+    "tags": [
+      "memory",
+      "home",
+      "journey"
+    ]
+  },
+  {
+    "id": "wp-034",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "O Captain! my Captain! our fearful trip is done",
+    "translations": {
+      "zh": "哦，船长！我的船长！我们可怕的航程结束了",
+      "en": "O Captain! my Captain! our fearful trip is done"
+    },
+    "author": "Walt Whitman",
+    "source": "O Captain! My Captain!",
+    "year": 1865,
+    "tags": [
+      "sea",
+      "journey",
+      "loss"
+    ]
+  },
+  {
+    "id": "wp-035",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "I leant upon a coppice gate",
+    "translations": {
+      "zh": "我靠在小树林的门上",
+      "en": "I leant upon a coppice gate"
+    },
+    "author": "Thomas Hardy",
+    "source": "The Darkling Thrush",
+    "year": 1900,
+    "tags": [
+      "winter",
+      "nature",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-036",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Loveliest of trees, the cherry now",
+    "translations": {
+      "zh": "如今最可爱的树是樱桃树",
+      "en": "Loveliest of trees, the cherry now"
+    },
+    "author": "A. E. Housman",
+    "source": "A Shropshire Lad",
+    "year": 1896,
+    "tags": [
+      "spring",
+      "nature",
+      "beauty"
+    ]
+  },
+  {
+    "id": "wp-037",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "If you can keep your head when all about you",
+    "translations": {
+      "zh": "当周围一切都乱了，你还能保持冷静",
+      "en": "If you can keep your head when all about you"
+    },
+    "author": "Rudyard Kipling",
+    "source": "If—",
+    "year": 1910,
+    "tags": [
+      "courage",
+      "life",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-038",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "I must go down to the seas again.",
+    "translations": {
+      "zh": "我必须再次下海，去那孤独的大海与天空",
+      "en": "I must go down to the seas again."
+    },
+    "author": "John Masefield",
+    "source": "Sea-Fever",
+    "year": 1902,
+    "tags": [
+      "sea",
+      "journey",
+      "sky"
+    ]
+  },
+  {
+    "id": "wp-039",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "Under the wide and starry sky",
+    "translations": {
+      "zh": "在宽广的星空之下",
+      "en": "Under the wide and starry sky"
+    },
+    "author": "Robert Louis Stevenson",
+    "source": "Requiem",
+    "year": 1887,
+    "tags": [
+      "night",
+      "stars",
+      "home"
+    ]
+  },
+  {
+    "id": "wp-040",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "How do I love thee? Let me count the ways.",
+    "translations": {
+      "zh": "我多么爱你？让我数一数方式。",
+      "en": "How do I love thee? Let me count the ways."
+    },
+    "author": "Elizabeth Barrett Browning",
+    "source": "Sonnets from the Portuguese",
+    "year": 1850,
+    "tags": [
+      "love"
+    ]
+  },
+  {
+    "id": "wp-041",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "My candle burns at both ends",
+    "translations": {
+      "zh": "我的蜡烛两头都在燃烧",
+      "en": "My candle burns at both ends"
+    },
+    "author": "Edna St. Vincent Millay",
+    "source": "First Fig",
+    "year": 1920,
+    "tags": [
+      "life",
+      "time",
+      "night"
+    ]
+  },
+  {
+    "id": "wp-042",
+    "category": "western-poem",
+    "lang": "en",
+    "text": "There will come soft rains and the smell of the ground",
+    "translations": {
+      "zh": "将会有柔和的雨和大地的气息",
+      "en": "There will come soft rains and the smell of the ground"
+    },
+    "author": "Sara Teasdale",
+    "source": "There Will Come Soft Rains",
+    "year": 1920,
+    "tags": [
+      "rain",
+      "spring",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-043",
+    "category": "western-poem",
+    "lang": "fr",
+    "text": "La Nature est un temple où de vivants piliers",
+    "translations": {
+      "zh": "自然是一座神殿，其中有活着的柱子",
+      "en": "Nature is a temple where living pillars"
+    },
+    "author": "Charles Baudelaire (Charles Baudelaire)",
+    "source": "Correspondances",
+    "year": 1857,
+    "tags": [
+      "nature",
+      "temple"
+    ]
+  },
+  {
+    "id": "wp-044",
+    "category": "western-poem",
+    "lang": "fr",
+    "text": "Il pleure dans mon cœur\nComme il pleut sur la ville",
+    "translations": {
+      "zh": "我的心里在哭泣，如雨落在城上",
+      "en": "It weeps in my heart like rain on the city"
+    },
+    "author": "Paul Verlaine (Paul Verlaine)",
+    "source": "Ariettes oubliées",
+    "year": 1874,
+    "tags": [
+      "rain",
+      "city",
+      "sorrow"
+    ]
+  },
+  {
+    "id": "wp-045",
+    "category": "western-poem",
+    "lang": "fr",
+    "text": "Demain, dès l'aube, à l'heure où blanchit la campagne",
+    "translations": {
+      "zh": "明天，黎明时分，当乡村泛起微光",
+      "en": "Tomorrow, at dawn, when the countryside turns pale"
+    },
+    "author": "Victor Hugo (Victor Hugo)",
+    "source": "Pauca meae",
+    "year": 1856,
+    "tags": [
+      "dawn",
+      "journey",
+      "home"
+    ]
+  },
+  {
+    "id": "wp-046",
+    "category": "western-poem",
+    "lang": "fr",
+    "text": "Sous le pont Mirabeau coule la Seine",
+    "translations": {
+      "zh": "塞纳河从米拉波桥下流过",
+      "en": "Under Pont Mirabeau flows the Seine"
+    },
+    "author": "Guillaume Apollinaire (Guillaume Apollinaire)",
+    "source": "Le Pont Mirabeau",
+    "year": 1913,
+    "tags": [
+      "river",
+      "city",
+      "time",
+      "love"
+    ]
+  },
+  {
+    "id": "wp-048",
+    "category": "western-poem",
+    "lang": "de",
+    "text": "Ich weiß nicht, was soll es bedeuten",
+    "translations": {
+      "zh": "我不知道这意味着什么",
+      "en": "I do not know what it means"
+    },
+    "author": "Heinrich Heine (Heinrich Heine)",
+    "source": "Die Lorelei",
+    "year": 1824,
+    "tags": [
+      "river",
+      "sorrow",
+      "night"
+    ]
+  },
+  {
+    "id": "wp-049",
+    "category": "western-poem",
+    "lang": "de",
+    "text": "Denn das Schöne ist nichts als des Schrecklichen Anfang",
+    "translations": {
+      "zh": "因为美不过是可怕事物的开端",
+      "en": "For beauty is nothing but the beginning of terror"
+    },
+    "author": "Rainer Maria Rilke (Rainer Maria Rilke)",
+    "source": "Erste Elegie",
+    "year": 1923,
+    "tags": [
+      "beauty",
+      "night"
+    ]
+  },
+  {
+    "id": "wp-050",
+    "category": "western-poem",
+    "lang": "de",
+    "text": "Nah ist\nUnd schwer zu fassen der Gott.",
+    "translations": {
+      "zh": "神近在咫尺，却难以把握。",
+      "en": "Near is, and hard to grasp, the god."
+    },
+    "author": "Friedrich Hölderlin (Friedrich Hölderlin)",
+    "source": "Patmos",
+    "year": 1803,
+    "tags": [
+      "god",
+      "night"
+    ]
+  },
+  {
+    "id": "wp-051",
+    "category": "western-poem",
+    "lang": "de",
+    "text": "Es war, als hätt der Himmel\nDie Erde still geküsst",
+    "translations": {
+      "zh": "仿佛天空静悄悄地吻了大地",
+      "en": "It was as if heaven had quietly kissed the earth"
+    },
+    "author": "Joseph von Eichendorff (Joseph von Eichendorff)",
+    "source": "Mondnacht",
+    "year": 1841,
+    "tags": [
+      "moon",
+      "night",
+      "earth",
+      "peace"
+    ]
+  },
+  {
+    "id": "wp-052",
+    "category": "western-poem",
+    "lang": "de",
+    "text": "Freude, schöner Götterfunken",
+    "translations": {
+      "zh": "欢乐，美丽的神之火花",
+      "en": "Joy, beautiful spark of the gods"
+    },
+    "author": "Friedrich Schiller (Friedrich Schiller)",
+    "source": "An die Freude",
+    "year": 1785,
+    "tags": [
+      "joy",
+      "friendship"
+    ]
+  },
+  {
+    "id": "wp-053",
+    "category": "western-poem",
+    "lang": "es",
+    "text": "¿Qué es poesía? dices mientras clavas\nen mi pupila tu pupila azul.",
+    "translations": {
+      "zh": "“什么是诗？”你说着，将你蓝色的瞳仁钉进我的瞳仁。",
+      "en": "“What is poetry?” you say, while fixing your blue pupil in mine."
+    },
+    "author": "Gustavo Adolfo Bécquer (Gustavo Adolfo Bécquer)",
+    "source": "Rima XXI",
+    "year": 1871,
+    "tags": [
+      "love",
+      "poetry"
+    ]
+  },
+  {
+    "id": "wp-054",
+    "category": "western-poem",
+    "lang": "es",
+    "text": "Caminante, no hay camino,\nse hace camino al andar.",
+    "translations": {
+      "zh": "行路人，没有现成的路，路是在行走中形成的",
+      "en": "Traveler, there is no road; the road is made by walking"
+    },
+    "author": "Antonio Machado (Antonio Machado)",
+    "source": "Proverbios y cantares XXIX",
+    "year": 1912,
+    "tags": [
+      "journey",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-055",
+    "category": "western-poem",
+    "lang": "es",
+    "text": "Juventud, divino tesoro,\n¡ya te vas para no volver!",
+    "translations": {
+      "zh": "青春，神圣的宝藏，你一去不再回来！",
+      "en": "Youth, divine treasure, you go never to return!"
+    },
+    "author": "Rubén Darío (Rubén Darío)",
+    "source": "Canción de otoño en primavera",
+    "year": 1905,
+    "tags": [
+      "youth",
+      "time",
+      "autumn"
+    ]
+  },
+  {
+    "id": "wp-056",
+    "category": "western-poem",
+    "lang": "es",
+    "text": "En tanto que de rosa y azucena",
+    "translations": {
+      "zh": "趁着你还如玫瑰与百合般娇艳",
+      "en": "While you are of rose and lily"
+    },
+    "author": "Garcilaso de la Vega (Garcilaso de la Vega)",
+    "source": "Soneto XXIII",
+    "year": 1543,
+    "tags": [
+      "love",
+      "beauty",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-057",
+    "category": "western-poem",
+    "lang": "es",
+    "text": "La luna vino a la fragua",
+    "translations": {
+      "zh": "月亮来到铁匠铺",
+      "en": "The moon came to the forge"
+    },
+    "author": "Federico García Lorca (Federico García Lorca)",
+    "source": "Romance de la luna, luna",
+    "year": 1928,
+    "tags": [
+      "moon",
+      "night"
+    ]
+  },
+  {
+    "id": "wp-058",
+    "category": "western-poem",
+    "lang": "es",
+    "text": "Yo soy un hombre sincero",
+    "translations": {
+      "zh": "我是一个真诚的人",
+      "en": "I am an honest man"
+    },
+    "author": "José Martí (José Martí)",
+    "source": "Versos sencillos I",
+    "year": 1891,
+    "tags": [
+      "honesty",
+      "home"
+    ]
+  },
+  {
+    "id": "wp-059",
+    "category": "western-poem",
+    "lang": "ru",
+    "text": "Я помню чудное мгновенье",
+    "translations": {
+      "zh": "我记得那美妙的瞬间",
+      "en": "I remember a wonderful moment"
+    },
+    "author": "Александр Пушкин (Alexander Pushkin)",
+    "source": "Я помню чудное мгновенье",
+    "year": 1825,
+    "tags": [
+      "memory",
+      "love"
+    ]
+  },
+  {
+    "id": "wp-060",
+    "category": "western-poem",
+    "lang": "ru",
+    "text": "Выхожу один я на дорогу",
+    "translations": {
+      "zh": "我独自一人走上大路",
+      "en": "I go out alone onto the road"
+    },
+    "author": "Михаил Лермонтов (Mikhail Lermontov)",
+    "source": "Выхожу один я на дорогу",
+    "year": 1841,
+    "tags": [
+      "journey",
+      "night",
+      "solitude"
+    ]
+  },
+  {
+    "id": "wp-061",
+    "category": "western-poem",
+    "lang": "ru",
+    "text": "Люблю грозу в начале мая",
+    "translations": {
+      "zh": "我爱五月初的雷雨",
+      "en": "I love the thunderstorm in early May"
+    },
+    "author": "Фёдор Тютчев (Fyodor Tyutchev)",
+    "source": "Весенняя гроза",
+    "year": 1828,
+    "tags": [
+      "spring",
+      "rain",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-062",
+    "category": "western-poem",
+    "lang": "ru",
+    "text": "Шёпот, робкое дыханье",
+    "translations": {
+      "zh": "耳语，怯怯的呼吸",
+      "en": "A whisper, timid breathing"
+    },
+    "author": "Афанасий Фет (Afanasy Fet)",
+    "source": "Шёпот, робкое дыханье",
+    "year": 1850,
+    "tags": [
+      "night",
+      "love",
+      "spring"
+    ]
+  },
+  {
+    "id": "wp-063",
+    "category": "western-poem",
+    "lang": "ru",
+    "text": "Ночь, улица, фонарь, аптека",
+    "translations": {
+      "zh": "夜晚，街道，路灯，药房",
+      "en": "Night, street, lantern, pharmacy"
+    },
+    "author": "Александр Блок (Alexander Blok)",
+    "source": "Ночь, улица, фонарь, аптека",
+    "year": 1912,
+    "tags": [
+      "night",
+      "city"
+    ]
+  },
+  {
+    "id": "wp-064",
+    "category": "western-poem",
+    "lang": "ru",
+    "text": "Отговорила роща золотая",
+    "translations": {
+      "zh": "金色的树林已经不再喧哗",
+      "en": "The golden grove has ceased its murmur"
+    },
+    "author": "Сергей Есенин (Sergei Yesenin)",
+    "source": "Отговорила роща золотая",
+    "year": 1924,
+    "tags": [
+      "autumn",
+      "nature",
+      "time"
+    ]
+  },
+  {
+    "id": "wp-066",
+    "category": "western-poem",
+    "lang": "it",
+    "text": "Sempre caro mi fu quest'ermo colle",
+    "translations": {
+      "zh": "这座孤寂的小山总是让我亲近",
+      "en": "This lonely hill was always dear to me"
+    },
+    "author": "Giacomo Leopardi (Giacomo Leopardi)",
+    "source": "L'infinito",
+    "year": 1819,
+    "tags": [
+      "mountain",
+      "solitude",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-067",
+    "category": "western-poem",
+    "lang": "it",
+    "text": "Solo et pensoso i più deserti campi",
+    "translations": {
+      "zh": "独自沉思，走向最荒凉的田野",
+      "en": "Alone and thoughtful, the most deserted fields"
+    },
+    "author": "Francesco Petrarca (Francesco Petrarca)",
+    "source": "Sonetto XXXV",
+    "year": null,
+    "tags": [
+      "solitude",
+      "love",
+      "nature"
+    ]
+  },
+  {
+    "id": "wp-069",
+    "category": "western-poem",
+    "lang": "it",
+    "text": "E il naufragar m'è dolce in questo mare",
+    "translations": {
+      "zh": "在这片海中沉溺是甜美的",
+      "en": "And shipwreck is sweet to me in this sea"
+    },
+    "author": "Giacomo Leopardi (Giacomo Leopardi)",
+    "source": "L'infinito",
+    "year": 1819,
+    "tags": [
+      "sea",
+      "infinity"
+    ]
+  },
+  {
+    "id": "wp-070",
+    "category": "western-poem",
+    "lang": "it",
+    "text": "Chiare, fresche et dolci acque",
+    "translations": {
+      "zh": "清澈、清新而甜美的流水",
+      "en": "Clear, fresh and sweet waters"
+    },
+    "author": "Francesco Petrarca (Francesco Petrarca)",
+    "source": "Sonetto CXXVI",
+    "year": null,
+    "tags": [
+      "water",
+      "nature",
+      "love"
+    ]
+  },
+  {
+    "id": "wp-071",
+    "category": "western-poem",
+    "lang": "fr",
+    "text": "Ô temps ! suspends ton vol, et vous, heures propices !\nSuspendez votre cours !",
+    "translations": {
+      "zh": "哦，时光啊，请停住你的飞翔，你们，幸运的时刻啊！\n请停住你们的流转！",
+      "en": "O Time! suspend your flight, and you, propitious hours!\nSuspend your course!"
+    },
+    "author": "Alphonse de Lamartine",
+    "source": "Le Lac",
+    "year": 1820,
+    "tags": [
+      "time",
+      "love",
+      "lake"
+    ]
+  },
+  {
+    "id": "wp-072",
+    "category": "western-poem",
+    "lang": "fr",
+    "text": "Voici des fruits, des fleurs, des feuilles et des branches,\nEt puis voici mon cœur, qui ne bat que pour vous.",
+    "translations": {
+      "zh": "看，这里有果实、花朵、叶子和枝条，\n还有这里有我的心，它只为你跳动。",
+      "en": "Here are fruits, flowers, leaves and branches,\nand here too is my heart, which beats only for you."
+    },
+    "author": "Paul Verlaine",
+    "source": "Green (Romances sans paroles)",
+    "year": 1874,
+    "tags": [
+      "love",
+      "nature",
+      "flowers"
+    ]
+  }
+]

@@ -20,6 +20,8 @@ export interface Poem {
   authorEn: string
   titleZh: string
   titleEn: string
+  /** Language of `text`, used to show the original line in the browser. */
+  lang?: string
   speakerZh?: string
   speakerEn?: string
   lines: PoemLines
@@ -36,11 +38,12 @@ function poemFromEntry(entry: LibraryEntry): Poem {
   return {
     id: entry.id,
     category: entry.category || 'poem',
-    year: entry.year ?? undefined,
+    year: typeof entry.year === 'number' ? entry.year : undefined,
     authorZh: entry.author,
     authorEn: entry.authorEn || entry.author,
     titleZh: entry.source,
     titleEn: entry.sourceEn || entry.source,
+    lang: entry.lang,
     lines,
     also: entry.also,
   }

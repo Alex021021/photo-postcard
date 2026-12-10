@@ -1,0 +1,580 @@
+[
+  {
+    "id": "tv-001",
+    "category": "travel",
+    "lang": "zh",
+    "text": "孤帆远影碧空尽，\n唯见长江天际流。",
+    "translations": {
+      "zh": "孤帆的影子消失在碧蓝的天空尽头，只能看见长江向天边流去。",
+      "en": "The lone sail's shadow vanishes into the blue sky; only the Yangtze is seen flowing to the horizon."
+    },
+    "author": "李白",
+    "source": "黄鹤楼送孟浩然之广陵",
+    "year": null,
+    "tags": [
+      "river",
+      "journey",
+      "parting"
+    ]
+  },
+  {
+    "id": "tv-002",
+    "category": "travel",
+    "lang": "zh",
+    "text": "日出江花红胜火，\n春来江水绿如蓝。",
+    "translations": {
+      "zh": "日出时江边的花比火还要红，春天到来时江水绿得像蓝草一样。",
+      "en": "At sunrise the river flowers are redder than fire; in spring the river water is green as indigo."
+    },
+    "author": "白居易",
+    "source": "忆江南",
+    "year": null,
+    "tags": [
+      "spring",
+      "river",
+      "sunrise"
+    ]
+  },
+  {
+    "id": "tv-003",
+    "category": "travel",
+    "lang": "zh",
+    "text": "空山新雨后，\n天气晚来秋。",
+    "translations": {
+      "zh": "空旷的山上下过新雨之后，傍晚的天气带着秋意。",
+      "en": "After fresh rain on the empty mountain, the evening air turns autumnal."
+    },
+    "author": "王维",
+    "source": "山居秋暝",
+    "year": null,
+    "tags": [
+      "mountain",
+      "rain",
+      "autumn",
+      "evening"
+    ]
+  },
+  {
+    "id": "tv-004",
+    "category": "travel",
+    "lang": "zh",
+    "text": "大江东去，\n浪淘尽，\n千古风流人物。",
+    "translations": {
+      "zh": "大江向东流去，浪花淘尽了千古以来的风流人物。",
+      "en": "The great river flows east, its waves washing away the heroes of a thousand ages."
+    },
+    "author": "苏轼",
+    "source": "念奴娇·赤壁怀古",
+    "year": null,
+    "tags": [
+      "river",
+      "time",
+      "history"
+    ]
+  },
+  {
+    "id": "tv-005",
+    "category": "travel",
+    "lang": "zh",
+    "text": "水光潋滟晴方好，\n山色空蒙雨亦奇。",
+    "translations": {
+      "zh": "晴天时湖水波光潋滟很好看，雨天时山色空灵朦胧也很奇妙。",
+      "en": "In sunshine the water sparkles beautifully; in rain the mountain colors are hazy and marvelous too."
+    },
+    "author": "苏轼",
+    "source": "饮湖上初晴后雨",
+    "year": null,
+    "tags": [
+      "lake",
+      "mountain",
+      "rain",
+      "sunshine"
+    ]
+  },
+  {
+    "id": "tv-006",
+    "category": "travel",
+    "lang": "zh",
+    "text": "衔远山，吞长江，浩浩汤汤，横无际涯。",
+    "translations": {
+      "zh": "山衔在远处，长江被吞纳进来，水势浩大，横向看不到边际。",
+      "en": "It holds distant mountains in its mouth and swallows the Yangtze, vast and boundless to the horizon."
+    },
+    "author": "范仲淹",
+    "source": "岳阳楼记",
+    "year": null,
+    "tags": [
+      "mountain",
+      "river",
+      "lake"
+    ]
+  },
+  {
+    "id": "tv-007",
+    "category": "travel",
+    "lang": "zh",
+    "text": "春和景明，波澜不惊，上下天光，一碧万顷。",
+    "translations": {
+      "zh": "春风和煦，景色明丽，湖面波澜不惊，天光上下一色，万顷碧绿。",
+      "en": "Spring air is warm and the view bright; the waves are calm, sky and water one green expanse for miles."
+    },
+    "author": "范仲淹",
+    "source": "岳阳楼记",
+    "year": null,
+    "tags": [
+      "spring",
+      "lake",
+      "sunshine"
+    ]
+  },
+  {
+    "id": "tv-008",
+    "category": "travel",
+    "lang": "zh",
+    "text": "潭中鱼可百许头，皆若空游无所依。",
+    "translations": {
+      "zh": "潭中的鱼大约有一百多条，都像在空中游动、无所依傍一样。",
+      "en": "In the pool there are perhaps a hundred fish, all as if swimming in empty air with nothing to rely on."
+    },
+    "author": "柳宗元",
+    "source": "小石潭记",
+    "year": null,
+    "tags": [
+      "river",
+      "water",
+      "nature"
+    ]
+  },
+  {
+    "id": "tv-009",
+    "category": "travel",
+    "lang": "zh",
+    "text": "土地平旷，屋舍俨然，有良田、美池、桑竹之属。",
+    "translations": {
+      "zh": "土地平坦开阔，房屋整齐排列，有肥沃的田地、美丽的池塘、桑树和竹林等。",
+      "en": "The land is flat and open, houses in neat rows, with good fields, lovely ponds, mulberry and bamboo."
+    },
+    "author": "陶渊明",
+    "source": "桃花源记",
+    "year": null,
+    "tags": [
+      "home",
+      "spring",
+      "village",
+      "nature"
+    ]
+  },
+  {
+    "id": "tv-010",
+    "category": "travel",
+    "lang": "zh",
+    "text": "忽逢桃花林，夹岸数百步，中无杂树，芳草鲜美，落英缤纷。",
+    "translations": {
+      "zh": "忽然遇到一片桃花林，沿着两岸几百步，中间没有杂树，芳草鲜美，落花缤纷。",
+      "en": "Suddenly I came upon a peach grove along both banks for hundreds of steps, no other trees among them, sweet grass fresh and fallen petals in profusion."
+    },
+    "author": "陶渊明",
+    "source": "桃花源记",
+    "year": null,
+    "tags": [
+      "spring",
+      "river",
+      "journey",
+      "forest"
+    ]
+  },
+  {
+    "id": "tv-011",
+    "category": "travel",
+    "lang": "zh",
+    "text": "画栋朝飞南浦云，珠帘暮卷西山雨。",
+    "translations": {
+      "zh": "早晨画栋旁飞过南浦的云，傍晚珠帘卷起西山的雨。",
+      "en": "At dawn clouds fly past the painted beams at Nanpu; at dusk pearl blinds roll up the rain of West Mountain."
+    },
+    "author": "王勃",
+    "source": "滕王阁诗",
+    "year": null,
+    "tags": [
+      "city",
+      "mountain",
+      "rain",
+      "morning"
+    ]
+  },
+  {
+    "id": "tv-012",
+    "category": "travel",
+    "lang": "zh",
+    "text": "闲云潭影日悠悠，物换星移几度秋。",
+    "translations": {
+      "zh": "闲云和潭影悠悠地度过白日，世事变迁、星移斗转已经几个秋天。",
+      "en": "Idle clouds and pool shadows drift through the days; things change and stars shift over several autumns."
+    },
+    "author": "王勃",
+    "source": "滕王阁诗",
+    "year": null,
+    "tags": [
+      "autumn",
+      "time",
+      "lake",
+      "cloud"
+    ]
+  },
+  {
+    "id": "tv-013",
+    "category": "travel",
+    "lang": "zh",
+    "text": "惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色。",
+    "translations": {
+      "zh": "只有江上的清风和山间的明月，用耳朵听就成了声音，用眼睛看就成了颜色。",
+      "en": "Only the clear breeze on the river and the bright moon among the mountains: heard by the ear they become sound, met by the eye they become color."
+    },
+    "author": "苏轼",
+    "source": "前赤壁赋",
+    "year": null,
+    "tags": [
+      "river",
+      "mountain",
+      "moon",
+      "night",
+      "wind"
+    ]
+  },
+  {
+    "id": "tv-014",
+    "category": "travel",
+    "lang": "zh",
+    "text": "悠悠乎与颢气俱，而莫得其涯；洋洋乎与造物者游，而不知其所穷。",
+    "translations": {
+      "zh": "悠悠然与天地之气一同存在，看不到它的边际；洋洋然与造物者一同游览，不知道它的尽头。",
+      "en": "Drifting onward with the primal air, I find no shore; roaming broadly with the Creator, I know no end."
+    },
+    "author": "柳宗元",
+    "source": "始得西山宴游记",
+    "year": null,
+    "tags": [
+      "mountain",
+      "sky",
+      "journey",
+      "freedom"
+    ]
+  },
+  {
+    "id": "tv-015",
+    "category": "travel",
+    "lang": "en",
+    "text": "For my part, I travel not to go anywhere, but to go. I travel for travel's sake. The great affair is to move.",
+    "translations": {
+      "zh": "就我而言，我旅行不是为了去某个地方，而是为了出发。我为旅行而旅行。重要的事就是动身。",
+      "en": "For my part, I travel not to go anywhere, but to go. I travel for travel's sake. The great affair is to move."
+    },
+    "author": "Robert Louis Stevenson",
+    "source": "Travels with a Donkey in the Cévennes",
+    "year": 1879,
+    "tags": [
+      "journey",
+      "road",
+      "mountain"
+    ]
+  },
+  {
+    "id": "tv-016",
+    "category": "travel",
+    "lang": "en",
+    "text": "Travel is fatal to prejudice, bigotry, and narrow-mindedness, and many of our people need it sorely on these accounts.",
+    "translations": {
+      "zh": "旅行对偏见、偏执和狭隘是致命的，我们许多人正需要它来医治这些毛病。",
+      "en": "Travel is fatal to prejudice, bigotry, and narrow-mindedness, and many of our people need it sorely on these accounts."
+    },
+    "author": "Mark Twain",
+    "source": "The Innocents Abroad",
+    "year": 1869,
+    "tags": [
+      "journey",
+      "city",
+      "world"
+    ]
+  },
+  {
+    "id": "tv-017",
+    "category": "travel",
+    "lang": "en",
+    "text": "I went to the woods because I wished to live deliberately, to front only the essential facts of life.",
+    "translations": {
+      "zh": "我到树林里去，是因为我希望有意识地生活，只面对生活的本质事实。",
+      "en": "I went to the woods because I wished to live deliberately, to front only the essential facts of life."
+    },
+    "author": "Henry David Thoreau",
+    "source": "Walden",
+    "year": 1854,
+    "tags": [
+      "forest",
+      "lake",
+      "nature",
+      "home"
+    ]
+  },
+  {
+    "id": "tv-018",
+    "category": "travel",
+    "lang": "ja",
+    "text": "月日は百代の過客にして、行かふ年も又旅人也。",
+    "translations": {
+      "zh": "岁月是百年来的过客，逝去的岁月也同样是旅人。",
+      "en": "Months and days are travelers of a hundred ages; the years that pass are also travelers."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "奥の細道",
+    "year": 1694,
+    "tags": [
+      "time",
+      "journey",
+      "road"
+    ]
+  },
+  {
+    "id": "tv-019",
+    "category": "travel",
+    "lang": "zh",
+    "text": "莫愁前路无知己，天下谁人不识君。",
+    "translations": {
+      "zh": "不要担心前路上没有知己，天下谁人不认识你呢。",
+      "en": "Do not worry that there is no bosom friend ahead on your road; who in the world does not know you?"
+    },
+    "author": "高适",
+    "source": "别董大",
+    "year": null,
+    "tags": [
+      "friendship",
+      "journey",
+      "road"
+    ]
+  },
+  {
+    "id": "tv-020",
+    "category": "travel",
+    "lang": "zh",
+    "text": "千里之行，始于足下。",
+    "translations": {
+      "zh": "千里的远行，从脚下开始。",
+      "en": "A journey of a thousand miles begins beneath one's feet."
+    },
+    "author": "老子",
+    "source": "道德经",
+    "year": null,
+    "tags": [
+      "journey",
+      "mountain"
+    ]
+  },
+  {
+    "id": "tv-021",
+    "category": "travel",
+    "lang": "zh",
+    "text": "逝者如斯夫，不舍昼夜。",
+    "translations": {
+      "zh": "逝去的时光像这样不停地流逝，日夜不停。",
+      "en": "What passes is like this, never ceasing day or night."
+    },
+    "author": "孔子",
+    "source": "论语",
+    "year": null,
+    "tags": [
+      "time",
+      "river"
+    ]
+  },
+  {
+    "id": "tv-022",
+    "category": "travel",
+    "lang": "zh",
+    "text": "孔子登东山而小鲁，登泰山而小天下。",
+    "translations": {
+      "zh": "孔子登上东山就觉得鲁国小，登上泰山就觉得天下小。",
+      "en": "Confucius climbed Mount Dong and thought Lu small; he climbed Mount Tai and thought the world small."
+    },
+    "author": "孟子",
+    "source": "孟子",
+    "year": null,
+    "tags": [
+      "mountain",
+      "journey"
+    ]
+  },
+  {
+    "id": "tv-023",
+    "category": "travel",
+    "lang": "zh",
+    "text": "读万卷书，行万里路。",
+    "translations": {
+      "zh": "读很多书，走很多路。",
+      "en": "Read ten thousand books and travel ten thousand miles."
+    },
+    "author": "董其昌",
+    "source": "画禅室随笔",
+    "year": null,
+    "tags": [
+      "journey",
+      "city"
+    ]
+  },
+  {
+    "id": "tv-024",
+    "category": "travel",
+    "lang": "en",
+    "text": "To travel hopefully is a better thing than to arrive",
+    "translations": {
+      "zh": "满怀希望地旅行，比抵达本身更美好。",
+      "en": "To travel hopefully is a better thing than to arrive"
+    },
+    "author": "Robert Louis Stevenson",
+    "source": "Virginibus Puerisque (El Dorado)",
+    "year": 1881,
+    "tags": [
+      "journey",
+      "hope"
+    ]
+  },
+  {
+    "id": "tv-026",
+    "category": "travel",
+    "lang": "en",
+    "text": "The mountains are calling and I must go",
+    "translations": {
+      "zh": "群山在召唤，我必须出发。",
+      "en": "The mountains are calling and I must go"
+    },
+    "author": "John Muir",
+    "source": "Letter to Sarah Muir Galloway",
+    "year": 1873,
+    "tags": [
+      "mountain",
+      "journey"
+    ]
+  },
+  {
+    "id": "tv-027",
+    "category": "travel",
+    "lang": "en",
+    "text": "Climb the mountains and get their good tidings.",
+    "translations": {
+      "zh": "去攀登群山，聆听它们的好消息。",
+      "en": "Climb the mountains and get their good tidings."
+    },
+    "author": "John Muir",
+    "source": "Our National Parks",
+    "year": 1901,
+    "tags": [
+      "mountain",
+      "nature"
+    ]
+  },
+  {
+    "id": "tv-028",
+    "category": "travel",
+    "lang": "en",
+    "text": "There is a pleasure in the pathless woods,\nThere is a rapture on the lonely shore",
+    "translations": {
+      "zh": "无路的森林中有乐趣，孤寂的海岸边有狂喜。",
+      "en": "There is a pleasure in the pathless woods,\nThere is a rapture on the lonely shore"
+    },
+    "author": "Lord Byron",
+    "source": "Childe Harold's Pilgrimage",
+    "year": 1818,
+    "tags": [
+      "forest",
+      "sea",
+      "nature"
+    ]
+  },
+  {
+    "id": "tv-029",
+    "category": "travel",
+    "lang": "fr",
+    "text": "Le silence éternel de ces espaces infinis m'effraie",
+    "translations": {
+      "zh": "这些无限空间的永恒寂静令我恐惧。",
+      "en": "The eternal silence of these infinite spaces frightens me."
+    },
+    "author": "Blaise Pascal",
+    "source": "Pensées",
+    "year": 1670,
+    "tags": [
+      "night",
+      "time",
+      "nature"
+    ]
+  },
+  {
+    "id": "tv-030",
+    "category": "travel",
+    "lang": "de",
+    "text": "Wer jetzt kein Haus hat, baut sich keines mehr.\nWer jetzt allein ist, wird es lange bleiben",
+    "translations": {
+      "zh": "此时没有房子的人，不会再建造房子了。此时孤独的人，将长久孤独。",
+      "en": "Whoever now has no house will build no more.\nWhoever now is alone will long remain so."
+    },
+    "author": "Rainer Maria Rilke",
+    "source": "Herbsttag",
+    "year": null,
+    "tags": [
+      "autumn",
+      "home",
+      "night"
+    ]
+  },
+  {
+    "id": "tv-032",
+    "category": "travel",
+    "lang": "es",
+    "text": "Nuestras vidas son los ríos\nque van a dar en la mar",
+    "translations": {
+      "zh": "我们的生命是河流，流向大海。",
+      "en": "Our lives are the rivers\nthat flow into the sea."
+    },
+    "author": "Jorge Manrique",
+    "source": "Coplas por la muerte de su padre",
+    "year": null,
+    "tags": [
+      "river",
+      "sea",
+      "time"
+    ]
+  },
+  {
+    "id": "tv-033",
+    "category": "travel",
+    "lang": "la",
+    "text": "Sero te amavi, pulchritudo tam antiqua et tam nova",
+    "translations": {
+      "zh": "我爱你太晚了，你这既古老又常新的美。",
+      "en": "Late have I loved you, O Beauty ever ancient, ever new."
+    },
+    "author": "Augustinus (Saint Augustine)",
+    "source": "Confessiones",
+    "year": null,
+    "tags": [
+      "love",
+      "time"
+    ]
+  },
+  {
+    "id": "tv-034",
+    "category": "travel",
+    "lang": "fr",
+    "text": "Là, tout n'est qu'ordre et beauté,\nLuxe, calme et volupté.",
+    "translations": {
+      "zh": "在那里，一切都是秩序与美，奢华、宁静与愉悦。",
+      "en": "There, all is order and beauty,\nluxury, calm and delight."
+    },
+    "author": "Charles Baudelaire",
+    "source": "Les Fleurs du mal",
+    "year": 1857,
+    "tags": [
+      "sea",
+      "journey",
+      "home"
+    ]
+  }
+]

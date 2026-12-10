@@ -14,19 +14,19 @@ export const FONT_CHOICES: { id: FontId; weight: number; family: string }[] = [
     id: 'serif',
     weight: 500,
     family:
-      '"Noto Serif SC", "Noto Serif Tibetan", "Noto Sans Mongolian", "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Serif JP", "Noto Sans KR", "Noto Serif", "Songti SC", serif',
+      '"Noto Serif SC", "Noto Serif Tibetan", "Noto Sans Mongolian", "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Serif Hebrew", "Noto Serif JP", "Noto Sans KR", "Noto Serif", "Songti SC", serif',
   },
   {
     id: 'sans',
     weight: 500,
     family:
-      '"Noto Sans SC", "Noto Serif Tibetan", "Noto Sans Mongolian", "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Sans KR", "Noto Serif JP", "Noto Sans", "WenQuanYi Micro Hei", sans-serif',
+      '"Noto Sans SC", "Noto Serif Tibetan", "Noto Sans Mongolian", "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Serif Hebrew", "Noto Sans KR", "Noto Serif JP", "Noto Sans", "WenQuanYi Micro Hei", sans-serif',
   },
   {
     id: 'brush',
     weight: 400,
     family:
-      '"Ma Shan Zheng", "Noto Serif SC", "Noto Serif Tibetan", "Noto Sans Mongolian", "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Serif JP", "Noto Sans KR", cursive',
+      '"Ma Shan Zheng", "Noto Serif SC", "Noto Serif Tibetan", "Noto Sans Mongolian", "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Serif Hebrew", "Noto Serif JP", "Noto Sans KR", cursive',
   },
 ]
 
@@ -65,7 +65,7 @@ export async function ensureLangFonts(langs: readonly string[], size: number): P
     await document.fonts.load(face).catch(() => [])
   }
   const px = Math.max(12, Math.round(size))
-  if ([...want].some((lang) => ['de', 'es', 'it', 'pt', 'fr', 'vi'].includes(lang))) {
+  if ([...want].some((lang) => ['de', 'es', 'it', 'pt', 'fr', 'vi', 'la', 'tr', 'sw', 'ga'].includes(lang))) {
     jobs.push(
       load('latin-ext', () => import('@fontsource/noto-serif/latin-ext-500.css'), `500 ${px}px "Noto Serif"`),
     )
@@ -96,7 +96,15 @@ export async function ensureLangFonts(langs: readonly string[], size: number): P
       ),
     )
   }
-  if (want.has('ar')) {
+  if (want.has('el')) {
+    jobs.push(load('greek', () => import('@fontsource/noto-serif/greek-500.css'), `500 ${px}px "Noto Serif"`))
+  }
+  if (want.has('he')) {
+    jobs.push(
+      load('hebrew', () => import('@fontsource/noto-serif-hebrew/hebrew-400.css'), `400 ${px}px "Noto Serif Hebrew"`),
+    )
+  }
+  if (want.has('ar') || want.has('fa')) {
     jobs.push(
       load('arabic', () => import('@fontsource/noto-naskh-arabic/arabic-400.css'), `400 ${px}px "Noto Naskh Arabic"`),
     )
@@ -104,7 +112,7 @@ export async function ensureLangFonts(langs: readonly string[], size: number): P
   if (want.has('th')) {
     jobs.push(load('thai', () => import('@fontsource/noto-sans-thai/thai-400.css'), `400 ${px}px "Noto Sans Thai"`))
   }
-  if (want.has('hi')) {
+  if (want.has('hi') || want.has('sa')) {
     jobs.push(
       load(
         'devanagari',

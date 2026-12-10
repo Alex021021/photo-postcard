@@ -1,0 +1,376 @@
+[
+  {
+    "id": "ly-001",
+    "category": "lyric",
+    "lang": "en",
+    "text": "Imagine there's no heaven",
+    "translations": {
+      "zh": "想象没有天堂",
+      "en": "Imagine there's no heaven"
+    },
+    "author": "John Lennon",
+    "source": "Imagine",
+    "year": 1971,
+    "tags": [
+      "home",
+      "peace",
+      "sky"
+    ]
+  },
+  {
+    "id": "ly-002",
+    "category": "lyric",
+    "lang": "en",
+    "text": "Take me home, country roads",
+    "translations": {
+      "zh": "带我回家，乡村小路",
+      "en": "Take me home, country roads"
+    },
+    "author": "John Denver",
+    "source": "Take Me Home, Country Roads",
+    "year": 1971,
+    "tags": [
+      "home",
+      "journey",
+      "road"
+    ]
+  },
+  {
+    "id": "ly-003",
+    "category": "lyric",
+    "lang": "en",
+    "text": "Somewhere over the rainbow",
+    "translations": {
+      "zh": "彩虹之上的某处",
+      "en": "Somewhere over the rainbow"
+    },
+    "author": "Harold Arlen, E.Y. Harburg",
+    "source": "Over the Rainbow",
+    "year": 1939,
+    "tags": [
+      "sky",
+      "journey",
+      "dream"
+    ]
+  },
+  {
+    "id": "ly-004",
+    "category": "lyric",
+    "lang": "en",
+    "text": "I see trees of green, red roses too",
+    "translations": {
+      "zh": "我看见绿树和红玫瑰",
+      "en": "I see trees of green, red roses too"
+    },
+    "author": "George David Weiss, Bob Thiele",
+    "source": "What a Wonderful World",
+    "year": 1967,
+    "tags": [
+      "nature",
+      "spring",
+      "love"
+    ]
+  },
+  {
+    "id": "ly-005",
+    "category": "lyric",
+    "lang": "en",
+    "text": "Fly me to the moon",
+    "translations": {
+      "zh": "带我飞向月亮",
+      "en": "Fly me to the moon"
+    },
+    "author": "Bart Howard",
+    "source": "Fly Me to the Moon",
+    "year": 1954,
+    "tags": [
+      "moon",
+      "night",
+      "journey"
+    ]
+  },
+  {
+    "id": "ly-006",
+    "category": "lyric",
+    "lang": "en",
+    "text": "Let it be, let it be",
+    "translations": {
+      "zh": "顺其自然吧，顺其自然",
+      "en": "Let it be, let it be"
+    },
+    "author": "The Beatles",
+    "source": "Let It Be",
+    "year": 1970,
+    "tags": [
+      "time",
+      "home",
+      "peace"
+    ]
+  },
+  {
+    "id": "ly-007",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "你问我爱你有多深",
+    "translations": {
+      "zh": "你问我爱你有多深",
+      "en": "You ask me how deep my love for you is"
+    },
+    "author": "邓丽君",
+    "source": "月亮代表我的心",
+    "year": 1977,
+    "tags": [
+      "love",
+      "moon"
+    ]
+  },
+  {
+    "id": "ly-008",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "朋友一生一起走",
+    "translations": {
+      "zh": "朋友一生一起走",
+      "en": "Friends walk together for a lifetime"
+    },
+    "author": "周华健",
+    "source": "朋友",
+    "year": 1997,
+    "tags": [
+      "friendship",
+      "journey"
+    ]
+  },
+  {
+    "id": "ly-009",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "流水它带走光阴的故事",
+    "translations": {
+      "zh": "流水它带走光阴的故事",
+      "en": "The flowing water takes away the story of time"
+    },
+    "author": "罗大佑",
+    "source": "光阴的故事",
+    "year": 1982,
+    "tags": [
+      "time",
+      "memory",
+      "river"
+    ]
+  },
+  {
+    "id": "ly-010",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "我送你离开，千里之外",
+    "translations": {
+      "zh": "我送你离开，千里之外",
+      "en": "I watch you leave, a thousand miles away"
+    },
+    "author": "周杰伦",
+    "source": "千里之外",
+    "year": 2006,
+    "tags": [
+      "journey",
+      "love",
+      "memory"
+    ]
+  },
+  {
+    "id": "ly-011",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "甜蜜蜜，你笑得甜蜜蜜",
+    "translations": {
+      "zh": "甜蜜蜜，你笑得甜蜜蜜",
+      "en": "Sweet honey, your smile is sweet as honey"
+    },
+    "author": "邓丽君",
+    "source": "甜蜜蜜",
+    "year": 1979,
+    "tags": [
+      "love",
+      "spring"
+    ]
+  },
+  {
+    "id": "ly-012",
+    "category": "lyric",
+    "lang": "zh",
+    "text": "我在仰望，月亮之上",
+    "translations": {
+      "zh": "我在仰望，月亮之上",
+      "en": "I am looking up, above the moon"
+    },
+    "author": "凤凰传奇",
+    "source": "月亮之上",
+    "year": 2005,
+    "tags": [
+      "moon",
+      "night",
+      "sky"
+    ]
+  },
+  {
+    "id": "ly-013",
+    "category": "lyric",
+    "lang": "ja",
+    "text": "上を向いて歩こう",
+    "translations": {
+      "zh": "抬头向前走",
+      "en": "I walk looking up"
+    },
+    "author": "坂本九 (Kyu Sakamoto)",
+    "source": "上を向いて歩こう",
+    "year": 1961,
+    "tags": [
+      "night",
+      "journey",
+      "hope"
+    ]
+  },
+  {
+    "id": "ly-014",
+    "category": "lyric",
+    "lang": "ja",
+    "text": "見上げてごらん夜の星を",
+    "translations": {
+      "zh": "抬头看看夜晚的星星",
+      "en": "Look up at the stars of the night"
+    },
+    "author": "坂本九 (Kyu Sakamoto)",
+    "source": "見上げてごらん夜の星を",
+    "year": 1963,
+    "tags": [
+      "night",
+      "star",
+      "city"
+    ]
+  },
+  {
+    "id": "ly-015",
+    "category": "lyric",
+    "lang": "ko",
+    "text": "아리랑 아리랑 아라리오",
+    "translations": {
+      "zh": "阿里郎，阿里郎，阿里郎",
+      "en": "Arirang, arirang, arario"
+    },
+    "author": "전통 민요 (Traditional folk song)",
+    "source": "아리랑",
+    "year": null,
+    "tags": [
+      "home",
+      "mountain",
+      "memory"
+    ]
+  },
+  {
+    "id": "ly-016",
+    "category": "lyric",
+    "lang": "es",
+    "text": "Bésame mucho",
+    "translations": {
+      "zh": "深深地吻我",
+      "en": "Kiss me a lot"
+    },
+    "author": "Consuelo Velázquez (Consuelo Velázquez)",
+    "source": "Bésame mucho",
+    "year": 1940,
+    "tags": [
+      "love",
+      "night"
+    ]
+  },
+  {
+    "id": "ly-017",
+    "category": "lyric",
+    "lang": "es",
+    "text": "Guantanamera, guajira guantanamera",
+    "translations": {
+      "zh": "关塔那摩拉，关塔那摩的姑娘",
+      "en": "Guantanamera, guajira guantanamera"
+    },
+    "author": "Joseíto Fernández (Joseíto Fernández)",
+    "source": "Guantanamera",
+    "year": 1963,
+    "tags": [
+      "home",
+      "journey",
+      "sea"
+    ]
+  },
+  {
+    "id": "ly-018",
+    "category": "lyric",
+    "lang": "es",
+    "text": "Volver, con la frente marchita",
+    "translations": {
+      "zh": "回来，带着疲惫的额头",
+      "en": "To return, with a withered brow"
+    },
+    "author": "Carlos Gardel, Alfredo Le Pera (Carlos Gardel, Alfredo Le Pera)",
+    "source": "Volver",
+    "year": 1934,
+    "tags": [
+      "home",
+      "memory",
+      "journey"
+    ]
+  },
+  {
+    "id": "ly-020",
+    "category": "lyric",
+    "lang": "fr",
+    "text": "Je m'baladais sur l'avenue",
+    "translations": {
+      "zh": "我漫步在林荫大道上",
+      "en": "I was strolling down the avenue"
+    },
+    "author": "Joe Dassin (Joe Dassin)",
+    "source": "Aux Champs-Élysées",
+    "year": 1969,
+    "tags": [
+      "city",
+      "journey",
+      "spring"
+    ]
+  },
+  {
+    "id": "ly-021",
+    "category": "lyric",
+    "lang": "it",
+    "text": "Volare, oh oh",
+    "translations": {
+      "zh": "飞翔，哦哦",
+      "en": "To fly, oh oh"
+    },
+    "author": "Domenico Modugno (Domenico Modugno)",
+    "source": "Volare",
+    "year": 1958,
+    "tags": [
+      "sky",
+      "journey",
+      "love"
+    ]
+  },
+  {
+    "id": "ly-022",
+    "category": "lyric",
+    "lang": "it",
+    "text": "'O sole mio",
+    "translations": {
+      "zh": "我的太阳",
+      "en": "My sun"
+    },
+    "author": "Eduardo di Capua (Eduardo di Capua)",
+    "source": "'O Sole Mio",
+    "year": 1898,
+    "tags": [
+      "sun",
+      "sea",
+      "love"
+    ]
+  }
+]

@@ -124,6 +124,16 @@ describe('caption layout', () => {
     expect(arabic.placements[0].x).toBe(box.x + box.width)
   })
 
+  it('splits sijo line breaks into separate rows', () => {
+    const layout = layoutCaption(
+      box,
+      [{ text: '동짓달 기나긴 밤을\n춘풍 이불 아래', lang: 'ko' }],
+      { fontSize: 16, align: 'center', writing: 'horizontal', leading: 1.2, side: 'bottom' },
+    )
+    expect(layout.placements.map((item) => item.text)).toEqual(['동짓달 기나긴 밤을', '춘풍 이불 아래'])
+    expect(layout.placements[1].y).toBeGreaterThan(layout.placements[0].y)
+  })
+
   it('widens the side used for vertical type', () => {
     const frame = widenForVertical({ top: 10, right: 10, bottom: 10, left: 10 }, 'right', 1000, 800)
     expect(frame.right).toBeGreaterThan(frame.left)

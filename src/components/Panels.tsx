@@ -47,7 +47,18 @@ const SIDE_LABEL = {
 } as const
 
 const FONT_LABEL = { serif: 'fontSerif', sans: 'fontSans', brush: 'fontBrush' } as const
-const CATEGORY_LABEL = { all: 'categoryAll', poem: 'categoryPoem', film: 'categoryFilm', lyric: 'categoryLyric' } as const
+const CATEGORY_ORDER = [
+  'poem',
+  'classical-poem',
+  'modern-poem',
+  'haiku',
+  'sijo',
+  'western-poem',
+  'proverb',
+  'travel',
+  'film',
+  'lyric',
+] as const
 
 export function Panels() {
   const editor = useEditor()
@@ -296,8 +307,8 @@ export function Panels() {
       <section className="card">
         <h2>{c.wordsTitle}</h2>
         <p className="hint">{c.wordsBody}</p>
-        <div className="group-tabs">
-          {(['all', 'poem', 'film', 'lyric'] as const).map((item) => (
+        <div className="group-tabs" data-testid="category-filters">
+          {libraryCategories().map((item) => (
             <button
               key={item}
               type="button"
@@ -305,7 +316,7 @@ export function Panels() {
               className={category === item ? 'chip active' : 'chip'}
               onClick={() => setCategory(item)}
             >
-              {c[CATEGORY_LABEL[item]]}
+              {categoryName(item, c)}
             </button>
           ))}
         </div>
@@ -340,7 +351,7 @@ export function Panels() {
               className={editor.poemId === poem.id ? 'poem-item active' : 'poem-item'}
               onClick={() => editor.selectPoem(poem.id)}
             >
-              <strong>{poem.lines.zh || poem.lines.en}</strong>
+              <strong className="poem-original">{originalLine(poem)}</strong>
               <small>{poem.lines.en}</small>
               <em>
                 {categoryName(poem.category, c)}
@@ -426,10 +437,30 @@ export function Panels() {
   )
 }
 
+function libraryCategories(): string[] {
+  const present = new Set(POEMS.map((poem) => poem.category || 'poem'))
+  const ordered = CATEGORY_ORDER.filter((item) => present.has(item))
+  const rest = [...present].filter((item) => !CATEGORY_ORDER.includes(item as (typeof CATEGORY_ORDER)[number])).sort()
+  return ['all', ...ordered, ...rest]
+}
+
+function originalLine(poem: { lang?: string; lines: { zh?: string; en?: string; [lang: string]: string | undefined } }): string {
+  const primary = poem.lang ? poem.lines[poem.lang] : ''
+  return (primary || poem.lines.zh || poem.lines.en || '').trim()
+}
+
 function categoryName(category: string | undefined, c: Copy): string {
+  if (!category || category === 'all') return c.categoryAll
+  if (category === 'poem') return c.categoryPoem
+  if (category === 'classical-poem') return c.categoryClassical
+  if (category === 'modern-poem') return c.categoryModern
+  if (category === 'haiku') return c.categoryHaiku
+  if (category === 'sijo') return c.categorySijo
+  if (category === 'western-poem') return c.categoryWestern
+  if (category === 'proverb') return c.categoryProverb
+  if (category === 'travel') return c.categoryTravel
   if (category === 'film') return c.categoryFilm
   if (category === 'lyric') return c.categoryLyric
-  if (!category || category === 'poem') return c.categoryPoem
   return category
 }
 

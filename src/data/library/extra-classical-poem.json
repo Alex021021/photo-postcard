@@ -1,0 +1,1827 @@
+[
+  {
+    "id": "cp-001",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "朝辞白帝彩云间，千里江陵一日还。",
+    "translations": {
+      "zh": "早晨告别白帝城，穿过彩云，千里之外的江陵一天就到了。",
+      "en": "Leaving Baidi City in the morning among colorful clouds, I reach Jiangling a thousand li away in a single day."
+    },
+    "author": "李白",
+    "source": "早发白帝城",
+    "year": null,
+    "tags": [
+      "journey",
+      "river"
+    ]
+  },
+  {
+    "id": "cp-002",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "飞流直下三千尺，疑是银河落九天。",
+    "translations": {
+      "zh": "瀑布飞流直下三千尺，好像银河从九天之上落下来。",
+      "en": "The waterfall plunges three thousand feet straight down, as if the Milky Way were falling from the ninth heaven."
+    },
+    "author": "李白",
+    "source": "望庐山瀑布",
+    "year": null,
+    "tags": [
+      "mountain",
+      "river"
+    ]
+  },
+  {
+    "id": "cp-003",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "故人西辞黄鹤楼，烟花三月下扬州。",
+    "translations": {
+      "zh": "老朋友从黄鹤楼向西告别，在烟花盛开的三月前往扬州。",
+      "en": "My old friend bids farewell at Yellow Crane Tower in the west, heading to Yangzhou in March amid blossoms."
+    },
+    "author": "李白",
+    "source": "黄鹤楼送孟浩然之广陵",
+    "year": null,
+    "tags": [
+      "friendship",
+      "journey",
+      "spring",
+      "city"
+    ]
+  },
+  {
+    "id": "cp-004",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "桃花潭水深千尺，不及汪伦送我情。",
+    "translations": {
+      "zh": "桃花潭的水深达千尺，也比不上汪伦送我的深情。",
+      "en": "Peach Blossom Pond is a thousand feet deep, yet not as deep as Wang Lun's farewell to me."
+    },
+    "author": "李白",
+    "source": "赠汪伦",
+    "year": null,
+    "tags": [
+      "friendship",
+      "river"
+    ]
+  },
+  {
+    "id": "cp-005",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "天生我材必有用，千金散尽还复来。",
+    "translations": {
+      "zh": "上天生下我的才华必定有用，千金花完了还会再来。",
+      "en": "Heaven gave me talent for a purpose; though a thousand gold pieces are spent, they will return."
+    },
+    "author": "李白",
+    "source": "将进酒",
+    "year": null,
+    "tags": [
+      "life",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-006",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "国破山河在，城春草木深。",
+    "translations": {
+      "zh": "国家已经破败，山河依然存在，春天的城里草木长得很深。",
+      "en": "The country is broken but its mountains and rivers remain; in spring the city is overgrown with grass and trees."
+    },
+    "author": "杜甫",
+    "source": "春望",
+    "year": null,
+    "tags": [
+      "spring",
+      "city",
+      "home"
+    ]
+  },
+  {
+    "id": "cp-007",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "无边落木萧萧下，不尽长江滚滚来。",
+    "translations": {
+      "zh": "无边无际的落叶萧萧地飘落，无穷无尽的长江滚滚而来。",
+      "en": "Endless falling leaves rustle down, and the endless Yangtze River rolls onward."
+    },
+    "author": "杜甫",
+    "source": "登高",
+    "year": null,
+    "tags": [
+      "autumn",
+      "river",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-008",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "两个黄鹂鸣翠柳，一行白鹭上青天。",
+    "translations": {
+      "zh": "两只黄鹂在翠绿的柳树上鸣叫，一行白鹭飞向青天。",
+      "en": "Two orioles sing in the green willows, a line of white egrets rises to the blue sky."
+    },
+    "author": "杜甫",
+    "source": "绝句",
+    "year": null,
+    "tags": [
+      "spring",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-009",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "安得广厦千万间，大庇天下寒士俱欢颜。",
+    "translations": {
+      "zh": "怎样才能得到千万间宽敞的房屋，让天下的寒士都欢乐。",
+      "en": "How can I get ten thousand spacious houses to shelter all poor scholars under heaven in joy?"
+    },
+    "author": "杜甫",
+    "source": "茅屋为秋风所破歌",
+    "year": null,
+    "tags": [
+      "home",
+      "city"
+    ]
+  },
+  {
+    "id": "cp-010",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "明月松间照，清泉石上流。",
+    "translations": {
+      "zh": "明月照在松树之间，清泉在石头上流淌。",
+      "en": "The bright moon shines among the pines, and clear springs flow over the stones."
+    },
+    "author": "王维",
+    "source": "山居秋暝",
+    "year": null,
+    "tags": [
+      "moon",
+      "mountain",
+      "night"
+    ]
+  },
+  {
+    "id": "cp-011",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "劝君更尽一杯酒，西出阳关无故人。",
+    "translations": {
+      "zh": "劝你再喝完这一杯酒，向西出了阳关就再也没有老朋友了。",
+      "en": "I urge you to finish this cup of wine; west of Yangguan there will be no old friends."
+    },
+    "author": "王维",
+    "source": "送元二使安西",
+    "year": null,
+    "tags": [
+      "friendship",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-012",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "返景入深林，复照青苔上。",
+    "translations": {
+      "zh": "落日的余光照进深林，又照在青苔上。",
+      "en": "The setting sun's light enters the deep forest and shines again on the green moss."
+    },
+    "author": "王维",
+    "source": "鹿柴",
+    "year": null,
+    "tags": [
+      "nature",
+      "mountain"
+    ]
+  },
+  {
+    "id": "cp-013",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "故人具鸡黍，邀我至田家。",
+    "translations": {
+      "zh": "老朋友准备了鸡肉和黄米饭，邀请我到他的农家。",
+      "en": "An old friend prepares chicken and millet and invites me to his farmhouse."
+    },
+    "author": "孟浩然",
+    "source": "过故人庄",
+    "year": null,
+    "tags": [
+      "friendship",
+      "home"
+    ]
+  },
+  {
+    "id": "cp-014",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "移舟泊烟渚，日暮客愁新。",
+    "translations": {
+      "zh": "移动小船停靠在烟雾笼罩的小洲边，日暮时客人的愁绪又新添。",
+      "en": "I move the boat to moor by a misty islet; at dusk the traveler's sorrow is renewed."
+    },
+    "author": "孟浩然",
+    "source": "宿建德江",
+    "year": null,
+    "tags": [
+      "journey",
+      "river",
+      "night"
+    ]
+  },
+  {
+    "id": "cp-015",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "千山鸟飞绝，万径人踪灭。",
+    "translations": {
+      "zh": "千山上没有鸟飞过，万条小路上没有人的踪迹。",
+      "en": "On a thousand mountains no birds fly; on ten thousand paths no human traces remain."
+    },
+    "author": "柳宗元",
+    "source": "江雪",
+    "year": null,
+    "tags": [
+      "mountain",
+      "winter"
+    ]
+  },
+  {
+    "id": "cp-016",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "离离原上草，一岁一枯荣。",
+    "translations": {
+      "zh": "原野上的草茂盛地生长，一年一度枯萎又荣盛。",
+      "en": "The grass on the plain grows thick and lush, withering and flourishing year after year."
+    },
+    "author": "白居易",
+    "source": "赋得古原草送别",
+    "year": null,
+    "tags": [
+      "nature",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-017",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "乱花渐欲迷人眼，浅草才能没马蹄。",
+    "translations": {
+      "zh": "繁多的花渐渐让人眼花缭乱，浅浅的草才能够没过马蹄。",
+      "en": "A profusion of flowers gradually dazzles the eyes; shallow grass can just cover the horse's hooves."
+    },
+    "author": "白居易",
+    "source": "钱塘湖春行",
+    "year": null,
+    "tags": [
+      "spring",
+      "journey",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-018",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "在天愿作比翼鸟，在地愿为连理枝。",
+    "translations": {
+      "zh": "在天上愿做比翼鸟，在地上愿做连理枝。",
+      "en": "In heaven we wish to be birds flying wing to wing; on earth, intertwined branches."
+    },
+    "author": "白居易",
+    "source": "长恨歌",
+    "year": null,
+    "tags": [
+      "love"
+    ]
+  },
+  {
+    "id": "cp-019",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "相见时难别亦难，东风无力百花残。",
+    "translations": {
+      "zh": "相见时难，告别也难，东风无力，百花凋残。",
+      "en": "Meeting is hard and parting is hard; the east wind is weak and a hundred flowers fade."
+    },
+    "author": "李商隐",
+    "source": "无题",
+    "year": null,
+    "tags": [
+      "love",
+      "spring",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-020",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "此情可待成追忆，只是当时已惘然。",
+    "translations": {
+      "zh": "这份感情只能成为追忆，只是当时已经惘然不知。",
+      "en": "This feeling can only become a memory; even then I was already lost in bewilderment."
+    },
+    "author": "李商隐",
+    "source": "锦瑟",
+    "year": null,
+    "tags": [
+      "love",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-021",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "借问酒家何处有，牧童遥指杏花村。",
+    "translations": {
+      "zh": "请问酒家在哪里，牧童远远指向杏花村。",
+      "en": "I ask where there is a tavern; the shepherd boy points from afar to Apricot Blossom Village."
+    },
+    "author": "杜牧",
+    "source": "清明",
+    "year": null,
+    "tags": [
+      "spring",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-022",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "停车坐爱枫林晚，霜叶红于二月花。",
+    "translations": {
+      "zh": "停下车来因为喜爱傍晚的枫林，霜打的红叶比二月花还要红。",
+      "en": "I stop the carriage for love of the evening maple forest; frost-red leaves are redder than February flowers."
+    },
+    "author": "杜牧",
+    "source": "山行",
+    "year": null,
+    "tags": [
+      "autumn",
+      "mountain",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-023",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "月落乌啼霜满天，江枫渔火对愁眠。",
+    "translations": {
+      "zh": "月亮落下乌鸦啼叫，霜气满天，江边枫树渔火伴我愁眠。",
+      "en": "The moon sets, crows cry, frost fills the sky; river maples and fishing fires face my sorrowful sleep."
+    },
+    "author": "张继",
+    "source": "枫桥夜泊",
+    "year": null,
+    "tags": [
+      "night",
+      "moon",
+      "river"
+    ]
+  },
+  {
+    "id": "cp-024",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "秦时明月汉时关，万里长征人未还。",
+    "translations": {
+      "zh": "秦时的明月，汉时的关塞，万里长征的人还没有回来。",
+      "en": "The moon of Qin times and the passes of Han times remain, but those on the ten-thousand-li expedition have not returned."
+    },
+    "author": "王昌龄",
+    "source": "出塞",
+    "year": null,
+    "tags": [
+      "moon",
+      "journey",
+      "home",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-025",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "寒雨连江夜入吴，平明送客楚山孤。",
+    "translations": {
+      "zh": "寒雨连着江水夜里进入吴地，天亮时送别客人，楚山孤单。",
+      "en": "Cold rain joins the river into Wu at night; at dawn I see my guest off, Chu Mountain lonely."
+    },
+    "author": "王昌龄",
+    "source": "芙蓉楼送辛渐",
+    "year": null,
+    "tags": [
+      "rain",
+      "night",
+      "journey",
+      "friendship"
+    ]
+  },
+  {
+    "id": "cp-026",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "白日依山尽，黄河入海流。",
+    "translations": {
+      "zh": "白日靠着山落下去，黄河流入大海。",
+      "en": "The white sun sinks behind the mountains; the Yellow River flows into the sea."
+    },
+    "author": "王之涣",
+    "source": "登鹳雀楼",
+    "year": null,
+    "tags": [
+      "mountain",
+      "river",
+      "sea",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-027",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "不识庐山真面目，只缘身在此山中。",
+    "translations": {
+      "zh": "看不清庐山的真正面貌，只因为自己身在山中。",
+      "en": "I cannot see Mount Lu's true face, only because I am within the mountain."
+    },
+    "author": "苏轼",
+    "source": "题西林壁",
+    "year": null,
+    "tags": [
+      "mountain",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-028",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "欲把西湖比西子，淡妆浓抹总相宜。",
+    "translations": {
+      "zh": "想把西湖比作西施，无论淡妆还是浓妆都同样美丽。",
+      "en": "I would compare West Lake to Lady Xi; light or heavy makeup both become her."
+    },
+    "author": "苏轼",
+    "source": "饮湖上初晴后雨",
+    "year": null,
+    "tags": [
+      "lake",
+      "spring",
+      "beauty"
+    ]
+  },
+  {
+    "id": "cp-029",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "纸上得来终觉浅，绝知此事要躬行。",
+    "translations": {
+      "zh": "从书本上得到的知识终究浅显，要真正懂得必须亲自实践。",
+      "en": "Knowledge gained from books is shallow; true understanding requires practice."
+    },
+    "author": "陆游",
+    "source": "冬夜读书示子聿",
+    "year": null,
+    "tags": [
+      "learning",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-030",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "王师北定中原日，家祭无忘告乃翁。",
+    "translations": {
+      "zh": "等到朝廷军队平定中原的那一天，祭祀时不要忘记告诉父亲。",
+      "en": "When the royal army pacifies the Central Plains, do not forget to tell your father at the family sacrifice."
+    },
+    "author": "陆游",
+    "source": "示儿",
+    "year": null,
+    "tags": [
+      "home",
+      "patriotism",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-031",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "醉里挑灯看剑，梦回吹角连营。",
+    "translations": {
+      "zh": "醉后挑灯看剑，梦中回到连营听见号角声。",
+      "en": "Drunk, I trim the lamp and look at my sword; in dreams I return to the camp hearing horns."
+    },
+    "author": "辛弃疾",
+    "source": "破阵子·为陈同甫赋壮词以寄之",
+    "year": null,
+    "tags": [
+      "night",
+      "journey",
+      "war"
+    ]
+  },
+  {
+    "id": "cp-032",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "众里寻他千百度，蓦然回首，那人却在，灯火阑珊处。",
+    "translations": {
+      "zh": "在人群中寻找他千百次，忽然回头，那人却在灯火稀疏处。",
+      "en": "I sought him among the crowd a thousand times; suddenly turning, he was where the lights were dim."
+    },
+    "author": "辛弃疾",
+    "source": "青玉案·元夕",
+    "year": null,
+    "tags": [
+      "city",
+      "night",
+      "love"
+    ]
+  },
+  {
+    "id": "cp-033",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "知否，知否？应是绿肥红瘦。",
+    "translations": {
+      "zh": "知道吗，知道吗？应该是绿叶茂盛、红花凋零了。",
+      "en": "Do you know, do you know? The leaves should be lush and the red blooms faded."
+    },
+    "author": "李清照",
+    "source": "如梦令",
+    "year": null,
+    "tags": [
+      "spring",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-034",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "莫道不销魂，帘卷西风，人比黄花瘦。",
+    "translations": {
+      "zh": "不要说不伤神，西风卷起窗帘，人比黄花还要瘦弱。",
+      "en": "Do not say it does not grieve the soul; the west wind lifts the curtain, and I am thinner than the yellow flowers."
+    },
+    "author": "李清照",
+    "source": "醉花阴",
+    "year": null,
+    "tags": [
+      "autumn",
+      "love",
+      "sorrow"
+    ]
+  },
+  {
+    "id": "cp-035",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "春风又绿江南岸，明月何时照我还。",
+    "translations": {
+      "zh": "春风又一次吹绿了江南两岸，明月何时照我回去呢？",
+      "en": "The spring wind has again turned the south bank green; when will the bright moon shine me home?"
+    },
+    "author": "王安石",
+    "source": "泊船瓜洲",
+    "year": null,
+    "tags": [
+      "spring",
+      "moon",
+      "home",
+      "river"
+    ]
+  },
+  {
+    "id": "cp-036",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "不畏浮云遮望眼，自缘身在最高层。",
+    "translations": {
+      "zh": "不怕浮云遮住视线，只因为自己身在最高层。",
+      "en": "I do not fear floating clouds hiding my view, for I myself stand on the highest level."
+    },
+    "author": "王安石",
+    "source": "登飞来峰",
+    "year": null,
+    "tags": [
+      "mountain",
+      "vision"
+    ]
+  },
+  {
+    "id": "cp-037",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "泪眼问花花不语，乱红飞过秋千去。",
+    "translations": {
+      "zh": "含泪问花，花不回答，零乱的落花飞过秋千去了。",
+      "en": "With tearful eyes I ask the flowers, and they do not speak; scattered red petals fly past the swing."
+    },
+    "author": "欧阳修",
+    "source": "蝶恋花·庭院深深深几许",
+    "year": null,
+    "tags": [
+      "spring",
+      "sorrow",
+      "flowers"
+    ]
+  },
+  {
+    "id": "cp-038",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "人生自是有情痴，此恨不关风与月。",
+    "translations": {
+      "zh": "人生本来就有多情的痴心，这份遗憾与风月无关。",
+      "en": "Life naturally has passionate devotion; this regret has nothing to do with wind and moon."
+    },
+    "author": "欧阳修",
+    "source": "玉楼春·尊前拟把归期说",
+    "year": null,
+    "tags": [
+      "love",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-039",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "接天莲叶无穷碧，映日荷花别样红。",
+    "translations": {
+      "zh": "连接天际的莲叶无边碧绿，映着阳光的荷花格外红艳。",
+      "en": "Lotus leaves stretch to the sky in endless green; lotus flowers reflecting the sun are exceptionally red."
+    },
+    "author": "杨万里",
+    "source": "晓出净慈寺送林子方",
+    "year": null,
+    "tags": [
+      "summer",
+      "lake",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-040",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "小荷才露尖尖角，早有蜻蜓立上头。",
+    "translations": {
+      "zh": "小小的荷叶才露出尖尖的角，早就已经有蜻蜓立在上面了。",
+      "en": "A small lotus leaf has just shown its pointed tip, and already a dragonfly stands upon it."
+    },
+    "author": "杨万里",
+    "source": "小池",
+    "year": null,
+    "tags": [
+      "summer",
+      "nature",
+      "lake"
+    ]
+  },
+  {
+    "id": "cp-041",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "先天下之忧而忧，后天下之乐而乐。",
+    "translations": {
+      "zh": "在天下人忧愁之前先忧愁，在天下人快乐之后才快乐。",
+      "en": "Worry before the world worries, and rejoice after the world rejoices."
+    },
+    "author": "范仲淹",
+    "source": "岳阳楼记",
+    "year": null,
+    "tags": [
+      "responsibility",
+      "home"
+    ]
+  },
+  {
+    "id": "cp-042",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "浊酒一杯家万里，燕然未勒归无计。",
+    "translations": {
+      "zh": "一杯浊酒，家在万里之外，燕然山未刻功归期无计。",
+      "en": "A cup of muddy wine, home ten thousand li away; until victory is carved at Yanran, there is no way to return."
+    },
+    "author": "范仲淹",
+    "source": "渔家傲·秋思",
+    "year": null,
+    "tags": [
+      "autumn",
+      "home",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-043",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "无可奈何花落去，似曾相识燕归来。",
+    "translations": {
+      "zh": "花落去无可奈何，燕子归来似曾相识。",
+      "en": "Helplessly the flowers fall away; swallows return as if familiar."
+    },
+    "author": "晏殊",
+    "source": "浣溪沙·一曲新词酒一杯",
+    "year": null,
+    "tags": [
+      "spring",
+      "time",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-044",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "昨夜西风凋碧树，独上高楼，望尽天涯路。",
+    "translations": {
+      "zh": "昨夜西风吹凋了绿树，我独自登上高楼，望遍天涯之路。",
+      "en": "Last night the west wind withered the green trees; alone I climbed the high tower, gazing to the end of the horizon."
+    },
+    "author": "晏殊",
+    "source": "蝶恋花·槛菊愁烟兰泣露",
+    "year": null,
+    "tags": [
+      "autumn",
+      "night",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-045",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "两情若是久长时，又岂在朝朝暮暮。",
+    "translations": {
+      "zh": "如果两人的感情长久，又怎么会在乎朝夕相处呢？",
+      "en": "If two hearts are together for long, why must they be together morning and evening?"
+    },
+    "author": "秦观",
+    "source": "鹊桥仙·纤云弄巧",
+    "year": null,
+    "tags": [
+      "love",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-046",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "柔情似水，佳期如梦，忍顾鹊桥归路。",
+    "translations": {
+      "zh": "柔情像水，佳期如梦，怎么忍心回看鹊桥归路。",
+      "en": "Tender feelings like water, the meeting like a dream; how can I bear to look back on the road across the Magpie Bridge?"
+    },
+    "author": "秦观",
+    "source": "鹊桥仙·纤云弄巧",
+    "year": null,
+    "tags": [
+      "love",
+      "night",
+      "river"
+    ]
+  },
+  {
+    "id": "cp-047",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "问渠那得清如许？为有源头活水来。",
+    "translations": {
+      "zh": "问这方塘怎么这样清澈？因为有源头的活水不断流来。",
+      "en": "Ask how this pond is so clear; because living water flows from its source."
+    },
+    "author": "朱熹",
+    "source": "观书有感",
+    "year": null,
+    "tags": [
+      "water",
+      "learning",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-048",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "衣带渐宽终不悔，为伊消得人憔悴。",
+    "translations": {
+      "zh": "衣带渐渐宽松也不后悔，为她消瘦得容颜憔悴。",
+      "en": "My belt grows loose but I do not regret it; for her I have wasted away."
+    },
+    "author": "柳永",
+    "source": "凤栖梧·伫倚危楼风细细",
+    "year": null,
+    "tags": [
+      "love",
+      "sorrow"
+    ]
+  },
+  {
+    "id": "cp-049",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "春色满园关不住，一枝红杏出墙来。",
+    "translations": {
+      "zh": "满园春色关不住，一枝红杏伸出墙来。",
+      "en": "The spring colors of the whole garden cannot be shut in; a red apricot branch reaches out over the wall."
+    },
+    "author": "叶绍翁",
+    "source": "游园不值",
+    "year": null,
+    "tags": [
+      "spring",
+      "garden"
+    ]
+  },
+  {
+    "id": "cp-050",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "疏影横斜水清浅，暗香浮动月黄昏。",
+    "translations": {
+      "zh": "稀疏的影子横斜在清浅的水面上，暗香在月色黄昏中浮动。",
+      "en": "Sparse shadows slant across the clear shallow water; a faint fragrance drifts in the moonlit dusk."
+    },
+    "author": "林逋",
+    "source": "山园小梅",
+    "year": null,
+    "tags": [
+      "winter",
+      "moon",
+      "flowers",
+      "night"
+    ]
+  },
+  {
+    "id": "cp-051",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "人有悲欢离合，月有阴晴圆缺。",
+    "translations": {
+      "zh": "人有悲伤欢乐离别重逢，月有阴晴圆缺变化。",
+      "en": "People have sorrow and joy, parting and reunion; the moon waxes and wanes, bright and dark."
+    },
+    "author": "苏轼",
+    "source": "水调歌头·明月几时有",
+    "year": null,
+    "tags": [
+      "moon",
+      "time",
+      "life"
+    ]
+  },
+  {
+    "id": "cp-052",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "对酒当歌，人生几何！",
+    "translations": {
+      "zh": "对着酒唱歌，人生能有多久呢！",
+      "en": "Singing with wine before me, how long is human life!"
+    },
+    "author": "曹操",
+    "source": "短歌行",
+    "year": null,
+    "tags": [
+      "life",
+      "time",
+      "night",
+      "wine"
+    ]
+  },
+  {
+    "id": "cp-053",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "此中有真意，欲辨已忘言。",
+    "translations": {
+      "zh": "这里面有真正的意趣，想要辨别却已忘记了言语。",
+      "en": "Here lies true meaning; trying to explain it, I forget the words."
+    },
+    "author": "陶渊明",
+    "source": "饮酒·其五",
+    "year": null,
+    "tags": [
+      "nature",
+      "mountain",
+      "home",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-054",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "池塘生春草，园柳变鸣禽。",
+    "translations": {
+      "zh": "池塘边长出了春草，园中的柳树上鸟儿换了叫声。",
+      "en": "Spring grass grows by the pond; in the garden willows, birds change their song."
+    },
+    "author": "谢灵运",
+    "source": "登池上楼",
+    "year": null,
+    "tags": [
+      "spring",
+      "nature",
+      "river"
+    ]
+  },
+  {
+    "id": "cp-055",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "关关雎鸠，在河之洲。",
+    "translations": {
+      "zh": "雎鸠鸟关关地鸣叫，停留在河中的小洲上。",
+      "en": "The ospreys cry guan-guan, resting on the islet in the river."
+    },
+    "author": "佚名",
+    "source": "诗经·关雎",
+    "year": null,
+    "tags": [
+      "river",
+      "love",
+      "spring",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-056",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "路漫漫其修远兮，吾将上下而求索。",
+    "translations": {
+      "zh": "前路漫长而遥远，我将上上下下地去追求探索。",
+      "en": "The road ahead is long and far; I will go up and down seeking the truth."
+    },
+    "author": "屈原",
+    "source": "楚辞·离骚",
+    "year": null,
+    "tags": [
+      "journey",
+      "time",
+      "life"
+    ]
+  },
+  {
+    "id": "cp-057",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "少壮不努力，老大徒伤悲。",
+    "translations": {
+      "zh": "年轻时不努力，年老时只能白白悲伤。",
+      "en": "If you do not strive in youth, in old age you will grieve in vain."
+    },
+    "author": "佚名",
+    "source": "长歌行",
+    "year": null,
+    "tags": [
+      "time",
+      "life",
+      "youth"
+    ]
+  },
+  {
+    "id": "cp-058",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "夕阳西下，断肠人在天涯。",
+    "translations": {
+      "zh": "夕阳西下，伤心断肠的人远在天涯。",
+      "en": "The setting sun sinks west; the heartbroken wanderer is at the edge of the world."
+    },
+    "author": "马致远",
+    "source": "天净沙·秋思",
+    "year": null,
+    "tags": [
+      "autumn",
+      "journey",
+      "home",
+      "sunset"
+    ]
+  },
+  {
+    "id": "cp-059",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "峰峦如聚，波涛如怒，山河表里潼关路。",
+    "translations": {
+      "zh": "山峰像聚集在一起，波涛像在愤怒咆哮，潼关路在山河内外之间。",
+      "en": "Peaks seem gathered close, waves roar in anger; Tong Pass lies amid mountains and rivers."
+    },
+    "author": "张养浩",
+    "source": "山坡羊·潼关怀古",
+    "year": null,
+    "tags": [
+      "mountain",
+      "river",
+      "journey",
+      "history"
+    ]
+  },
+  {
+    "id": "cp-060",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "千锤万凿出深山，烈火焚烧若等闲。",
+    "translations": {
+      "zh": "经过千锤万凿从深山中开采出来，烈火焚烧也当作平常事。",
+      "en": "Hammered a thousand times from deep mountains, burned by fierce fire as if nothing."
+    },
+    "author": "于谦",
+    "source": "石灰吟",
+    "year": null,
+    "tags": [
+      "mountain",
+      "perseverance",
+      "life"
+    ]
+  },
+  {
+    "id": "cp-061",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "滚滚长江东逝水，浪花淘尽英雄。",
+    "translations": {
+      "zh": "滚滚长江向东流去，浪花淘洗掉了多少英雄。",
+      "en": "Rolling Yangtze flows eastward; its waves wash away heroes."
+    },
+    "author": "杨慎",
+    "source": "临江仙·滚滚长江东逝水",
+    "year": null,
+    "tags": [
+      "river",
+      "time",
+      "history",
+      "life"
+    ]
+  },
+  {
+    "id": "cp-062",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "落红不是无情物，化作春泥更护花。",
+    "translations": {
+      "zh": "落下的红花不是无情的东西，它化作春天的泥土更能保护花朵。",
+      "en": "Fallen petals are not heartless; they become spring mud to protect the flowers."
+    },
+    "author": "龚自珍",
+    "source": "己亥杂诗·其五",
+    "year": 1839,
+    "tags": [
+      "spring",
+      "love",
+      "life",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-063",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "谁念西风独自凉，萧萧黄叶闭疏窗。",
+    "translations": {
+      "zh": "谁会想念西风中独自感到寒凉的人，黄叶萧萧落下，关上了稀疏的窗。",
+      "en": "Who thinks of me alone chilly in the west wind, as yellow leaves rustle and shut the sparse window?"
+    },
+    "author": "纳兰性德",
+    "source": "浣溪沙·谁念西风独自凉",
+    "year": null,
+    "tags": [
+      "autumn",
+      "night",
+      "loneliness",
+      "home"
+    ]
+  },
+  {
+    "id": "cp-064",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "煮豆燃豆萁，豆在釜中泣。",
+    "translations": {
+      "zh": "烧豆秸来煮豆子，豆子在锅里哭泣。",
+      "en": "Burning bean stalks to cook beans, the beans weep in the pot."
+    },
+    "author": "曹植",
+    "source": "七步诗",
+    "year": null,
+    "tags": [
+      "family",
+      "sorrow",
+      "life"
+    ]
+  },
+  {
+    "id": "cp-065",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "少无适俗韵，性本爱丘山。",
+    "translations": {
+      "zh": "我从小就不适应世俗的风气，天性本来喜爱山丘。",
+      "en": "From youth I did not fit worldly ways; by nature I love hills and mountains."
+    },
+    "author": "陶渊明",
+    "source": "归园田居·其一",
+    "year": null,
+    "tags": [
+      "mountain",
+      "home",
+      "nature",
+      "freedom"
+    ]
+  },
+  {
+    "id": "cp-066",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "昔我往矣，杨柳依依。",
+    "translations": {
+      "zh": "从前我离开的时候，杨柳依依不舍。",
+      "en": "When I departed long ago, the willows trailed tenderly."
+    },
+    "author": "佚名",
+    "source": "诗经·采薇",
+    "year": null,
+    "tags": [
+      "journey",
+      "home",
+      "spring",
+      "sorrow"
+    ]
+  },
+  {
+    "id": "cp-067",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "夜中不能寐，起坐弹鸣琴。",
+    "translations": {
+      "zh": "夜里睡不着，起身坐着弹响琴。",
+      "en": "Unable to sleep at night, I rise and sit playing the sounding zither."
+    },
+    "author": "阮籍",
+    "source": "咏怀八十二首·其一",
+    "year": null,
+    "tags": [
+      "night",
+      "music",
+      "loneliness"
+    ]
+  },
+  {
+    "id": "cp-068",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "江南可采莲，莲叶何田田。",
+    "translations": {
+      "zh": "江南可以采莲，莲叶多么茂盛。",
+      "en": "In Jiangnan lotus can be picked; how lush the lotus leaves are."
+    },
+    "author": "佚名",
+    "source": "江南",
+    "year": null,
+    "tags": [
+      "river",
+      "summer",
+      "nature",
+      "south"
+    ]
+  },
+  {
+    "id": "cp-069",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "桃花坞里桃花庵，桃花庵下桃花仙。",
+    "translations": {
+      "zh": "桃花坞里有桃花庵，桃花庵下住着桃花仙。",
+      "en": "In Peach Blossom Dock is Peach Blossom Hermitage; beneath it lives the Peach Blossom Immortal."
+    },
+    "author": "唐寅",
+    "source": "桃花庵歌",
+    "year": null,
+    "tags": [
+      "spring",
+      "home",
+      "freedom",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-070",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "白日不到处，青春恰自来。",
+    "translations": {
+      "zh": "白天阳光照不到的地方，青春恰好自己到来。",
+      "en": "Where daylight never reaches, youth itself arrives just in time."
+    },
+    "author": "袁枚",
+    "source": "苔",
+    "year": null,
+    "tags": [
+      "spring",
+      "life",
+      "hope",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-071",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "咬定青山不放松，立根原在破岩中。",
+    "translations": {
+      "zh": "紧紧咬住青山不放松，扎根本来就在破裂的岩石中。",
+      "en": "Clinging fast to the green mountain, rooted originally in cracked rock."
+    },
+    "author": "郑板桥",
+    "source": "竹石",
+    "year": null,
+    "tags": [
+      "mountain",
+      "perseverance",
+      "nature",
+      "life"
+    ]
+  },
+  {
+    "id": "cp-072",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "孤村落日残霞，轻烟老树寒鸦。",
+    "translations": {
+      "zh": "孤村在落日残霞中，轻烟缭绕，老树上有寒鸦。",
+      "en": "A lone village in sunset afterglow, light mist, old trees, cold crows."
+    },
+    "author": "白朴",
+    "source": "天净沙·秋",
+    "year": null,
+    "tags": [
+      "autumn",
+      "village",
+      "sunset",
+      "loneliness"
+    ]
+  },
+  {
+    "id": "cp-073",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "半生落魄已成翁，独立书斋啸晚风。",
+    "translations": {
+      "zh": "半生落魄已经成了老翁，独自在书斋里对着晚风长啸。",
+      "en": "Half a life in hardship, now an old man, alone in my study whistling to the evening wind."
+    },
+    "author": "徐渭",
+    "source": "墨葡萄",
+    "year": null,
+    "tags": [
+      "night",
+      "wind",
+      "life",
+      "loneliness"
+    ]
+  },
+  {
+    "id": "cp-074",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "碧云天，黄花地，西风紧，北雁南飞。",
+    "translations": {
+      "zh": "碧蓝云天，黄花土地，西风紧吹，大雁向南飞。",
+      "en": "Blue-cloud sky, yellow-flower earth, west wind urgent, wild geese fly south."
+    },
+    "author": "王实甫",
+    "source": "西厢记·长亭送别",
+    "year": null,
+    "tags": [
+      "autumn",
+      "journey",
+      "sky",
+      "sorrow"
+    ]
+  },
+  {
+    "id": "cp-075",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "何意百炼钢，化为绕指柔。",
+    "translations": {
+      "zh": "为什么百炼成钢的坚硬，化成了绕指的柔情。",
+      "en": "Why has hundred-times-tempered steel turned into finger-winding softness?"
+    },
+    "author": "刘琨",
+    "source": "重赠卢谌",
+    "year": null,
+    "tags": [
+      "love",
+      "life",
+      "emotion"
+    ]
+  },
+  {
+    "id": "cp-076",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "余霞散成绮，澄江静如练。",
+    "translations": {
+      "zh": "残余的晚霞散开像绮丽的锦缎，清澈的江水平静得像白练。",
+      "en": "Remaining sunset clouds scatter like silk brocade; the clear river is still as white silk."
+    },
+    "author": "谢朓",
+    "source": "晚登三山还望京邑",
+    "year": null,
+    "tags": [
+      "sunset",
+      "river",
+      "evening",
+      "nature"
+    ]
+  },
+  {
+    "id": "cp-077",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "两岸青山相对出，孤帆一片日边来。",
+    "translations": {
+      "zh": "两岸的青山相对而出，一片孤帆向着太阳升起的地方驶来。",
+      "en": "Green mountains rise on both banks facing each other, and a lone sail comes from the edge of the sun."
+    },
+    "author": "李白",
+    "source": "渡荆门送别",
+    "year": null,
+    "tags": [
+      "mountain",
+      "river",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-078",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "峨眉山月半轮秋，影入平羌江水流。",
+    "translations": {
+      "zh": "峨眉山的月亮在秋夜里只剩半轮，月影映入平羌江的水中流淌。",
+      "en": "The Emei mountain moon is a half wheel in autumn, its shadow flowing into the Pingqiang River."
+    },
+    "author": "李白",
+    "source": "峨眉山月歌",
+    "year": null,
+    "tags": [
+      "mountain",
+      "moon",
+      "autumn",
+      "river"
+    ]
+  },
+  {
+    "id": "cp-079",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "好雨知时节，当春乃发生。",
+    "translations": {
+      "zh": "好雨知道时节，在春天到来的时候就降落了。",
+      "en": "Good rain knows the season; it falls just when spring arrives."
+    },
+    "author": "杜甫",
+    "source": "春夜喜雨",
+    "year": null,
+    "tags": [
+      "spring",
+      "rain"
+    ]
+  },
+  {
+    "id": "cp-080",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "星垂平野阔，月涌大江流。",
+    "translations": {
+      "zh": "星星低垂在宽阔的平野上，月亮随着大江的水流涌动。",
+      "en": "Stars hang low over the wide plain, and the moon surges with the great river's flow."
+    },
+    "author": "杜甫",
+    "source": "旅夜书怀",
+    "year": null,
+    "tags": [
+      "night",
+      "moon",
+      "river",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-081",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "露从今夜白，月是故乡明。",
+    "translations": {
+      "zh": "今夜的露水因秋夜而变白，月亮还是故乡的更明亮。",
+      "en": "From tonight the dew turns white; the moon is brightest at home."
+    },
+    "author": "杜甫",
+    "source": "月夜忆舍弟",
+    "year": null,
+    "tags": [
+      "moon",
+      "autumn",
+      "home",
+      "night"
+    ]
+  },
+  {
+    "id": "cp-082",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "征蓬出汉塞，归雁入胡天。",
+    "translations": {
+      "zh": "远征的蓬草飞出汉朝的边塞，归来的大雁飞入胡地的天空。",
+      "en": "Drifting tumbleweed leaves the Han frontier, and returning geese enter the northern sky."
+    },
+    "author": "王维",
+    "source": "使至塞上",
+    "year": null,
+    "tags": [
+      "journey",
+      "home",
+      "sky"
+    ]
+  },
+  {
+    "id": "cp-083",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "白云回望合，青霭入看无。",
+    "translations": {
+      "zh": "回头望时白云已经合拢，深入看时青色的云气消失不见。",
+      "en": "Looking back, white clouds have closed together; looking in, the blue mist vanishes."
+    },
+    "author": "王维",
+    "source": "终南山",
+    "year": null,
+    "tags": [
+      "mountain",
+      "cloud"
+    ]
+  },
+  {
+    "id": "cp-084",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "忽如一夜春风来，千树万树梨花开。",
+    "translations": {
+      "zh": "忽然好像一夜春风吹来，千树万树都开满了梨花般的白雪。",
+      "en": "Suddenly, as if a spring wind came in one night, thousands of trees bloom like pear blossoms."
+    },
+    "author": "岑参",
+    "source": "白雪歌送武判官归京",
+    "year": null,
+    "tags": [
+      "snow",
+      "spring",
+      "winter"
+    ]
+  },
+  {
+    "id": "cp-085",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "千里黄云白日曛，北风吹雁雪纷纷。",
+    "translations": {
+      "zh": "千里黄云遮蔽了白日，北风吹着大雁，雪花纷纷飘落。",
+      "en": "For a thousand miles yellow clouds dim the white sun; the north wind blows geese and falling snow."
+    },
+    "author": "高适",
+    "source": "别董大",
+    "year": null,
+    "tags": [
+      "snow",
+      "journey",
+      "friendship",
+      "parting"
+    ]
+  },
+  {
+    "id": "cp-086",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "春潮带雨晚来急，野渡无人舟自横。",
+    "translations": {
+      "zh": "春潮带着雨在傍晚来得急，野渡口没有人，一只船自己横在水面上。",
+      "en": "Spring tide with rain rushes in at evening; at the wild ferry no one is there, a boat lies sideways alone."
+    },
+    "author": "韦应物",
+    "source": "滁州西涧",
+    "year": null,
+    "tags": [
+      "spring",
+      "rain",
+      "river",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-087",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "朱雀桥边野草花，乌衣巷口夕阳斜。",
+    "translations": {
+      "zh": "朱雀桥边开着野草花，乌衣巷口夕阳斜照。",
+      "en": "By Zhuque Bridge wild flowers grow; at the mouth of Wuyi Lane the setting sun slants."
+    },
+    "author": "刘禹锡",
+    "source": "乌衣巷",
+    "year": null,
+    "tags": [
+      "city",
+      "autumn",
+      "time"
+    ]
+  },
+  {
+    "id": "cp-088",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "自古逢秋悲寂寥，我言秋日胜春朝。",
+    "translations": {
+      "zh": "自古以来一到秋天就感到悲凉寂寞，我却说秋天胜过春天。",
+      "en": "Since ancient times autumn has been lamented as lonely; I say autumn days surpass spring mornings."
+    },
+    "author": "刘禹锡",
+    "source": "秋词二首",
+    "year": null,
+    "tags": [
+      "autumn",
+      "spring"
+    ]
+  },
+  {
+    "id": "cp-089",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "云霞出海曙，梅柳渡江春。",
+    "translations": {
+      "zh": "云霞从海上升起的晨光中出现，梅花和柳树把春天渡过江来。",
+      "en": "Clouds and dawn glow rise from the sea; plum and willow bring spring across the river."
+    },
+    "author": "杜审言",
+    "source": "和晋陵陆丞早春游望",
+    "year": null,
+    "tags": [
+      "spring",
+      "sea",
+      "river",
+      "morning"
+    ]
+  },
+  {
+    "id": "cp-090",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "临行密密缝，意恐迟迟归。",
+    "translations": {
+      "zh": "临走时她密密地缝着，担心儿子迟迟不能归来。",
+      "en": "Before he leaves she sews closely, fearing he will return late."
+    },
+    "author": "孟郊",
+    "source": "游子吟",
+    "year": null,
+    "tags": [
+      "home",
+      "journey",
+      "love"
+    ]
+  },
+  {
+    "id": "cp-091",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "春风得意马蹄疾，一日看尽长安花。",
+    "translations": {
+      "zh": "春风得意时马蹄轻快，一天之内看遍了长安的花。",
+      "en": "In spring wind and triumph the horse's hooves are swift; in one day I have seen all the flowers of Chang'an."
+    },
+    "author": "孟郊",
+    "source": "登科后",
+    "year": null,
+    "tags": [
+      "spring",
+      "city",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-092",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "春江潮水连海平，海上明月共潮生。",
+    "translations": {
+      "zh": "春江的潮水与大海相连一样平阔，海上的明月与潮水一起升起。",
+      "en": "Spring river tides stretch level with the sea; the bright moon over the sea rises with the tide."
+    },
+    "author": "张若虚",
+    "source": "春江花月夜",
+    "year": null,
+    "tags": [
+      "spring",
+      "river",
+      "sea",
+      "moon",
+      "night"
+    ]
+  },
+  {
+    "id": "cp-093",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "曾经沧海难为水，除却巫山不是云。",
+    "translations": {
+      "zh": "经历过沧海的水就难以再看别的水，除了巫山的云就不是云。",
+      "en": "Having seen the vast sea, other waters seem poor; apart from Wu Mountain's clouds, there are no clouds."
+    },
+    "author": "元稹",
+    "source": "离思",
+    "year": null,
+    "tags": [
+      "love",
+      "sea",
+      "mountain"
+    ]
+  },
+  {
+    "id": "cp-094",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "大漠沙如雪，燕山月似钩。",
+    "translations": {
+      "zh": "大漠的沙子像雪一样白，燕山的月亮像钩子一样弯。",
+      "en": "In the great desert sand is like snow; Yan Mountain's moon is like a hook."
+    },
+    "author": "李贺",
+    "source": "马诗",
+    "year": null,
+    "tags": [
+      "desert",
+      "snow",
+      "moon",
+      "mountain"
+    ]
+  },
+  {
+    "id": "cp-095",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "鸡声茅店月，人迹板桥霜。",
+    "translations": {
+      "zh": "鸡叫声中茅店上挂着月亮，板桥上留着行人的脚印和霜。",
+      "en": "At cockcrow the moon hangs over the thatched inn; on the plank bridge are footprints and frost."
+    },
+    "author": "温庭筠",
+    "source": "商山早行",
+    "year": null,
+    "tags": [
+      "morning",
+      "moon",
+      "journey",
+      "winter"
+    ]
+  },
+  {
+    "id": "cp-096",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "黄河远上白云间，一片孤城万仞山。",
+    "translations": {
+      "zh": "黄河远远地流向白云之间，一座孤城立在万仞高山之中。",
+      "en": "The Yellow River flows far into the white clouds; a lone city stands among mountains ten thousand feet high."
+    },
+    "author": "王之涣",
+    "source": "凉州词",
+    "year": null,
+    "tags": [
+      "river",
+      "mountain",
+      "city",
+      "journey"
+    ]
+  },
+  {
+    "id": "cp-097",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "渭城朝雨浥轻尘，客舍青青柳色新。",
+    "translations": {
+      "zh": "渭城清晨的雨湿润了轻尘，客舍旁青青的柳色显得清新。",
+      "en": "Morning rain in Weicheng has dampened the light dust; by the inn the green willow color is fresh."
+    },
+    "author": "王维",
+    "source": "送元二使安西",
+    "year": null,
+    "tags": [
+      "rain",
+      "spring",
+      "journey",
+      "parting"
+    ]
+  },
+  {
+    "id": "cp-098",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "松下问童子，言师采药去。",
+    "translations": {
+      "zh": "在松树下问童子，他说师父采药去了。",
+      "en": "Under the pine I ask the boy; he says his master has gone to gather herbs."
+    },
+    "author": "贾岛",
+    "source": "寻隐者不遇",
+    "year": null,
+    "tags": [
+      "mountain",
+      "friendship"
+    ]
+  },
+  {
+    "id": "cp-099",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "白毛浮绿水，红掌拨清波。",
+    "translations": {
+      "zh": "白色的羽毛浮在绿水上，红色的脚掌拨动着清波。",
+      "en": "White feathers float on green water; red webbed feet stir the clear ripples."
+    },
+    "author": "骆宾王",
+    "source": "咏鹅",
+    "year": null,
+    "tags": [
+      "river",
+      "spring"
+    ]
+  },
+  {
+    "id": "cp-100",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "迟日江山丽，春风花草香。",
+    "translations": {
+      "zh": "春日迟迟，江山显得美丽，春风吹来花草的香气。",
+      "en": "The late spring sun makes river and hills lovely; the spring wind carries the fragrance of flowers and grass."
+    },
+    "author": "杜甫",
+    "source": "绝句二首",
+    "year": null,
+    "tags": [
+      "spring",
+      "river",
+      "mountain"
+    ]
+  },
+  {
+    "id": "cp-101",
+    "category": "classical-poem",
+    "lang": "zh",
+    "text": "抽刀断水水更流，举杯消愁愁更愁。",
+    "translations": {
+      "zh": "抽刀去断水，水却流得更急；举杯消愁，愁却更愁。",
+      "en": "Draw a knife to cut water and it flows faster; raise a cup to dispel sorrow and sorrow deepens."
+    },
+    "author": "李白",
+    "source": "宣州谢朓楼饯别校书叔云",
+    "year": null,
+    "tags": [
+      "friendship",
+      "parting",
+      "river"
+    ]
+  }
+]
