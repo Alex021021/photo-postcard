@@ -120,20 +120,32 @@ Reply with JSON only:
 {"lookZh":"","lookEn":"","tint":"green|magenta|neutral","highlights":"bright|neutral|subdued","shadows":"lifted|neutral|deep","sharpness":"soft|neutral|crisp","vignette":"none|light|strong"}
 lookZh is a short Chinese style phrase. lookEn is a short English style phrase. Use only the listed words for the other fields.`
 
-export function buildPoemPrompt(description: string): string {
+const LANG_NAME: Record<string, string> = {
+  zh: 'Chinese',
+  en: 'English',
+  ko: 'Korean',
+  ja: 'Japanese',
+  fr: 'French',
+}
+
+export function buildPoemPrompt(description: string, langs: readonly string[] = ['zh', 'en', 'ko', 'ja']): string {
   const subject = description.trim() || 'Use the attached photograph as the only subject.'
+  const wanted = langs.length ? langs : ['zh']
+  const names = wanted.map((lang) => LANG_NAME[lang] ?? lang)
+  const keys = [...wanted, 'author', 'title']
+  const sample = `{${keys.map((key) => `"${key}":""`).join(',')}}`
+  const only = names.join(', ')
   return `You write a single line for a photo postcard.
 Subject:
 ${subject}
 
-Prefer one well-known line of classical Chinese poetry (古诗词) that fits the subject. If you do, set author and title to the real poet and poem. If you are not sure of the poet or the title, leave them empty rather than guessing.
-If no famous line fits, write an original short Chinese phrase of no more than 16 characters, leave author and title empty, and do not pretend it is a classical poem.
-
-Translate that exact Chinese line into natural, concise English, Korean, and Japanese.
+Write that line only in these languages: ${only}. Do not add any other language.
+Prefer one well-known short line that fits the subject. If you know the real author and title, set them. If you are not sure, leave author and title empty rather than guessing.
+If nothing famous fits, write an original short phrase, leave author and title empty, and do not invent a source.
 
 Reply with JSON only:
-{"zh":"","en":"","ko":"","ja":"","author":"","title":""}
-zh must be the line itself, not the poet and not the title.`
+${sample}
+Each language value must be the line itself, not the author and not the title.`
 }
 
 interface ORPayload {
@@ -261,6 +273,7 @@ export async function suggestCaption(options: {
   poemFallbacks: readonly string[]
   visionModel: string
   visionFallbacks: readonly string[]
+  langs?: readonly string[]
   imageDataUrl?: string
   description?: string
   fetchImpl?: typeof fetch
@@ -299,7 +312,7 @@ export async function suggestCaption(options: {
     models: poems,
     messagesFor: (model) => {
       const image = modelAcceptsImage(model) ? options.imageDataUrl : undefined
-      return [userMessage(buildPoemPrompt(description), image)]
+      return [userMessage(buildPoemPrompt(description, options.langs), image)]
     },
     parse: parseCaptionJson,
     fetchImpl: options.fetchImpl,
@@ -387,12 +400,17 @@ export function extractJsonObject(text: string): Record<string, unknown> {
 export function parseCaptionJson(text: string): RawCaption {
   const obj = extractJsonObject(text)
   const zh = pickString(obj, ['zh', 'chinese', 'line', 'text'])
-  if (!zh) throw new Error('missing zh')
+  const en = pickString(obj, ['en', 'english'])
+  const ko = pickString(obj, ['ko', 'korean'])
+  const ja = pickString(obj, ['ja', 'japanese'])
+  const fr = pickString(obj, ['fr', 'french'])
+  if (!zh && !en && !ko && !ja && !fr) throw new Error('missing line')
   return {
     zh,
-    en: pickString(obj, ['en', 'english']),
-    ko: pickString(obj, ['ko', 'korean']),
-    ja: pickString(obj, ['ja', 'japanese']),
+    en,
+    ko,
+    ja,
+    fr,
     author: pickString(obj, ['author', 'poet', 'authorZh']),
     title: pickString(obj, ['title', 'poem', 'source']),
   }

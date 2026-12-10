@@ -15,10 +15,11 @@ import {
   type StyleAnalysis,
   type SuggestResult,
 } from './core/ai'
-import { IDENTITY_ADJUSTMENTS, type Adjustments, type Align, type BorderSide, type Borders, type PoemLang, type Raster, type StyleMethod } from './core/types'
+import { widenForVertical } from './core/captionLayout'
+import { IDENTITY_ADJUSTMENTS, type Adjustments, type Align, type BorderSide, type Borders, type PoemLang, type Raster, type StyleMethod, type Writing } from './core/types'
 import { matchingPreset, presetById } from './core/presets'
 import { equalizeBorders, normalizeBorders } from './core/postcard'
-import { matchPoemLine, normalizePoemKey, poemById, POEMS } from './core/poems'
+import { emptyLines, linesOfPoem, matchPoemLine, normalizePoemKey, poemById, POEMS } from './core/poems'
 import { copy, formatCopy, type Copy, type UiLang } from './i18n'
 import type { FontId } from './fonts'
 import { publicUrl } from './publicUrl'
@@ -56,6 +57,8 @@ export interface EditorApi {
   textColor: string
   side: BorderSide
   align: Align
+  writing: Writing
+  leading: number
   showAuthor: boolean
   compare: boolean
   settingsOpen: boolean
@@ -97,6 +100,8 @@ export interface EditorApi {
   setTextColor: (value: string) => void
   setSide: (side: BorderSide) => void
   setAlign: (align: Align) => void
+  setWriting: (writing: Writing) => void
+  setLeading: (value: number) => void
   setShowAuthor: (value: boolean) => void
   clearWords: () => void
   suggestPoem: () => Promise<void>
@@ -173,7 +178,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [borders, setBorders] = useState<Borders>({ top: 72, right: 72, bottom: 200, left: 72 })
   const [linked, setLinkedState] = useState(false)
   const [borderColor, setBorderColor] = useState('#ffffff')
-  const [texts, setTexts] = useState<Record<PoemLang, string>>({ ...START_POEM.lines })
+  const [texts, setTexts] = useState<Record<PoemLang, string>>({ ...linesOfPoem(START_POEM) })
   const [poemId, setPoemId] = useState<string | null>(START_POEM.id)
   const [langs, setLangs] = useState<PoemLang[]>(['zh', 'en'])
   const [fontId, setFontId] = useState<FontId>('serif')
@@ -181,6 +186,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [textColor, setTextColor] = useState('#241c17')
   const [side, setSide] = useState<BorderSide>('bottom')
   const [align, setAlign] = useState<Align>('center')
+  const [writing, setWritingState] = useState<Writing>('horizontal')
+  const [leading, setLeading] = useState(1.36)
   const [showAuthor, setShowAuthor] = useState(true)
   const [compare, setCompare] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -244,13 +251,19 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     setLoadError('')
     if (!frameTouched.current) {
       const short = Math.min(next.width, next.height)
-      const margin = Math.round(short * 0.05)
-      setBorders({
-        top: margin,
-        left: margin,
-        right: margin,
-        bottom: Math.round(short * 0.16),
-      })
+      if (writing === 'vertical') {
+        const nextSide: BorderSide = side === 'top' || side === 'bottom' ? 'right' : side
+        setSide(nextSide)
+        setBorders(widenForVertical({ top: 0, right: 0, bottom: 0, left: 0 }, nextSide, next.width, next.height))
+      } else {
+        const margin = Math.round(short * 0.05)
+        setBorders({
+          top: margin,
+          left: margin,
+          right: margin,
+          bottom: Math.round(short * 0.16),
+        })
+      }
     }
     if (!fontTouched.current) setFontSizeState(Math.round(Math.min(next.width, next.height) * 0.042))
   }
@@ -292,6 +305,14 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     if (preset) setAdjustments(preset)
   }
 
+  function setWriting(value: Writing) {
+    setWritingState(value)
+    if (value !== 'vertical' || photoWidth <= 0) return
+    const nextSide: BorderSide = side === 'top' || side === 'bottom' ? 'right' : side
+    setSide(nextSide)
+    if (!frameTouched.current) setBorders(widenForVertical(borders, nextSide, photoWidth, photoHeight))
+  }
+
   function setBorder(edge: BorderSide, value: number) {
     frameTouched.current = true
     const next = normalizeBorders({ top: value, right: value, bottom: value, left: value })[edge]
@@ -316,7 +337,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     const poem = poemById(id)
     if (!poem) return
     setPoemId(poem.id)
-    setTexts({ ...poem.lines })
+    setTexts(linesOfPoem(poem))
     if (poem.authorZh) setShowAuthor(true)
   }
 
@@ -357,6 +378,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
         poemFallbacks: linesOf(poemFallbacks),
         visionModel,
         visionFallbacks: linesOf(visionFallbacks),
+        langs: langs.length ? langs : ['zh'],
         imageDataUrl: jpegDataUrl(small, 0.8),
         signal: ctrl.signal,
         onPhase: (phase) => {
@@ -377,7 +399,12 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   function applySuggestion(result: SuggestResult) {
     const text = copy[langRef.current]
     const suggestion = result.suggestion
-    setTexts(suggestion.lines)
+    setTexts(() => {
+      const next = emptyLines()
+      const chosen = langs.length ? langs : (['zh'] as PoemLang[])
+      for (const lang of chosen) next[lang] = suggestion.lines[lang] ?? ''
+      return next
+    })
     setPoemId(suggestion.poemId)
     if (suggestion.author) setShowAuthor(true)
     const bits: string[] = []
@@ -463,6 +490,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
         textColor,
         side,
         align,
+        writing,
+        leading,
         showAuthor,
       }, type === 'jpeg' ? 'image/jpeg' : 'image/png')
       const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')
@@ -528,6 +557,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     textColor,
     side,
     align,
+    writing,
+    leading,
     showAuthor,
     compare,
     settingsOpen,
@@ -575,9 +606,11 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     setTextColor,
     setSide,
     setAlign,
+    setWriting,
+    setLeading,
     setShowAuthor,
     clearWords: () => {
-      setTexts({ zh: '', en: '', ko: '', ja: '' })
+      setTexts({ zh: '', en: '', ko: '', ja: '', fr: '' })
       setPoemId(null)
     },
     suggestPoem,

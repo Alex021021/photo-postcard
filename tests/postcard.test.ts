@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PRESETS, matchingPreset } from '../src/core/presets'
+import { PRESET_GROUPS, PRESET_ORDER, PRESETS, matchingPreset } from '../src/core/presets'
 import { ADJUSTMENT_KEYS, ADJUSTMENT_RANGES, IDENTITY_ADJUSTMENTS } from '../src/core/types'
 import {
   clampBorder,
@@ -63,6 +63,19 @@ describe('postcard frame', () => {
       }
     }
     expect(matchingPreset({ ...PRESETS.film })).toBe('film')
+    expect(matchingPreset({ ...PRESETS.wong })).toBe('wong')
     expect(matchingPreset({ ...IDENTITY_ADJUSTMENTS })).toBe('identity')
+    const seen = new Set<string>()
+    for (const group of PRESET_GROUPS) {
+      expect(group.presets.length).toBeGreaterThan(0)
+      for (const id of group.presets) {
+        expect(seen.has(id)).toBe(false)
+        seen.add(id)
+      }
+    }
+    expect([...seen]).toEqual([...PRESET_ORDER])
+    expect(PRESET_GROUPS.map((group) => group.id)).toEqual(['classic', 'film', 'magazine'])
+    const signatures = new Set(Object.values(PRESETS).map((preset) => JSON.stringify(preset)))
+    expect(signatures.size).toBe(Object.keys(PRESETS).length)
   })
 })

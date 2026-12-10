@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { POEMS, resolveSuggestion } from '../src/core/poems'
+import { POEMS, entryCategory, filterLibrary, formatAttribution, resolveSuggestion } from '../src/core/poems'
 
 describe('poem library', () => {
   it('has Chinese, English, Korean, and Japanese for every entry', () => {
@@ -15,6 +15,21 @@ describe('poem library', () => {
       expect(poem.lines.ja).toMatch(/[\p{Script=Hiragana}\p{Script=Katakana}]/u)
     }
     expect(POEMS.length).toBeGreaterThanOrEqual(16)
+    const quoted = POEMS.filter((poem) => entryCategory(poem) !== 'poem')
+    expect(quoted.some((poem) => entryCategory(poem) === 'film')).toBe(true)
+    expect(quoted.some((poem) => entryCategory(poem) === 'lyric')).toBe(true)
+    for (const poem of quoted) {
+      expect(poem.year).toBeGreaterThan(1800)
+      expect(poem.authorEn.length).toBeGreaterThan(0)
+      expect(poem.titleEn.length).toBeGreaterThan(0)
+      expect(formatAttribution(poem, true)).toContain(String(poem.year))
+      for (const lang of ['zh', 'en', 'ko', 'ja'] as const) {
+        expect(poem.lines[lang].length).toBeLessThan(90)
+      }
+    }
+    expect(filterLibrary(POEMS, { category: 'film' }).every((poem) => entryCategory(poem) === 'film')).toBe(true)
+    expect(filterLibrary(POEMS, { lang: 'fr' }).every((poem) => (poem.lines.fr ?? '').length > 0)).toBe(true)
+    expect(filterLibrary(POEMS, { category: 'lyric', query: 'imagine' }).map((poem) => poem.id)).toContain('imagine')
   })
 
   it('replaces a wrong poet with the library poet and the library translations', () => {

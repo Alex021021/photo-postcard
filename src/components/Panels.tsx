@@ -1,15 +1,19 @@
 import { useRef, useState } from 'react'
-import { ADJUSTMENT_KEYS, ADJUSTMENT_RANGES } from '../core/types'
-import type { BorderSide, PoemLang } from '../core/types'
-import { POEMS } from '../core/poems'
-import { PRESET_ORDER } from '../core/presets'
+import { POEMS, filterLibrary, type LibraryCategory } from '../core/poems'
+import { PRESET_GROUPS, type PresetGroupId } from '../core/presets'
+import { ADJUSTMENT_KEYS, ADJUSTMENT_RANGES, POEM_LANGS, type BorderSide, type PoemLang, type Writing } from '../core/types'
+import { PresetThumb } from './PresetThumb'
 import { useEditor } from '../editor'
 import { FONT_CHOICES } from '../fonts'
 import { formatSlider, SliderField } from './SliderField'
 
 const SWATCHES = ['#ffffff', '#f6f1e7', '#241c17', '#a33b32', '#243044', '#3e5c4a']
 const SIDES: BorderSide[] = ['top', 'right', 'bottom', 'left']
-const POEM_LANGS: PoemLang[] = ['zh', 'en', 'ko', 'ja']
+const GROUP_LABEL = {
+  classic: 'groupClassic',
+  film: 'groupFilm',
+  magazine: 'groupMagazine',
+} as const
 
 const PRESET_LABEL = {
   identity: 'presetIdentity',
@@ -19,6 +23,18 @@ const PRESET_LABEL = {
   cinema: 'presetCinema',
   fresh: 'presetFresh',
   bw: 'presetBw',
+  wong: 'presetWong',
+  anderson: 'presetAnderson',
+  blade: 'presetBlade',
+  matrix: 'presetMatrix',
+  amelie: 'presetAmelie',
+  koreeda: 'presetKoreeda',
+  zhang: 'presetZhang',
+  portra: 'presetPortra',
+  velvia: 'presetVelvia',
+  natgeo: 'presetNatgeo',
+  magnum: 'presetMagnum',
+  landscape: 'presetLandscape',
 } as const
 
 const SIDE_LABEL = {
@@ -29,7 +45,8 @@ const SIDE_LABEL = {
 } as const
 
 const FONT_LABEL = { serif: 'fontSerif', sans: 'fontSans', brush: 'fontBrush' } as const
-const LANG_LABEL = { zh: 'langNameZh', en: 'langNameEn', ko: 'langNameKo', ja: 'langNameJa' } as const
+const LANG_LABEL = { zh: 'langNameZh', en: 'langNameEn', ko: 'langNameKo', ja: 'langNameJa', fr: 'langNameFr' } as const
+const CATEGORY_LABEL = { all: 'categoryAll', poem: 'categoryPoem', film: 'categoryFilm', lyric: 'categoryLyric' } as const
 
 export function Panels() {
   const editor = useEditor()
@@ -38,14 +55,10 @@ export function Panels() {
   const cameraInput = useRef<HTMLInputElement>(null)
   const referenceInput = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
-  const needle = query.trim().toLowerCase()
-  const poems = POEMS.filter((poem) => {
-    if (!needle) return true
-    return [poem.lines.zh, poem.lines.en, poem.lines.ko, poem.lines.ja, poem.authorZh, poem.authorEn, poem.titleZh, poem.titleEn]
-      .join(' ')
-      .toLowerCase()
-      .includes(needle)
-  })
+  const [presetGroup, setPresetGroup] = useState<PresetGroupId>('classic')
+  const [category, setCategory] = useState<LibraryCategory | 'all'>('all')
+  const [langFilter, setLangFilter] = useState<PoemLang | 'all'>('all')
+  const poems = filterLibrary(POEMS, { category, lang: langFilter, query })
   const elapsed = editor.aiJob ? Math.max(0, Math.round((editor.now - editor.aiJob.started) / 1000)) : 0
 
   return (
@@ -98,20 +111,41 @@ export function Panels() {
       <section className="card">
         <h2>{c.retouchTitle}</h2>
         <p className="hint">{c.retouchBody}</p>
-        <div className="presets">
-          {PRESET_ORDER.map((id) => (
+        <p className="hint">{c.presetInspired}</p>
+        <div className="group-tabs" data-preset-tabs role="tablist">
+          {PRESET_GROUPS.map((group) => (
             <button
-              key={id}
+              key={group.id}
               type="button"
-              data-testid={`preset-${id}`}
-              className={editor.activePreset === id ? 'preset active' : 'preset'}
-              onClick={() => editor.applyPreset(id)}
+              role="tab"
+              data-testid={`preset-group-${group.id}`}
+              aria-selected={presetGroup === group.id}
+              className={presetGroup === group.id ? 'chip active' : 'chip'}
+              onClick={() => setPresetGroup(group.id)}
             >
-              <span className={`swatch swatch-${id}`} />
-              {c[PRESET_LABEL[id]]}
+              {c[GROUP_LABEL[group.id]]}
             </button>
           ))}
         </div>
+        {PRESET_GROUPS.map((group) => (
+          <div key={group.id} className={presetGroup === group.id ? 'preset-group active' : 'preset-group'} hidden={presetGroup !== group.id}>
+            <p className="preset-heading">{c[GROUP_LABEL[group.id]]}</p>
+            <div className="presets">
+              {group.presets.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  data-testid={`preset-${id}`}
+                  className={editor.activePreset === id ? 'preset active' : 'preset'}
+                  onClick={() => editor.applyPreset(id)}
+                >
+                  <PresetThumb id={id} />
+                  {c[PRESET_LABEL[id as keyof typeof PRESET_LABEL]]}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
         <div className="slider-grid">
           {ADJUSTMENT_KEYS.map((key) => (
             <SliderField
@@ -134,6 +168,7 @@ export function Panels() {
       <section className="card">
         <h2>{c.styleTitle}</h2>
         <p className="hint">{c.styleBody}</p>
+        <p className="hint">{c.referenceStill}</p>
         <div className="button-row">
           <button type="button" onClick={() => referenceInput.current?.click()}>
             {c.chooseReference}
@@ -233,6 +268,34 @@ export function Panels() {
       <section className="card">
         <h2>{c.wordsTitle}</h2>
         <p className="hint">{c.wordsBody}</p>
+        <div className="group-tabs">
+          {(['all', 'poem', 'film', 'lyric'] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              data-testid={`category-${item}`}
+              className={category === item ? 'chip active' : 'chip'}
+              onClick={() => setCategory(item)}
+            >
+              {c[CATEGORY_LABEL[item]]}
+            </button>
+          ))}
+        </div>
+        <div className="group-tabs">
+          <button type="button" className={langFilter === 'all' ? 'chip active' : 'chip'} onClick={() => setLangFilter('all')}>
+            {c.categoryAll}
+          </button>
+          {POEM_LANGS.map((lang) => (
+            <button
+              key={lang}
+              type="button"
+              className={langFilter === lang ? 'chip active' : 'chip'}
+              onClick={() => setLangFilter(lang)}
+            >
+              {c[LANG_LABEL[lang]]}
+            </button>
+          ))}
+        </div>
         <input
           className="search"
           type="search"
@@ -249,13 +312,14 @@ export function Panels() {
               className={editor.poemId === poem.id ? 'poem-item active' : 'poem-item'}
               onClick={() => editor.selectPoem(poem.id)}
             >
-              <strong>{poem.lines.zh}</strong>
+              <strong>{poem.lines.zh || poem.lines.en}</strong>
               <small>{poem.lines.en}</small>
-              {poem.authorZh ? (
-                <em>
-                  {poem.authorZh} · {poem.titleZh}
-                </em>
-              ) : null}
+              <em>
+                {c[CATEGORY_LABEL[poem.category ?? 'poem']]}
+                {poem.authorZh ? ` · ${poem.speakerZh || poem.authorZh}` : ''}
+                {poem.titleZh ? ` · ${poem.titleZh}` : ''}
+                {poem.year ? ` · ${poem.year}` : ''}
+              </em>
             </button>
           ))}
         </div>
@@ -272,12 +336,13 @@ export function Panels() {
             </label>
           ))}
         </div>
-        {POEM_LANGS.map((lang) => (
+        {editor.langs.map((lang) => (
           <label key={lang} className="field">
             <span>{c[LANG_LABEL[lang]]}</span>
             <textarea rows={2} value={editor.texts[lang]} onChange={(event) => editor.setText(lang, event.target.value)} />
           </label>
         ))}
+        {editor.langs.length === 0 ? <p className="hint">{c.noLang}</p> : null}
         <div className="segmented">
           {FONT_CHOICES.map((font) => (
             <button key={font.id} type="button" className={editor.fontId === font.id ? 'chip active' : 'chip'} onClick={() => editor.setFontId(font.id)}>
@@ -286,6 +351,28 @@ export function Panels() {
           ))}
         </div>
         <SliderField label={c.fontSize} min={18} max={220} value={editor.fontSize} display={`${editor.fontSize} px`} onChange={editor.setFontSize} />
+        <SliderField
+          label={c.leading}
+          min={80}
+          max={200}
+          value={Math.round(editor.leading * 100)}
+          display={editor.leading.toFixed(2)}
+          onChange={(value) => editor.setLeading(value / 100)}
+        />
+        <p className="hint">{c.writing}</p>
+        <div className="segmented">
+          {(['horizontal', 'vertical'] as const satisfies readonly Writing[]).map((item) => (
+            <button
+              key={item}
+              type="button"
+              data-testid={`writing-${item}`}
+              className={editor.writing === item ? 'chip active' : 'chip'}
+              onClick={() => editor.setWriting(item)}
+            >
+              {item === 'horizontal' ? c.writingHorizontal : c.writingVertical}
+            </button>
+          ))}
+        </div>
         <p className="hint">{c.placement}</p>
         <div className="segmented">
           {SIDES.map((item) => (

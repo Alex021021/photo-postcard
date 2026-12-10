@@ -2,7 +2,7 @@ import { parseHex } from '../core/color'
 import { exportFit, type ExportFit } from '../core/limits'
 import { processPhoto } from '../core/pipeline'
 import { composeBorders, contentBox, formatAttribution, poemById, scaleBorders } from '../core'
-import type { Adjustments, Align, BorderSide, Borders, PoemLang, Raster, StyleMethod } from '../core/types'
+import type { Adjustments, Align, BorderSide, Borders, PoemLang, Raster, StyleMethod, Writing } from '../core/types'
 import { ensureFonts, fontChoice, type FontId } from '../fonts'
 import { drawCaption } from './drawCaption'
 import { rasterFromSource } from './images'
@@ -25,6 +25,8 @@ export interface ExportRequest {
   textColor: string
   side: BorderSide
   align: Align
+  writing: Writing
+  leading: number
   showAuthor: boolean
   /** When set, the photo is already this raster and borders/font are already scaled. */
   framed?: Raster
@@ -85,7 +87,18 @@ export function paintFramed(
   framed: Raster,
   request: Pick<
     ExportRequest,
-    'borders' | 'texts' | 'poemId' | 'langs' | 'fontId' | 'fontSize' | 'textColor' | 'side' | 'align' | 'showAuthor'
+    | 'borders'
+    | 'texts'
+    | 'poemId'
+    | 'langs'
+    | 'fontId'
+    | 'fontSize'
+    | 'textColor'
+    | 'side'
+    | 'align'
+    | 'writing'
+    | 'leading'
+    | 'showAuthor'
   >,
   scale: number,
 ): void {
@@ -115,21 +128,22 @@ export function paintFramed(
     color: request.textColor,
     align: request.align,
     side: request.side,
+    writing: request.writing,
+    leading: request.leading,
   })
 }
 
 export function captionLines(
   request: Pick<ExportRequest, 'texts' | 'langs' | 'poemId' | 'showAuthor'>,
 ): { text: string; lang: string }[] {
-  const order: PoemLang[] = ['zh', 'en', 'ko', 'ja']
-  const lines = order
-    .filter((lang) => request.langs.includes(lang) && request.texts[lang].trim())
+  const lines = request.langs
+    .filter((lang) => (request.texts[lang] ?? '').trim())
     .map((lang) => ({ text: request.texts[lang].trim(), lang }))
   if (request.showAuthor && request.poemId) {
     const poem = poemById(request.poemId)
-    const english = !request.langs.includes('zh') && request.langs.includes('en')
-    const credit = poem ? formatAttribution(poem, english) : ''
-    if (credit) lines.push({ text: credit, lang: english ? 'en' : 'zh' })
+    const primary = request.langs.find((lang) => (request.texts[lang] ?? '').trim())
+    const credit = poem ? formatAttribution(poem, primary !== 'zh') : ''
+    if (credit) lines.push({ text: credit, lang: primary === 'zh' ? 'zh' : 'en' })
   }
   return lines
 }

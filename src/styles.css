@@ -158,6 +158,13 @@ button.ghost, .chip, .button-row a.ghost {
   border-color: var(--cinnabar);
 }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
+.group-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset-heading {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.preset-group[hidden] { display: none; }
 .presets, .slider-grid, .border-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -343,12 +350,18 @@ input[type="checkbox"] { accent-color: var(--cinnabar); width: 16px; height: 16p
   input[type="checkbox"] { width: 22px; height: 22px; }
   input[type="number"], input[type="text"], input[type="password"], input[type="search"], textarea { font-size: 16px; }
   .presets { grid-template-columns: 1fr 1fr; }
+  .preset-heading { display: none; }
   .slider-grid, .border-grid { grid-template-columns: 1fr; }
   .jobbar { padding: 10px 12px; flex-wrap: wrap; }
   .empty-card { padding: 28px 18px; }
   .empty-title { font-size: 24px; }
   .modal-back { padding: 12px; align-items: end; }
   .modal { width: 100%; max-height: min(92dvh, 860px); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+}
+
+@media (min-width: 981px) {
+  .preset-group[hidden] { display: block !important; }
+  .group-tabs[data-preset-tabs] { display: none; }
 }
 
 @media (max-width: 420px) {

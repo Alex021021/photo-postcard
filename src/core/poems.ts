@@ -1,12 +1,27 @@
 import type { PoemLang } from './types'
 
+export type LibraryCategory = 'poem' | 'film' | 'lyric'
+
+export interface PoemLines {
+  zh: string
+  en: string
+  ko: string
+  ja: string
+  fr?: string
+}
+
 export interface Poem {
   id: string
+  category?: LibraryCategory
+  year?: number
   authorZh: string
   authorEn: string
   titleZh: string
   titleEn: string
-  lines: Record<PoemLang, string>
+  /** Speaker or singer when it is not the same as the author credit. */
+  speakerZh?: string
+  speakerEn?: string
+  lines: PoemLines
   /** Extra phrases that should resolve to this entry. */
   also?: readonly string[]
 }
@@ -300,6 +315,185 @@ export const POEMS: readonly Poem[] = [
       ja: '山河はつつがなく、人の世には煙と灯火。',
     },
   },
+  {
+    id: 'chungking',
+    category: 'film',
+    year: 1994,
+    authorZh: '王家卫',
+    authorEn: 'Wong Kar-wai',
+    speakerZh: '何志武',
+    speakerEn: 'He Zhiwu',
+    titleZh: '重庆森林',
+    titleEn: 'Chungking Express',
+    lines: {
+      zh: '我和她最接近的时候，距离只有0.01公分。',
+      en: 'At our closest, only 0.01 cm was between us.',
+      ko: '우리 가장 가까웠을 때, 거리는 0.01센티미터였다.',
+      ja: 'いちばん近づいたとき、距離は0.01センチだった。',
+    },
+  },
+  {
+    id: 'mood-love',
+    category: 'film',
+    year: 2000,
+    authorZh: '王家卫',
+    authorEn: 'Wong Kar-wai',
+    speakerZh: '周慕云',
+    speakerEn: 'Chow Mo-wan',
+    titleZh: '花样年华',
+    titleEn: 'In the Mood for Love',
+    lines: {
+      zh: '如果有多一张船票，你会不会跟我一起走？',
+      en: 'If there were one more ticket, would you leave with me?',
+      ko: '표가 한 장 더 있다면, 나랑 같이 떠날래요?',
+      ja: '切符がもう一枚あったら、一緒に行ってくれる？',
+    },
+  },
+  {
+    id: 'casablanca',
+    category: 'film',
+    year: 1942,
+    authorZh: '迈克尔·柯蒂兹',
+    authorEn: 'Michael Curtiz',
+    speakerZh: '里克',
+    speakerEn: 'Rick',
+    titleZh: '卡萨布兰卡',
+    titleEn: 'Casablanca',
+    lines: {
+      zh: '孩子，我看着你呢。',
+      en: "Here's looking at you, kid.",
+      ko: '당신을 바라보고 있어요, 키드.',
+      ja: '君を見ているよ。',
+    },
+  },
+  {
+    id: 'wizard',
+    category: 'film',
+    year: 1939,
+    authorZh: '维克多·弗莱明',
+    authorEn: 'Victor Fleming',
+    speakerZh: '多萝西',
+    speakerEn: 'Dorothy',
+    titleZh: '绿野仙踪',
+    titleEn: 'The Wizard of Oz',
+    lines: {
+      zh: '没有一个地方比得上家。',
+      en: "There's no place like home.",
+      ko: '집만큼 좋은 곳은 없어요.',
+      ja: '家にまさる場所はない。',
+    },
+  },
+  {
+    id: 'amelie-line',
+    category: 'film',
+    year: 2001,
+    authorZh: '让-皮埃尔·热内',
+    authorEn: 'Jean-Pierre Jeunet',
+    speakerZh: '艾米莉',
+    speakerEn: 'Amélie',
+    titleZh: '天使艾米莉',
+    titleEn: 'Amélie',
+    lines: {
+      zh: '对做梦的人来说，日子不好过。',
+      en: 'Times are hard for dreamers.',
+      ko: '꿈꾸는 이에게 시절은 가혹하다.',
+      ja: '夢見る者にとって、時代は厳しい。',
+      fr: 'Les temps sont durs pour les rêveurs.',
+    },
+  },
+  {
+    id: 'force',
+    category: 'film',
+    year: 1977,
+    authorZh: '乔治·卢卡斯',
+    authorEn: 'George Lucas',
+    speakerZh: '众角色',
+    speakerEn: 'the company',
+    titleZh: '星球大战',
+    titleEn: 'Star Wars',
+    lines: {
+      zh: '愿原力与你同在。',
+      en: 'May the Force be with you.',
+      ko: '포스가 함께하기를.',
+      ja: 'フォースとともにあらんことを。',
+    },
+  },
+  {
+    id: 'teng-moon',
+    category: 'lyric',
+    year: 1977,
+    authorZh: '邓丽君',
+    authorEn: 'Teresa Teng',
+    titleZh: '月亮代表我的心',
+    titleEn: 'The Moon Represents My Heart',
+    lines: {
+      zh: '你问我爱你有多深，我爱你有几分。',
+      en: 'You ask how deep my love is, and how much of it is yours.',
+      ko: '사랑이 얼마나 깊은지, 얼마만큼 당신 것인지 묻네요.',
+      ja: '愛はどれほど深いか、どれほどあなたのものかと問う。',
+    },
+  },
+  {
+    id: 'imagine',
+    category: 'lyric',
+    year: 1971,
+    authorZh: '约翰·列侬',
+    authorEn: 'John Lennon',
+    titleZh: '想象',
+    titleEn: 'Imagine',
+    lines: {
+      zh: '想象所有的人。',
+      en: 'Imagine all the people.',
+      ko: '모든 사람들을 상상해 봐.',
+      ja: 'すべての人を想像してごらん。',
+    },
+  },
+  {
+    id: 'vie-en-rose',
+    category: 'lyric',
+    year: 1946,
+    authorZh: '埃迪特·皮雅芙',
+    authorEn: 'Édith Piaf',
+    titleZh: '玫瑰人生',
+    titleEn: 'La Vie en rose',
+    lines: {
+      zh: '当他把我拥进怀里。',
+      en: 'When he takes me in his arms.',
+      ko: '그가 나를 품에 안을 때.',
+      ja: '彼が腕の中に抱きしめるとき。',
+      fr: 'Quand il me prend dans ses bras.',
+    },
+  },
+  {
+    id: 'ue-wo',
+    category: 'lyric',
+    year: 1961,
+    authorZh: '坂本九',
+    authorEn: 'Kyu Sakamoto',
+    titleZh: '昂首向前走',
+    titleEn: 'Sukiyaki',
+    lines: {
+      zh: '昂首向前走，不让泪掉下来。',
+      en: 'I walk looking up, so the tears will not fall.',
+      ko: '위를 보고 걸어요, 눈물이 떨어지지 않게.',
+      ja: '上を向いて歩こう、涙がこぼれないように。',
+    },
+  },
+  {
+    id: 'busan',
+    category: 'lyric',
+    year: 1976,
+    authorZh: '조용필',
+    authorEn: 'Cho Yong-pil',
+    titleZh: '回到釜山港',
+    titleEn: 'Return to Busan Harbor',
+    lines: {
+      zh: '茶花岛上花开了，春天却已不是从前。',
+      en: 'Camellias bloom on the island, but spring is not what it was.',
+      ko: '꽃피는 동백섬에 봄이 왔건만.',
+      ja: '椿の島に花は咲いたが、春はもう昔の春ではない。',
+    },
+  },
 ]
 
 const PUNCT = /[\s，。、！？；：,.!?;:·—…「」『』《》"'“”‘’（）()[\]【】\-]/g
@@ -312,7 +506,24 @@ export function poemById(id: string): Poem | undefined {
   return POEMS.find((poem) => poem.id === id)
 }
 
+export function entryCategory(poem: Poem): LibraryCategory {
+  return poem.category ?? 'poem'
+}
+
 export function formatAttribution(poem: Poem, english: boolean): string {
+  const year = poem.year ? String(poem.year) : ''
+  if (entryCategory(poem) !== 'poem') {
+    if (english) {
+      const who = poem.speakerEn || poem.authorEn
+      if (!who && !poem.titleEn) return ''
+      const title = poem.titleEn ? `${poem.titleEn}${year ? ` (${year})` : ''}` : year
+      return who ? `— ${who}, ${title}` : `— ${title}`
+    }
+    const who = poem.speakerZh || poem.authorZh
+    if (!who && !poem.titleZh) return ''
+    const title = poem.titleZh ? `《${poem.titleZh}》${year}` : year
+    return who ? `——${who}${title}` : `——${title}`
+  }
   if (english) {
     if (!poem.authorEn) return ''
     return poem.titleEn ? `— ${poem.authorEn}, ${poem.titleEn}` : `— ${poem.authorEn}`
@@ -321,13 +532,46 @@ export function formatAttribution(poem: Poem, english: boolean): string {
   return poem.titleZh ? `——${poem.authorZh}《${poem.titleZh}》` : `——${poem.authorZh}`
 }
 
+export function filterLibrary(
+  entries: readonly Poem[],
+  options: { category?: LibraryCategory | 'all'; lang?: PoemLang | 'all'; query?: string },
+): Poem[] {
+  const needle = options.query?.trim().toLowerCase() ?? ''
+  return entries.filter((poem) => {
+    if (options.category && options.category !== 'all' && entryCategory(poem) !== options.category) return false
+    if (options.lang && options.lang !== 'all' && !(poem.lines[options.lang] ?? '').trim()) return false
+    if (!needle) return true
+    const haystack = [
+      poem.lines.zh,
+      poem.lines.en,
+      poem.lines.ko,
+      poem.lines.ja,
+      poem.lines.fr ?? '',
+      poem.authorZh,
+      poem.authorEn,
+      poem.titleZh,
+      poem.titleEn,
+      poem.speakerZh ?? '',
+      poem.speakerEn ?? '',
+    ]
+      .join(' ')
+      .toLowerCase()
+    return haystack.includes(needle)
+  })
+}
+
 export interface RawCaption {
   zh: string
   en: string
   ko: string
   ja: string
+  fr?: string
   author: string
   title: string
+}
+
+export function emptyLines(): Record<PoemLang, string> {
+  return { zh: '', en: '', ko: '', ja: '', fr: '' }
 }
 
 export interface PoemSuggestion {
@@ -341,19 +585,30 @@ export interface PoemSuggestion {
   note: 'library' | 'original'
 }
 
+export function linesOfPoem(poem: Poem): Record<PoemLang, string> {
+  return {
+    zh: poem.lines.zh,
+    en: poem.lines.en,
+    ko: poem.lines.ko,
+    ja: poem.lines.ja,
+    fr: poem.lines.fr ?? '',
+  }
+}
+
 export function resolveSuggestion(raw: RawCaption): PoemSuggestion {
   const lines = {
     zh: raw.zh.trim(),
     en: raw.en.trim(),
     ko: raw.ko.trim(),
     ja: raw.ja.trim(),
+    fr: (raw.fr ?? '').trim(),
   }
   const matched = matchPoemLine(lines.zh)
   if (matched) {
     const sameText = textMatches(matched, raw)
     const sameAuthor = attributionMatches(matched, raw.author, raw.title)
     return {
-      lines: { ...matched.lines },
+      lines: linesOfPoem(matched),
       author: matched.authorZh,
       title: matched.titleZh,
       poemId: matched.id,
@@ -440,9 +695,10 @@ function bigrams(text: string): Set<string> {
 
 function textMatches(poem: Poem, raw: RawCaption): boolean {
   if (normalizePoemKey(raw.zh) !== normalizePoemKey(poem.lines.zh)) return false
-  for (const lang of ['en', 'ko', 'ja'] as const) {
+  for (const lang of ['en', 'ko', 'ja', 'fr'] as const) {
     const got = normalizePoemKey(raw[lang] || '')
-    if (got && got !== normalizePoemKey(poem.lines[lang])) return false
+    const expected = normalizePoemKey(poem.lines[lang] || '')
+    if (got && got !== expected) return false
   }
   return true
 }
