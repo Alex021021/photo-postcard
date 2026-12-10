@@ -262,6 +262,8 @@ input[type="checkbox"] { accent-color: var(--cinnabar); width: 16px; height: 16p
 .poem-item small, .poem-item em { color: var(--muted); font-style: normal; font-size: 12px; }
 .poem-original { white-space: pre-line; }
 .poem-item.active { background: #f8efe8; box-shadow: inset 3px 0 0 var(--cinnabar); }
+.caption-line { display: flex; flex-direction: column; gap: 4px; }
+.origin { color: var(--muted); font-style: normal; font-size: 12px; margin-left: 6px; }
 .status { background: #f8efe8; border-radius: 10px; padding: 8px 10px; }
 .warn { color: var(--cinnabar-dark); }
 .jobbar {

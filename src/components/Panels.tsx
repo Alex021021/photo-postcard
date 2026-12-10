@@ -6,6 +6,7 @@ import { ADJUSTMENT_KEYS, ADJUSTMENT_RANGES, type BorderSide, type PoemLang, typ
 import { PresetThumb } from './PresetThumb'
 import { useEditor } from '../editor'
 import type { Copy } from '../i18n'
+import type { TranslateOrigin } from '../core/translate'
 import { FONT_CHOICES } from '../fonts'
 import { formatSlider, SliderField } from './SliderField'
 
@@ -375,13 +376,52 @@ export function Panels() {
             </label>
           ))}
         </div>
+        <p className="hint">{c.translateHint}</p>
+        <div className="button-row">
+          <button
+            type="button"
+            data-testid="translate-caption"
+            onClick={() => void editor.translateSelected()}
+            disabled={Boolean(editor.aiJob)}
+          >
+            {c.translate}
+          </button>
+        </div>
+        <label className="check">
+          <input
+            type="checkbox"
+            data-testid="literary-translate"
+            checked={editor.literary && Boolean(editor.apiKey.trim())}
+            disabled={!editor.apiKey.trim()}
+            onChange={(event) => editor.setLiterary(event.target.checked)}
+          />
+          {c.literary}
+        </label>
+        <p className="hint">{editor.apiKey.trim() ? c.literaryHint : c.literaryNeedsKey}</p>
         {editor.langs.map((lang) => (
-          <label key={lang} className="field">
-            <span>{langLabel(lang, editor.lang)}</span>
+          <div key={lang} className="caption-line" data-testid={`caption-${lang}`}>
+            <label className="check">
+              <input
+                type="checkbox"
+                data-testid={`on-card-${lang}`}
+                checked
+                onChange={() => editor.toggleLang(lang)}
+              />
+              <span>{langLabel(lang, editor.lang)}</span>
+              <em className="origin" data-origin={editor.origins[lang] || 'none'}>
+                {c.onCard}
+                {originName(editor.origins[lang], c) ? ` · ${originName(editor.origins[lang], c)}` : ''}
+              </em>
+            </label>
             <textarea rows={2} value={editor.texts[lang] ?? ''} onChange={(event) => editor.setText(lang, event.target.value)} />
-          </label>
+          </div>
         ))}
         {editor.langs.length === 0 ? <p className="hint">{c.noLang}</p> : null}
+        {editor.translateMessage ? (
+          <p className="status" role="status" data-testid="translate-status">
+            {editor.translateMessage}
+          </p>
+        ) : null}
         <div className="segmented">
           {FONT_CHOICES.map((font) => (
             <button key={font.id} type="button" className={editor.fontId === font.id ? 'chip active' : 'chip'} onClick={() => editor.setFontId(font.id)}>
@@ -442,6 +482,18 @@ function libraryCategories(): string[] {
   const ordered = CATEGORY_ORDER.filter((item) => present.has(item))
   const rest = [...present].filter((item) => !CATEGORY_ORDER.includes(item as (typeof CATEGORY_ORDER)[number])).sort()
   return ['all', ...ordered, ...rest]
+}
+
+function originName(origin: TranslateOrigin | 'source' | 'unsupported' | 'error' | undefined, c: Copy): string {
+  if (origin === 'source') return c.originSource
+  if (origin === 'library') return c.originLibrary
+  if (origin === 'cache') return c.originCache
+  if (origin === 'mymemory') return c.originMachine
+  if (origin === 'openrouter') return c.originLiterary
+  if (origin === 'mongolian-script') return c.originScript
+  if (origin === 'unsupported') return c.originUnsupported
+  if (origin === 'error') return c.originError
+  return ''
 }
 
 function originalLine(poem: { lang?: string; lines: { zh?: string; en?: string; [lang: string]: string | undefined } }): string {

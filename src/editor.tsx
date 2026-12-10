@@ -20,6 +20,14 @@ import { IDENTITY_ADJUSTMENTS, type Adjustments, type Align, type BorderSide, ty
 import { matchingPreset, presetById } from './core/presets'
 import { equalizeBorders, normalizeBorders } from './core/postcard'
 import { emptyLines, linesOfPoem, matchPoemLine, normalizePoemKey, poemById, POEMS } from './core/poems'
+import {
+  browserTranslationCache,
+  captionSource,
+  TranslateError,
+  translateCaption as translateCaptionCore,
+  type TranslateOrigin,
+  type TranslateResult,
+} from './core/translate'
 import { copy, formatCopy, type Copy, type UiLang } from './i18n'
 import type { FontId } from './fonts'
 import { publicUrl } from './publicUrl'
@@ -28,6 +36,7 @@ import { bitmapFromFile, bitmapFromUrl, fitSize, jpegDataUrl, rasterFromSource, 
 import { currentClientEnv, savePlan, shareOrOpen, triggerDownload } from './render/saveImage'
 
 const STORAGE_KEY = 'photo-postcard-settings-v1'
+const translationCache = browserTranslationCache()
 const START_POEM = poemById('xing-yuan') ?? POEMS[0]
 
 export interface EditorApi {
@@ -75,8 +84,11 @@ export interface EditorApi {
   saveSheet: SaveSheetState | null
   styleMessage: string
   poemMessage: string
+  translateMessage: string
+  origins: Partial<Record<PoemLang, TranslateOrigin | 'source' | 'unsupported' | 'error'>>
+  literary: boolean
   exporting: boolean
-  aiJob: { kind: 'poem' | 'style'; phase: 'see' | 'write' | 'grade'; started: number } | null
+  aiJob: { kind: 'poem' | 'style' | 'translate'; phase: 'see' | 'write' | 'grade' | 'translate'; started: number } | null
   now: number
   activePreset: string
   setLang: (lang: UiLang) => void
@@ -108,6 +120,8 @@ export interface EditorApi {
   setLeading: (value: number) => void
   setShowAuthor: (value: boolean) => void
   clearWords: () => void
+  setLiterary: (value: boolean) => void
+  translateSelected: () => Promise<void>
   suggestPoem: () => Promise<void>
   readStyle: () => Promise<void>
   cancelAi: () => void
@@ -138,6 +152,7 @@ interface Stored {
   visionFallbacks?: string
   poemModel?: string
   poemFallbacks?: string
+  literary?: boolean
 }
 
 function loadStored(): Stored {
@@ -213,6 +228,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const saveBlob = useRef<Blob | null>(null)
   const [styleMessage, setStyleMessage] = useState('')
   const [poemMessage, setPoemMessage] = useState('')
+  const [translateMessage, setTranslateMessage] = useState('')
+  const [origins, setOrigins] = useState<EditorApi['origins']>({})
+  const [literary, setLiterary] = useState(Boolean(stored.literary))
   const [exporting, setExporting] = useState(false)
   const [aiJob, setAiJob] = useState<EditorApi['aiJob']>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -227,9 +245,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ lang, apiKey, visionModel, visionFallbacks, poemModel, poemFallbacks }),
+      JSON.stringify({ lang, apiKey, visionModel, visionFallbacks, poemModel, poemFallbacks, literary }),
     )
-  }, [lang, apiKey, visionModel, visionFallbacks, poemModel, poemFallbacks])
+  }, [lang, apiKey, visionModel, visionFallbacks, poemModel, poemFallbacks, literary])
 
   useEffect(() => {
     if (!aiJob) return
@@ -333,6 +351,12 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 
   function setText(language: PoemLang, value: string) {
     setTexts((prev) => ({ ...prev, [language]: value }))
+    setOrigins((prev) => {
+      if (!prev[language]) return prev
+      const next = { ...prev }
+      delete next[language]
+      return next
+    })
     if (language === 'zh') {
       const match = matchPoemLine(value)
       setPoemId(match && normalizePoemKey(match.lines.zh) === normalizePoemKey(value) ? match.id : null)
@@ -344,6 +368,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     if (!poem) return
     setPoemId(poem.id)
     setTexts(linesOfPoem(poem))
+    setOrigins({})
+    setTranslateMessage('')
     if (poem.authorZh) setShowAuthor(true)
   }
 
@@ -355,6 +381,77 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     jobSeq.current += 1
     abortRef.current?.abort()
     setAiJob(null)
+  }
+
+  function describeTranslation(result: TranslateResult): string {
+    const text = copy[langRef.current]
+    const bits: string[] = []
+    if (result.lines.length && result.gaps.length === 0) bits.push(text.translateDone)
+    if (result.lines.some((line) => line.origin === 'library')) bits.push(text.libraryUsed)
+    if (result.lines.some((line) => line.origin === 'mymemory')) bits.push(text.machineUsed)
+    if (result.lines.some((line) => line.origin === 'cache')) bits.push(text.cacheUsed)
+    if (result.lines.some((line) => line.origin === 'openrouter')) bits.push(text.literaryUsed)
+    if (result.lines.some((line) => line.origin === 'mongolian-script')) bits.push(text.mongolianApprox)
+    if (result.gaps.some((gap) => gap.reason === 'quota')) bits.push(text.translateQuota)
+    if (result.gaps.some((gap) => gap.reason !== 'quota')) bits.push(text.translateGap)
+    return bits.join(' ')
+  }
+
+  async function translateSelected() {
+    const text = copy[langRef.current]
+    const poem = poemId ? poemById(poemId) ?? null : null
+    const source = captionSource(texts, langs, poem)
+    if (!source) {
+      setTranslateMessage(text.translateNeedsText)
+      return
+    }
+    const targets = langs.filter((language) => language !== source.lang)
+    if (targets.length === 0) {
+      setTranslateMessage(text.translateNeedsLang)
+      return
+    }
+    const id = ++jobSeq.current
+    const ctrl = new AbortController()
+    abortRef.current = ctrl
+    const started = Date.now()
+    setAiJob({ kind: 'translate', phase: 'translate', started })
+    setTranslateMessage('')
+    try {
+      const result = await translateCaptionCore({
+        text: source.text,
+        from: source.lang,
+        targets,
+        poem,
+        literary: literary && Boolean(apiKey.trim()),
+        apiKey,
+        model: poemModel,
+        fallbacks: linesOf(poemFallbacks),
+        signal: ctrl.signal,
+        cache: translationCache,
+      })
+      if (jobSeq.current !== id) return
+      setTexts((prev) => {
+        const next = { ...prev }
+        for (const line of result.lines) next[line.lang] = line.text
+        return next
+      })
+      setOrigins((prev) => {
+        const next = { ...prev }
+        next[source.lang] = 'source'
+        for (const line of result.lines) next[line.lang] = line.origin
+        for (const gap of result.gaps) next[gap.lang] = gap.reason === 'failed' ? 'error' : 'unsupported'
+        return next
+      })
+      setTranslateMessage(describeTranslation(result))
+    } catch (error) {
+      if (jobSeq.current !== id) return
+      if (error instanceof TranslateError && error.code === 'cancelled') return
+      if (error instanceof AiError && error.code === 'cancelled') return
+      const message = error instanceof TranslateError || error instanceof AiError ? aiText(error, copy[langRef.current]) : ''
+      setTranslateMessage(message || copy[langRef.current].translateFailed)
+    } finally {
+      if (jobSeq.current === id) setAiJob(null)
+    }
   }
 
   async function suggestPoem() {
@@ -583,6 +680,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     saveSheet,
     styleMessage,
     poemMessage,
+    translateMessage,
+    origins,
+    literary,
     exporting,
     aiJob,
     now,
@@ -624,7 +724,11 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     clearWords: () => {
       setTexts(emptyLines())
       setPoemId(null)
+      setOrigins({})
+      setTranslateMessage('')
     },
+    setLiterary,
+    translateSelected,
     suggestPoem,
     readStyle,
     cancelAi,
