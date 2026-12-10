@@ -2,8 +2,9 @@ const zh = {
   title: '照片明信片',
   subtitle: '修一修光，再在白边上写一句诗。',
   uploadTitle: '照片',
-  uploadBody: '选一张普通照片。处理在这台浏览器里完成，不会上传，除非你之后点了 AI 按钮。',
+  uploadBody: '从相册选一张，或直接拍照。处理在这台浏览器里完成，不会上传，除非你之后点了 AI 按钮。',
   choosePhoto: '选择照片',
+  takePhoto: '拍照',
   sampleRiver: '漓江示例',
   sampleGolden: '暖色示例',
   samplePortrait: '人像示例',
@@ -69,9 +70,16 @@ const zh = {
   clearWords: '清空文字',
   downloadJpg: '下载 JPG',
   downloadPng: '下载 PNG',
-  exporting: '正在按原始分辨率导出…',
+  exporting: '正在导出…',
   emptyTitle: '先放进一张照片',
-  emptyBody: '拖到这里，或从右边选一张示例。',
+  emptyBody: '拖到这里，或选择一张示例。',
+  saveTitle: '保存到手机',
+  saveIos: 'iPhone 的 Safari 经常忽略下载链接。点「分享保存」把图片放进照片，也可以长按下面的图选「存储图像」，或在新标签页打开后再保存。',
+  saveAndroid: '下载已经开始。如果文件列表里没有，点「分享保存」，或在新标签页打开图片后再保存。',
+  shareSave: '分享保存',
+  openTab: '在新标签页打开',
+  scaledPhoto: '这张照片太大，已缩小到 {w}×{h} 再编辑，避免手机浏览器内存不足。',
+  cappedShort: '已按画布上限缩小',
   settings: '设置',
   close: '完成',
   apiKey: 'OpenRouter API 密钥',
@@ -121,8 +129,9 @@ const en: typeof zh = {
   title: 'Photo Postcard',
   subtitle: 'Retouch the light, then set a line of poetry in the margin.',
   uploadTitle: 'Photo',
-  uploadBody: 'Choose an ordinary photo. Editing stays in this browser unless you later press an AI button.',
+  uploadBody: 'Choose one from your gallery or take a photo. Editing stays in this browser unless you later press an AI button.',
   choosePhoto: 'Choose photo',
+  takePhoto: 'Take photo',
   sampleRiver: 'Li River sample',
   sampleGolden: 'Warm sample',
   samplePortrait: 'Portrait sample',
@@ -189,9 +198,18 @@ const en: typeof zh = {
   clearWords: 'Clear text',
   downloadJpg: 'Download JPG',
   downloadPng: 'Download PNG',
-  exporting: 'Rendering at the original resolution…',
+  exporting: 'Exporting…',
   emptyTitle: 'Start with a photo',
   emptyBody: 'Drop one here, or open a sample from the panel.',
+  saveTitle: 'Save on this phone',
+  saveIos:
+    'Safari on iPhone often ignores a download link. Tap Share to save the picture into Photos, long-press it and choose Save Image, or open it in a new tab and save from there.',
+  saveAndroid:
+    'The download has started. If you do not see the file, tap Share to save, or open the image in a new tab.',
+  shareSave: 'Share to save',
+  openTab: 'Open in a new tab',
+  scaledPhoto: 'This photo was too large, so it was reduced to {w}×{h} before editing. That keeps a phone browser from running out of memory.',
+  cappedShort: 'scaled to the canvas limit',
   settings: 'Settings',
   close: 'Done',
   apiKey: 'OpenRouter API key',
@@ -240,3 +258,7 @@ const en: typeof zh = {
 export type Copy = typeof zh
 export type UiLang = 'zh' | 'en'
 export const copy: Record<UiLang, Copy> = { zh, en }
+
+export function formatCopy(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(vars[key] ?? ''))
+}

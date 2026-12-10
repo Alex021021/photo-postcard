@@ -19,9 +19,12 @@ import { IDENTITY_ADJUSTMENTS, type Adjustments, type Align, type BorderSide, ty
 import { matchingPreset, presetById } from './core/presets'
 import { equalizeBorders, normalizeBorders } from './core/postcard'
 import { matchPoemLine, normalizePoemKey, poemById, POEMS } from './core/poems'
-import { copy, type Copy, type UiLang } from './i18n'
+import { copy, formatCopy, type Copy, type UiLang } from './i18n'
 import type { FontId } from './fonts'
-import { bitmapFromFile, bitmapFromUrl, fitSize, jpegDataUrl, rasterFromSource } from './render/images'
+import { publicUrl } from './publicUrl'
+import { exportPostcardAs } from './render/exportPostcard'
+import { bitmapFromFile, bitmapFromUrl, fitSize, jpegDataUrl, rasterFromSource, type LoadedBitmap } from './render/images'
+import { currentClientEnv, savePlan, shareOrOpen, triggerDownload } from './render/saveImage'
 
 const STORAGE_KEY = 'photo-postcard-settings-v1'
 const START_POEM = poemById('xing-yuan') ?? POEMS[0]
@@ -63,6 +66,8 @@ export interface EditorApi {
   poemModel: string
   poemFallbacks: string
   loadError: string
+  resolutionNote: string
+  saveSheet: SaveSheetState | null
   styleMessage: string
   poemMessage: string
   exporting: boolean
@@ -98,6 +103,8 @@ export interface EditorApi {
   readStyle: () => Promise<void>
   cancelAi: () => void
   exportImage: (type: 'jpeg' | 'png') => Promise<void>
+  closeSaveSheet: () => void
+  shareSave: () => Promise<void>
   setSettingsOpen: (value: boolean) => void
   setApiKey: (value: string) => void
   setShowKey: (value: boolean) => void
@@ -108,6 +115,12 @@ export interface EditorApi {
 }
 
 const EditorContext = createContext<EditorApi | null>(null)
+
+export interface SaveSheetState {
+  url: string
+  filename: string
+  mode: 'ios' | 'android'
+}
 
 interface Stored {
   lang?: UiLang
@@ -182,6 +195,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     stored.poemFallbacks ?? 'meta/muse-ember-1.1:free\nnvidia/nemotron-3.5-lightning:free',
   )
   const [loadError, setLoadError] = useState('')
+  const [scaledTo, setScaledTo] = useState<{ w: number; h: number } | null>(null)
+  const [saveSheet, setSaveSheet] = useState<SaveSheetState | null>(null)
+  const saveBlob = useRef<Blob | null>(null)
   const [styleMessage, setStyleMessage] = useState('')
   const [poemMessage, setPoemMessage] = useState('')
   const [exporting, setExporting] = useState(false)
@@ -211,7 +227,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const c = copy[lang]
   const activePreset = useMemo(() => matchingPreset(adjustments), [adjustments])
 
-  function adoptPhoto(next: ImageBitmap, name: string) {
+  function adoptPhoto(loaded: LoadedBitmap, name: string) {
+    const next = loaded.bitmap
     setBitmap((prev) => {
       prev?.close()
       return next
@@ -219,6 +236,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     setPhotoName(name)
     setPhotoWidth(next.width)
     setPhotoHeight(next.height)
+    const reduced = loaded.originalWidth * loaded.originalHeight > next.width * next.height * 1.02
+    setScaledTo(reduced ? { w: next.width, h: next.height } : null)
     const fit = fitSize(next.width, next.height, 1200)
     setPreview(rasterFromSource(next, fit.width, fit.height))
     setPhotoScale(fit.width / next.width)
@@ -246,9 +265,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 
   async function loadFile(file: File, target: 'photo' | 'reference' = 'photo') {
     try {
-      const next = await bitmapFromFile(file)
-      if (target === 'reference') adoptReference(next, file.name)
-      else adoptPhoto(next, file.name)
+      const loaded = await bitmapFromFile(file)
+      if (target === 'reference') adoptReference(loaded.bitmap, file.name)
+      else adoptPhoto(loaded, file.name)
     } catch {
       setLoadError(copy[langRef.current].loadFailed)
     }
@@ -256,9 +275,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 
   async function loadSample(kind: 'landscape' | 'golden' | 'portrait', target: 'photo' | 'reference' = 'photo') {
     try {
-      const next = await bitmapFromUrl(`/samples/${kind}.jpg`)
-      if (target === 'reference') adoptReference(next, `${kind}.jpg`)
-      else adoptPhoto(next, `${kind}.jpg`)
+      const loaded = await bitmapFromUrl(publicUrl(`samples/${kind}.jpg`))
+      if (target === 'reference') adoptReference(loaded.bitmap, `${kind}.jpg`)
+      else adoptPhoto(loaded, `${kind}.jpg`)
     } catch {
       setLoadError(copy[langRef.current].loadFailed)
     }
@@ -426,8 +445,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     if (!bitmap || !preview) return
     setExporting(true)
     try {
-      const { exportPostcardAs } = await import('./render/exportPostcard')
-      const blob = await exportPostcardAs({
+      const { blob } = await exportPostcardAs({
         bitmap,
         adjustments,
         beauty: beautyOn ? beautyAmount : 0,
@@ -448,19 +466,39 @@ export function EditorProvider({ children }: { children: ReactNode }) {
         showAuthor,
       }, type === 'jpeg' ? 'image/jpeg' : 'image/png')
       const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')
-      const anchor = document.createElement('a')
+      const filename = `postcard-${stamp}.${type === 'jpeg' ? 'jpg' : 'png'}`
+      const plan = savePlan(currentClientEnv())
+      if (plan !== 'ios-sheet') triggerDownload(blob, filename)
+      if (plan === 'download') return
       const url = URL.createObjectURL(blob)
-      anchor.href = url
-      anchor.download = `postcard-${stamp}.${type === 'jpeg' ? 'jpg' : 'png'}`
-      document.body.appendChild(anchor)
-      anchor.click()
-      anchor.remove()
-      setTimeout(() => URL.revokeObjectURL(url), 2500)
+      saveBlob.current = blob
+      setSaveSheet((current) => {
+        if (current) URL.revokeObjectURL(current.url)
+        return {
+          url,
+          filename,
+          mode: plan === 'ios-sheet' ? 'ios' : 'android',
+        }
+      })
     } catch {
       setLoadError(copy[langRef.current].aiFailed)
     } finally {
       setExporting(false)
     }
+  }
+
+  function closeSaveSheet() {
+    setSaveSheet((current) => {
+      if (current) URL.revokeObjectURL(current.url)
+      return null
+    })
+    saveBlob.current = null
+  }
+
+  async function shareSave() {
+    const blob = saveBlob.current
+    if (!blob || !saveSheet) return
+    await shareOrOpen(blob, saveSheet.filename, saveSheet.url)
   }
 
   const api: EditorApi = {
@@ -500,6 +538,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     poemModel,
     poemFallbacks,
     loadError,
+    resolutionNote: scaledTo ? formatCopy(c.scaledPhoto, scaledTo) : '',
+    saveSheet,
     styleMessage,
     poemMessage,
     exporting,
@@ -544,6 +584,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     readStyle,
     cancelAi,
     exportImage,
+    closeSaveSheet,
+    shareSave,
     setSettingsOpen,
     setApiKey,
     setShowKey,

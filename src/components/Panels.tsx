@@ -35,6 +35,7 @@ export function Panels() {
   const editor = useEditor()
   const { c } = editor
   const photoInput = useRef<HTMLInputElement>(null)
+  const cameraInput = useRef<HTMLInputElement>(null)
   const referenceInput = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   const needle = query.trim().toLowerCase()
@@ -53,8 +54,11 @@ export function Panels() {
         <h2>{c.uploadTitle}</h2>
         <p className="hint">{c.uploadBody}</p>
         <div className="button-row">
-          <button type="button" onClick={() => photoInput.current?.click()}>
+          <button type="button" data-testid="choose-photo" onClick={() => photoInput.current?.click()}>
             {c.choosePhoto}
+          </button>
+          <button type="button" className="ghost" data-testid="take-photo" onClick={() => cameraInput.current?.click()}>
+            {c.takePhoto}
           </button>
           <button type="button" className="ghost" data-testid="load-landscape" onClick={() => void editor.loadSample('landscape')}>
             {c.sampleRiver}
@@ -67,7 +71,19 @@ export function Panels() {
           ref={photoInput}
           className="sr-only"
           type="file"
-          accept="image/jpeg,image/png,image/webp,image/gif"
+          accept="image/*"
+          onChange={(event) => {
+            const file = event.target.files?.[0]
+            if (file) void editor.loadFile(file, 'photo')
+            event.target.value = ''
+          }}
+        />
+        <input
+          ref={cameraInput}
+          className="sr-only"
+          type="file"
+          accept="image/*"
+          capture="environment"
           onChange={(event) => {
             const file = event.target.files?.[0]
             if (file) void editor.loadFile(file, 'photo')
@@ -75,6 +91,7 @@ export function Panels() {
           }}
         />
         {editor.photoName ? <p className="meta">{editor.photoName}</p> : null}
+        {editor.resolutionNote ? <p className="hint">{editor.resolutionNote}</p> : null}
         {editor.loadError ? <p className="warn">{editor.loadError}</p> : null}
       </section>
 
@@ -132,7 +149,7 @@ export function Panels() {
           ref={referenceInput}
           className="sr-only"
           type="file"
-          accept="image/jpeg,image/png,image/webp,image/gif"
+          accept="image/*"
           onChange={(event) => {
             const file = event.target.files?.[0]
             if (file) void editor.loadFile(file, 'reference')
