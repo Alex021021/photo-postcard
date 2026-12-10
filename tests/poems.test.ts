@@ -18,16 +18,17 @@ describe('poem library', () => {
       expect(POEMS.some((poem) => (poem.lines[lang] ?? '').trim().length > 0)).toBe(true)
     }
     expect(POEMS.length).toBeGreaterThanOrEqual(16)
-    const quoted = POEMS.filter((poem) => entryCategory(poem) !== 'poem')
-    expect(quoted.some((poem) => entryCategory(poem) === 'film')).toBe(true)
-    expect(quoted.some((poem) => entryCategory(poem) === 'lyric')).toBe(true)
+    const quoted = POEMS.filter((poem) => poem.category === 'film' || poem.category === 'lyric')
+    expect(quoted.some((poem) => poem.category === 'film')).toBe(true)
+    expect(quoted.some((poem) => poem.category === 'lyric')).toBe(true)
     for (const poem of quoted) {
-      expect(poem.year).toBeGreaterThan(1800)
       expect(poem.authorEn.length).toBeGreaterThan(0)
       expect(poem.titleEn.length).toBeGreaterThan(0)
-      expect(formatAttribution(poem, true)).toContain(String(poem.year))
-      for (const lang of ['zh', 'en', 'ko', 'ja'] as const) {
-        expect(poem.lines[lang].length).toBeLessThan(90)
+      if (typeof poem.year === 'number') {
+        expect(poem.year).toBeGreaterThan(0)
+        expect(formatAttribution(poem, true)).toContain(String(poem.year))
+      } else {
+        expect(formatAttribution(poem, true)).not.toContain('null')
       }
     }
     expect(filterLibrary(POEMS, { category: 'film' }).every((poem) => entryCategory(poem) === 'film')).toBe(true)

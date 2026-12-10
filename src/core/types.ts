@@ -16,6 +16,14 @@ export type PoemLang =
   | 'th'
   | 'vi'
   | 'hi'
+  | 'la'
+  | 'sa'
+  | 'tr'
+  | 'fa'
+  | 'sw'
+  | 'ga'
+  | 'el'
+  | 'he'
 export type Writing = 'horizontal' | 'vertical'
 export const POEM_LANGS: readonly PoemLang[] = [
   'zh',
@@ -35,6 +43,14 @@ export const POEM_LANGS: readonly PoemLang[] = [
   'th',
   'vi',
   'hi',
+  'la',
+  'sa',
+  'tr',
+  'fa',
+  'sw',
+  'ga',
+  'el',
+  'he',
 ]
 
 export interface Raster {

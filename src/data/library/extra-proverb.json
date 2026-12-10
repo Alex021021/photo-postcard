@@ -1,0 +1,679 @@
+[
+  {
+    "id": "pv-001",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "学而时习之，不亦说乎。",
+    "translations": {
+      "zh": "学习后时常复习，不也很愉快吗？",
+      "en": "To learn and then practice from time to time, is it not a pleasure?"
+    },
+    "author": "孔子",
+    "source": "论语 (Analects)",
+    "year": null,
+    "tags": [
+      "learning",
+      "time",
+      "joy"
+    ]
+  },
+  {
+    "id": "pv-002",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "三人行，必有我师焉。",
+    "translations": {
+      "zh": "三个人一起走，其中必定有可以做我老师的人。",
+      "en": "When three people walk together, there must be one who can be my teacher."
+    },
+    "author": "孔子",
+    "source": "论语 (Analects)",
+    "year": null,
+    "tags": [
+      "friendship",
+      "learning",
+      "journey"
+    ]
+  },
+  {
+    "id": "pv-003",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "己所不欲，勿施于人。",
+    "translations": {
+      "zh": "自己不想要的，不要强加给别人。",
+      "en": "Do not impose on others what you yourself do not desire."
+    },
+    "author": "孔子",
+    "source": "论语 (Analects)",
+    "year": null,
+    "tags": [
+      "friendship",
+      "home"
+    ]
+  },
+  {
+    "id": "pv-004",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "失败是成功之母。",
+    "translations": {
+      "zh": "失败是成功之母。",
+      "en": "Failure is the mother of success."
+    },
+    "author": "Anonymous",
+    "source": "Chinese proverb",
+    "year": null,
+    "tags": [
+      "time",
+      "journey"
+    ]
+  },
+  {
+    "id": "pv-005",
+    "category": "proverb",
+    "lang": "ja",
+    "text": "猿も木から落ちる。",
+    "translations": {
+      "zh": "猴子也会从树上掉下来。",
+      "en": "Even monkeys fall from trees."
+    },
+    "author": "Anonymous",
+    "source": "Japanese kotowaza",
+    "year": null,
+    "tags": [
+      "mountain",
+      "nature"
+    ]
+  },
+  {
+    "id": "pv-006",
+    "category": "proverb",
+    "lang": "ja",
+    "text": "七転び八起き。",
+    "translations": {
+      "zh": "跌倒七次，爬起八次。",
+      "en": "Fall seven times, rise eight times."
+    },
+    "author": "Anonymous",
+    "source": "Japanese kotowaza",
+    "year": null,
+    "tags": [
+      "journey",
+      "time"
+    ]
+  },
+  {
+    "id": "pv-007",
+    "category": "proverb",
+    "lang": "ja",
+    "text": "花より団子。",
+    "translations": {
+      "zh": "比起花，更喜欢团子。",
+      "en": "Dumplings rather than flowers."
+    },
+    "author": "Anonymous",
+    "source": "Japanese kotowaza",
+    "year": null,
+    "tags": [
+      "spring",
+      "home"
+    ]
+  },
+  {
+    "id": "pv-008",
+    "category": "proverb",
+    "lang": "ko",
+    "text": "가는 말이 고와야 오는 말이 곱다.",
+    "translations": {
+      "zh": "去时的话好听，回来时的话也好听。",
+      "en": "If the words you say when going are kind, the words you hear when returning will be kind."
+    },
+    "author": "Anonymous",
+    "source": "Korean proverb",
+    "year": null,
+    "tags": [
+      "friendship",
+      "home"
+    ]
+  },
+  {
+    "id": "pv-009",
+    "category": "proverb",
+    "lang": "ko",
+    "text": "백지장도 맞들면 낫다.",
+    "translations": {
+      "zh": "一张白纸两个人抬也更好。",
+      "en": "Even a sheet of white paper is better lifted by two people together."
+    },
+    "author": "Anonymous",
+    "source": "Korean proverb",
+    "year": null,
+    "tags": [
+      "friendship",
+      "home"
+    ]
+  },
+  {
+    "id": "pv-010",
+    "category": "proverb",
+    "lang": "la",
+    "text": "Carpe diem.",
+    "translations": {
+      "zh": "珍惜今天。",
+      "en": "Seize the day."
+    },
+    "author": "Horatius (Horace)",
+    "source": "Odes",
+    "year": null,
+    "tags": [
+      "time",
+      "spring"
+    ]
+  },
+  {
+    "id": "pv-011",
+    "category": "proverb",
+    "lang": "la",
+    "text": "Per aspera ad astra.",
+    "translations": {
+      "zh": "穿过艰难，抵达星辰。",
+      "en": "Through hardship to the stars."
+    },
+    "author": "Anonymous",
+    "source": "Latin saying",
+    "year": null,
+    "tags": [
+      "night",
+      "journey",
+      "mountain"
+    ]
+  },
+  {
+    "id": "pv-012",
+    "category": "proverb",
+    "lang": "la",
+    "text": "Tempus fugit.",
+    "translations": {
+      "zh": "时光飞逝。",
+      "en": "Time flies."
+    },
+    "author": "Anonymous",
+    "source": "Latin saying",
+    "year": null,
+    "tags": [
+      "time",
+      "night"
+    ]
+  },
+  {
+    "id": "pv-013",
+    "category": "proverb",
+    "lang": "ar",
+    "text": "الصبر مفتاح الفرج.",
+    "translations": {
+      "zh": "耐心是解脱的钥匙。",
+      "en": "Patience is the key to relief."
+    },
+    "author": "Anonymous",
+    "source": "Arabic proverb",
+    "year": null,
+    "tags": [
+      "time",
+      "home"
+    ]
+  },
+  {
+    "id": "pv-014",
+    "category": "proverb",
+    "lang": "ar",
+    "text": "خير الكلام ما قل ودل.",
+    "translations": {
+      "zh": "最好的话是简短而有意义的。",
+      "en": "The best speech is brief and meaningful."
+    },
+    "author": "Anonymous",
+    "source": "Arabic proverb",
+    "year": null,
+    "tags": [
+      "friendship",
+      "night"
+    ]
+  },
+  {
+    "id": "pv-015",
+    "category": "proverb",
+    "lang": "ru",
+    "text": "Семь раз отмерь, один раз отрежь.",
+    "translations": {
+      "zh": "量七次，剪一次。",
+      "en": "Measure seven times, cut once."
+    },
+    "author": "Anonymous",
+    "source": "Russian proverb",
+    "year": null,
+    "tags": [
+      "time",
+      "home"
+    ]
+  },
+  {
+    "id": "pv-016",
+    "category": "proverb",
+    "lang": "es",
+    "text": "Más vale tarde que nunca.",
+    "translations": {
+      "zh": "迟到总比不到好。",
+      "en": "Better late than never."
+    },
+    "author": "Anonymous",
+    "source": "Spanish proverb",
+    "year": null,
+    "tags": [
+      "time",
+      "journey"
+    ]
+  },
+  {
+    "id": "pv-017",
+    "category": "proverb",
+    "lang": "fr",
+    "text": "Petit à petit, l'oiseau fait son nid.",
+    "translations": {
+      "zh": "一点一点地，小鸟筑成它的巢。",
+      "en": "Little by little, the bird makes its nest."
+    },
+    "author": "Anonymous",
+    "source": "French proverb",
+    "year": null,
+    "tags": [
+      "home",
+      "spring",
+      "nature"
+    ]
+  },
+  {
+    "id": "pv-018",
+    "category": "proverb",
+    "lang": "de",
+    "text": "Morgenstund hat Gold im Mund.",
+    "translations": {
+      "zh": "清晨时光口含金。",
+      "en": "The morning hour has gold in its mouth."
+    },
+    "author": "Anonymous",
+    "source": "German proverb",
+    "year": null,
+    "tags": [
+      "spring",
+      "time",
+      "morning"
+    ]
+  },
+  {
+    "id": "pv-019",
+    "category": "proverb",
+    "lang": "tr",
+    "text": "Acele işe şeytan karışır.",
+    "translations": {
+      "zh": "匆忙的事魔鬼会插手。",
+      "en": "The devil meddles in hasty work."
+    },
+    "author": "Anonymous",
+    "source": "Turkish proverb",
+    "year": null,
+    "tags": [
+      "time",
+      "city"
+    ]
+  },
+  {
+    "id": "pv-020",
+    "category": "proverb",
+    "lang": "fa",
+    "text": "بنی آدم اعضای یکدیگرند",
+    "translations": {
+      "zh": "亚当的后代是彼此的肢体。",
+      "en": "Human beings are members of one another."
+    },
+    "author": "سعدی (Saadi)",
+    "source": "Gulistan",
+    "year": null,
+    "tags": [
+      "friendship",
+      "home",
+      "love"
+    ]
+  },
+  {
+    "id": "pv-021",
+    "category": "proverb",
+    "lang": "sa",
+    "text": "वसुधैव कुटुम्बकम्",
+    "translations": {
+      "zh": "世界是一个大家庭。",
+      "en": "The world is one family."
+    },
+    "author": "Anonymous",
+    "source": "Maha Upanishad",
+    "year": null,
+    "tags": [
+      "home",
+      "friendship",
+      "love"
+    ]
+  },
+  {
+    "id": "pv-022",
+    "category": "proverb",
+    "lang": "hi",
+    "text": "जहाँ चाह वहाँ राह.",
+    "translations": {
+      "zh": "有志者事竟成。",
+      "en": "Where there is a will, there is a way."
+    },
+    "author": "Anonymous",
+    "source": "Hindi proverb",
+    "year": null,
+    "tags": [
+      "journey",
+      "mountain"
+    ]
+  },
+  {
+    "id": "pv-023",
+    "category": "proverb",
+    "lang": "sw",
+    "text": "Haraka haraka haina baraka.",
+    "translations": {
+      "zh": "匆匆忙忙没有福气。",
+      "en": "Hurry, hurry has no blessing."
+    },
+    "author": "Anonymous",
+    "source": "Swahili proverb",
+    "year": null,
+    "tags": [
+      "time",
+      "journey",
+      "river"
+    ]
+  },
+  {
+    "id": "pv-024",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "不积跬步，无以至千里。",
+    "translations": {
+      "zh": "不积累一小步，就无法到达千里之外。",
+      "en": "Without accumulating small steps, one cannot reach a thousand miles."
+    },
+    "author": "荀子",
+    "source": "荀子·劝学",
+    "year": null,
+    "tags": [
+      "journey",
+      "perseverance"
+    ]
+  },
+  {
+    "id": "pv-025",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "锲而不舍，金石可镂。",
+    "translations": {
+      "zh": "坚持不懈地雕刻，连金属和石头也能刻穿。",
+      "en": "With unceasing carving, even metal and stone can be engraved."
+    },
+    "author": "荀子",
+    "source": "荀子·劝学",
+    "year": null,
+    "tags": [
+      "perseverance",
+      "mountain"
+    ]
+  },
+  {
+    "id": "pv-026",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "子非鱼，安知鱼之乐？",
+    "translations": {
+      "zh": "你不是鱼，怎么知道鱼的快乐呢？",
+      "en": "You are not a fish; how do you know the happiness of fish?"
+    },
+    "author": "庄子",
+    "source": "庄子·秋水",
+    "year": null,
+    "tags": [
+      "nature",
+      "river"
+    ]
+  },
+  {
+    "id": "pv-027",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "山不转路转，路不转人转。",
+    "translations": {
+      "zh": "山不动路可以转，路不动人可以转，要灵活应变。",
+      "en": "If the mountain does not turn, the road turns; if the road does not turn, people turn."
+    },
+    "author": "佚名",
+    "source": "中国谚语",
+    "year": null,
+    "tags": [
+      "mountain",
+      "journey",
+      "perseverance"
+    ]
+  },
+  {
+    "id": "pv-028",
+    "category": "proverb",
+    "lang": "zh",
+    "text": "上善若水，水善利万物而不争。",
+    "translations": {
+      "zh": "最高的善像水一样，滋润万物却不与万物争名。",
+      "en": "The highest good is like water; water benefits all things and does not contend."
+    },
+    "author": "老子",
+    "source": "道德经",
+    "year": null,
+    "tags": [
+      "nature",
+      "river",
+      "home"
+    ]
+  },
+  {
+    "id": "pv-029",
+    "category": "proverb",
+    "lang": "ja",
+    "text": "一期一会",
+    "translations": {
+      "zh": "一生中只有一次的相遇，要珍惜每一次相会。",
+      "en": "One time, one meeting; cherish each encounter."
+    },
+    "author": "ことわざ (Japanese proverb)",
+    "source": "Japanese idiom",
+    "year": null,
+    "tags": [
+      "friendship",
+      "time",
+      "love"
+    ]
+  },
+  {
+    "id": "pv-030",
+    "category": "proverb",
+    "lang": "ko",
+    "text": "고생 끝에 낙이 온다",
+    "translations": {
+      "zh": "苦尽甘来，辛苦之后会有快乐。",
+      "en": "After hardship comes joy."
+    },
+    "author": "속담 (Korean proverb)",
+    "source": "Korean proverb",
+    "year": null,
+    "tags": [
+      "perseverance",
+      "time"
+    ]
+  },
+  {
+    "id": "pv-031",
+    "category": "proverb",
+    "lang": "it",
+    "text": "Chi va piano, va sano e va lontano.",
+    "translations": {
+      "zh": "走得慢的人，走得稳，也走得远。",
+      "en": "Who goes slowly goes healthily and goes far."
+    },
+    "author": "proverbio (Italian proverb)",
+    "source": "Italian proverb",
+    "year": null,
+    "tags": [
+      "journey",
+      "perseverance",
+      "time"
+    ]
+  },
+  {
+    "id": "pv-032",
+    "category": "proverb",
+    "lang": "pt",
+    "text": "Devagar se vai ao longe.",
+    "translations": {
+      "zh": "慢慢地走，就能走得很远。",
+      "en": "Slowly, one goes far."
+    },
+    "author": "provérbio (Portuguese proverb)",
+    "source": "Portuguese proverb",
+    "year": null,
+    "tags": [
+      "journey",
+      "perseverance"
+    ]
+  },
+  {
+    "id": "pv-033",
+    "category": "proverb",
+    "lang": "sa",
+    "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+    "translations": {
+      "zh": "你只管努力做事，不要执着于结果。",
+      "en": "You have a right to your actions, but never to their fruits."
+    },
+    "author": "व्यास (Vyasa)",
+    "source": "भगवद्गीता",
+    "year": null,
+    "tags": [
+      "perseverance",
+      "time"
+    ]
+  },
+  {
+    "id": "pv-034",
+    "category": "proverb",
+    "lang": "sa",
+    "text": "अतिथि देवो भव।",
+    "translations": {
+      "zh": "把客人当作神一样尊敬。",
+      "en": "Treat the guest as a god."
+    },
+    "author": "佚名",
+    "source": "तैत्तिरीयोपनिषद्",
+    "year": null,
+    "tags": [
+      "home",
+      "friendship"
+    ]
+  },
+  {
+    "id": "pv-035",
+    "category": "proverb",
+    "lang": "ga",
+    "text": "Ar scáth a chéile a mhaireann na daoine.",
+    "translations": {
+      "zh": "人们在彼此的庇护下生存。",
+      "en": "In the shadow of each other, people live."
+    },
+    "author": "seanfhocal (Irish proverb)",
+    "source": "Irish proverb",
+    "year": null,
+    "tags": [
+      "friendship",
+      "home",
+      "nature"
+    ]
+  },
+  {
+    "id": "pv-036",
+    "category": "proverb",
+    "lang": "el",
+    "text": "Γνῶθι σεαυτόν",
+    "translations": {
+      "zh": "认识你自己。",
+      "en": "Know thyself."
+    },
+    "author": "ἀνωνύμως (Anonymous)",
+    "source": "Delphic maxims (Temple of Apollo, Delphi)",
+    "year": null,
+    "tags": [
+      "time",
+      "night"
+    ]
+  },
+  {
+    "id": "pv-037",
+    "category": "proverb",
+    "lang": "he",
+    "text": "הכל הבל",
+    "translations": {
+      "zh": "一切都是虚空。",
+      "en": "All is vanity."
+    },
+    "author": "מחבר קהלת (the author of Ecclesiastes)",
+    "source": "ספר קהלת",
+    "year": null,
+    "tags": [
+      "time",
+      "night"
+    ]
+  },
+  {
+    "id": "pv-038",
+    "category": "proverb",
+    "lang": "en",
+    "text": "A watched pot never boils.",
+    "translations": {
+      "zh": "盯着看的锅永远不会开，越焦急越觉得慢。",
+      "en": "A watched pot never boils."
+    },
+    "author": "Anonymous (proverb)",
+    "source": "English proverb",
+    "year": null,
+    "tags": [
+      "time",
+      "home"
+    ]
+  },
+  {
+    "id": "pv-039",
+    "category": "proverb",
+    "lang": "en",
+    "text": "May the road rise up to meet you.",
+    "translations": {
+      "zh": "愿这条路在你面前平坦地展开。",
+      "en": "May the road rise up to meet you."
+    },
+    "author": "Anonymous (traditional blessing)",
+    "source": "Irish blessing",
+    "year": null,
+    "tags": [
+      "journey",
+      "home",
+      "friendship"
+    ]
+  }
+]

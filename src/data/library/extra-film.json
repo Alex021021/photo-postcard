@@ -1,0 +1,319 @@
+[
+  {
+    "id": "fm-004",
+    "category": "film",
+    "lang": "en",
+    "text": "Frankly, my dear, I don't give a damn.",
+    "translations": {
+      "zh": "说实话，亲爱的，我根本不在乎。",
+      "en": "Frankly, my dear, I don't give a damn."
+    },
+    "author": "Rhett Butler",
+    "source": "Gone with the Wind",
+    "year": 1939,
+    "tags": [
+      "love",
+      "time"
+    ]
+  },
+  {
+    "id": "fm-005",
+    "category": "film",
+    "lang": "en",
+    "text": "Life is like a box of chocolates. You never know what you're gonna get.",
+    "translations": {
+      "zh": "人生就像一盒巧克力，你永远不知道会得到什么。",
+      "en": "Life is like a box of chocolates. You never know what you're gonna get."
+    },
+    "author": "Forrest Gump",
+    "source": "Forrest Gump",
+    "year": 1994,
+    "tags": [
+      "life",
+      "journey",
+      "time"
+    ]
+  },
+  {
+    "id": "fm-006",
+    "category": "film",
+    "lang": "en",
+    "text": "I'll be back.",
+    "translations": {
+      "zh": "我会回来的。",
+      "en": "I'll be back."
+    },
+    "author": "The Terminator",
+    "source": "The Terminator",
+    "year": 1984,
+    "tags": [
+      "journey",
+      "time"
+    ]
+  },
+  {
+    "id": "fm-007",
+    "category": "film",
+    "lang": "en",
+    "text": "Hasta la vista, baby.",
+    "translations": {
+      "zh": "回头见，宝贝。",
+      "en": "Hasta la vista, baby."
+    },
+    "author": "The Terminator",
+    "source": "Terminator 2: Judgment Day",
+    "year": 1991,
+    "tags": [
+      "journey",
+      "friendship"
+    ]
+  },
+  {
+    "id": "fm-008",
+    "category": "film",
+    "lang": "en",
+    "text": "To infinity and beyond!",
+    "translations": {
+      "zh": "飞向宇宙，浩瀚无垠！",
+      "en": "To infinity and beyond!"
+    },
+    "author": "Buzz Lightyear",
+    "source": "Toy Story",
+    "year": 1995,
+    "tags": [
+      "journey",
+      "night",
+      "sky"
+    ]
+  },
+  {
+    "id": "fm-009",
+    "category": "film",
+    "lang": "en",
+    "text": "Just keep swimming.",
+    "translations": {
+      "zh": "一直游下去就好。",
+      "en": "Just keep swimming."
+    },
+    "author": "Dory",
+    "source": "Finding Nemo",
+    "year": 2003,
+    "tags": [
+      "sea",
+      "journey",
+      "friendship"
+    ]
+  },
+  {
+    "id": "fm-010",
+    "category": "film",
+    "lang": "en",
+    "text": "Carpe diem. Seize the day, boys. Make your lives extraordinary.",
+    "translations": {
+      "zh": "抓住今天。把握时光，孩子们。让你们的人生变得非凡。",
+      "en": "Carpe diem. Seize the day, boys. Make your lives extraordinary."
+    },
+    "author": "John Keating",
+    "source": "Dead Poets Society",
+    "year": 1989,
+    "tags": [
+      "time",
+      "spring",
+      "life"
+    ]
+  },
+  {
+    "id": "fm-011",
+    "category": "film",
+    "lang": "en",
+    "text": "Love means never having to say you're sorry.",
+    "translations": {
+      "zh": "爱意味着永远不用说对不起。",
+      "en": "Love means never having to say you're sorry."
+    },
+    "author": "Oliver Barrett",
+    "source": "Love Story",
+    "year": 1970,
+    "tags": [
+      "love",
+      "friendship"
+    ]
+  },
+  {
+    "id": "fm-012",
+    "category": "film",
+    "lang": "en",
+    "text": "You had me at hello.",
+    "translations": {
+      "zh": "你一开口，我就被你打动了。",
+      "en": "You had me at hello."
+    },
+    "author": "Dorothy Boyd",
+    "source": "Jerry Maguire",
+    "year": 1996,
+    "tags": [
+      "love",
+      "city"
+    ]
+  },
+  {
+    "id": "fm-013",
+    "category": "film",
+    "lang": "en",
+    "text": "With great power comes great responsibility.",
+    "translations": {
+      "zh": "能力越大，责任越大。",
+      "en": "With great power comes great responsibility."
+    },
+    "author": "Ben Parker",
+    "source": "Spider-Man",
+    "year": 2002,
+    "tags": [
+      "city",
+      "life",
+      "home"
+    ]
+  },
+  {
+    "id": "fm-014",
+    "category": "film",
+    "lang": "en",
+    "text": "There is no spoon.",
+    "translations": {
+      "zh": "并不存在勺子。",
+      "en": "There is no spoon."
+    },
+    "author": "Spoon Boy",
+    "source": "The Matrix",
+    "year": 1999,
+    "tags": [
+      "night",
+      "city",
+      "time"
+    ]
+  },
+  {
+    "id": "fm-015",
+    "category": "film",
+    "lang": "en",
+    "text": "I see dead people.",
+    "translations": {
+      "zh": "我能看见死去的人。",
+      "en": "I see dead people."
+    },
+    "author": "Cole Sear",
+    "source": "The Sixth Sense",
+    "year": 1999,
+    "tags": [
+      "night",
+      "city"
+    ]
+  },
+  {
+    "id": "fm-016",
+    "category": "film",
+    "lang": "en",
+    "text": "Why so serious?",
+    "translations": {
+      "zh": "何必这么严肃？",
+      "en": "Why so serious?"
+    },
+    "author": "The Joker",
+    "source": "The Dark Knight",
+    "year": 2008,
+    "tags": [
+      "city",
+      "night"
+    ]
+  },
+  {
+    "id": "fm-017",
+    "category": "film",
+    "lang": "en",
+    "text": "Bond. James Bond.",
+    "translations": {
+      "zh": "邦德。詹姆斯·邦德。",
+      "en": "Bond. James Bond."
+    },
+    "author": "James Bond",
+    "source": "Dr. No",
+    "year": 1962,
+    "tags": [
+      "city",
+      "journey",
+      "night"
+    ]
+  },
+  {
+    "id": "fm-018",
+    "category": "film",
+    "lang": "en",
+    "text": "I'm the king of the world!",
+    "translations": {
+      "zh": "我是世界之王！",
+      "en": "I'm the king of the world!"
+    },
+    "author": "Jack Dawson",
+    "source": "Titanic",
+    "year": 1997,
+    "tags": [
+      "sea",
+      "journey",
+      "night"
+    ]
+  },
+  {
+    "id": "fm-019",
+    "category": "film",
+    "lang": "zh",
+    "text": "我命由我不由天，是魔是仙，我自己说了才算！",
+    "translations": {
+      "zh": "我的命运由我自己决定，不由上天决定，是魔是仙也由我自己决定。",
+      "en": "My fate is mine to decide, not heaven's. Whether demon or immortal, I decide for myself."
+    },
+    "author": "哪吒",
+    "source": "哪吒之魔童降世",
+    "year": 2019,
+    "tags": [
+      "life",
+      "time",
+      "mountain"
+    ]
+  },
+  {
+    "id": "fm-020",
+    "category": "film",
+    "lang": "zh",
+    "text": "说好了是一辈子，差一年、一个月、一天、一个时辰，都不算一辈子。",
+    "translations": {
+      "zh": "约定好是一辈子，差一点时间都不算一辈子。",
+      "en": "We agreed it would be for a lifetime. One year, one month, one day, one hour short would not count as a lifetime."
+    },
+    "author": "程蝶衣",
+    "source": "霸王别姬",
+    "year": 1993,
+    "tags": [
+      "love",
+      "time",
+      "friendship"
+    ]
+  },
+  {
+    "id": "fm-021",
+    "category": "film",
+    "lang": "zh",
+    "text": "对不起，我是警察。",
+    "translations": {
+      "zh": "对不起，我的真实身份是警察。",
+      "en": "Sorry, I am a police officer."
+    },
+    "author": "陈永仁",
+    "source": "无间道",
+    "year": 2002,
+    "tags": [
+      "city",
+      "night",
+      "rain"
+    ]
+  }
+]

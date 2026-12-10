@@ -82,30 +82,19 @@ function isArabicLetter(ch: string): boolean {
 export function verticalBehavior(lang: string, text: string): VerticalBehavior {
   if (lang === 'mn-mong' || [...text].some(isMongolianLetter)) return 'native-ltr'
   if (lang === 'zh' || lang === 'ja') return 'stack-rtl'
-  if (
-    lang === 'ko' ||
-    lang === 'ar' ||
-    lang === 'th' ||
-    lang === 'hi' ||
-    lang === 'bo' ||
-    lang === 'ru' ||
-    lang === 'mn' ||
-    lang === 'de' ||
-    lang === 'es' ||
-    lang === 'it' ||
-    lang === 'pt' ||
-    lang === 'vi' ||
-    lang === 'fr' ||
-    lang === 'en'
-  ) {
-    return 'rotate'
-  }
-  if (verticalScript(text) === 'stack') return 'stack-rtl'
+  if (lang) return 'rotate'
+  if ([...text].some(isHanOrKana) && verticalScript(text) === 'stack') return 'stack-rtl'
   return 'rotate'
 }
 
+function isHebrewLetter(ch: string): boolean {
+  const code = ch.codePointAt(0) ?? 0
+  return code >= 0x0590 && code <= 0x05ff
+}
+
 export function isRtlLang(lang: string, text: string): boolean {
-  return lang === 'ar' || [...text].some(isArabicLetter)
+  if (lang === 'ar' || lang === 'fa' || lang === 'he') return true
+  return [...text].some((ch) => isArabicLetter(ch) || isHebrewLetter(ch))
 }
 
 export function verticalScript(text: string): 'stack' | 'rotate' {
@@ -161,7 +150,13 @@ export interface CaptionLayout {
 }
 
 export function layoutCaption(box: CaptionBox, lines: CaptionLineInput[], style: CaptionLayoutStyle): CaptionLayout {
-  const visible = lines.map((line) => ({ ...line, text: line.text.trim() })).filter((line) => line.text)
+  const visible: CaptionLineInput[] = []
+  for (const line of lines) {
+    for (const part of line.text.split(/\r?\n/)) {
+      const text = part.trim()
+      if (text) visible.push({ ...line, text })
+    }
+  }
   if (!visible.length) return { placements: [], fits: true }
   const size = Math.max(1, style.fontSize)
   const leading = style.leading > 0 ? style.leading : 1

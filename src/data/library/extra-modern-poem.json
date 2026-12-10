@@ -1,0 +1,463 @@
+[
+  {
+    "id": "mp-001",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "轻轻的我走了，\n正如我轻轻的来；",
+    "translations": {
+      "zh": "我轻轻地离开，就像我轻轻地来时一样；",
+      "en": "I left softly, just as I came softly;"
+    },
+    "author": "徐志摩 (Xu Zhimo)",
+    "source": "再别康桥",
+    "year": 1928,
+    "tags": [
+      "journey",
+      "home"
+    ]
+  },
+  {
+    "id": "mp-002",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "我挥一挥衣袖，\n不带走一片云彩。",
+    "translations": {
+      "zh": "我挥一挥衣袖，不带走一片云彩。",
+      "en": "I wave my sleeve, taking away not even a wisp of cloud."
+    },
+    "author": "徐志摩 (Xu Zhimo)",
+    "source": "再别康桥",
+    "year": 1928,
+    "tags": [
+      "journey",
+      "time"
+    ]
+  },
+  {
+    "id": "mp-003",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "我是天空里的一片云，\n偶尔投影在你的波心——",
+    "translations": {
+      "zh": "我像天空中的一片云，偶尔倒映在你的心湖里——",
+      "en": "I am a cloud in the sky, occasionally reflected in your heart's waves—"
+    },
+    "author": "徐志摩 (Xu Zhimo)",
+    "source": "偶然",
+    "year": 1926,
+    "tags": [
+      "love",
+      "sky"
+    ]
+  },
+  {
+    "id": "mp-004",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "最是那一低头的温柔，\n像一朵水莲花不胜凉风的娇羞。",
+    "translations": {
+      "zh": "最动人的是你低头的温柔，像一朵水莲花经不起凉风的娇羞。",
+      "en": "Most tender is that lowering of your head, like a water lily too shy for the cool breeze."
+    },
+    "author": "徐志摩 (Xu Zhimo)",
+    "source": "沙扬娜拉",
+    "year": 1924,
+    "tags": [
+      "love",
+      "spring"
+    ]
+  },
+  {
+    "id": "mp-005",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "撑着油纸伞，独自\n彷徨在悠长、悠长\n又寂寥的雨巷",
+    "translations": {
+      "zh": "撑着油纸伞，独自在悠长又寂寞的雨巷里徘徊",
+      "en": "Holding an oil-paper umbrella, wandering alone in the long, long, lonely rainy alley"
+    },
+    "author": "戴望舒 (Dai Wangshu)",
+    "source": "雨巷",
+    "year": 1927,
+    "tags": [
+      "rain",
+      "city",
+      "night"
+    ]
+  },
+  {
+    "id": "mp-006",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "我用残损的手掌，\n摸索这广大的土地：",
+    "translations": {
+      "zh": "我用残损的手掌，摸索这广大的土地：",
+      "en": "With my maimed hand, I grope over this vast land:"
+    },
+    "author": "戴望舒 (Dai Wangshu)",
+    "source": "我用残损的手掌",
+    "year": 1942,
+    "tags": [
+      "home",
+      "land"
+    ]
+  },
+  {
+    "id": "mp-008",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "横眉冷对千夫指，\n俯首甘为孺子牛。",
+    "translations": {
+      "zh": "面对千夫的指责毫不退缩，甘愿为孺子做牛。",
+      "en": "I face a thousand accusers with a cold brow, and gladly bow my head to serve the children."
+    },
+    "author": "鲁迅 (Lu Xun)",
+    "source": "自嘲",
+    "year": 1932,
+    "tags": [
+      "courage",
+      "time"
+    ]
+  },
+  {
+    "id": "mp-009",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "其实地上本没有路，走的人多了，也便成了路。",
+    "translations": {
+      "zh": "其实地上本来没有路，走的人多了，也就成了路。",
+      "en": "In fact there was no road on the ground; when many people walk, a road is made."
+    },
+    "author": "鲁迅 (Lu Xun)",
+    "source": "故乡",
+    "year": 1921,
+    "tags": [
+      "journey",
+      "home",
+      "time"
+    ]
+  },
+  {
+    "id": "mp-010",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "我的确时时解剖别人，然而更多的是更无情面地解剖我自己。",
+    "translations": {
+      "zh": "我确实时时解剖别人，但更多的是更无情地解剖我自己。",
+      "en": "I do dissect others at all times, but more often, and more mercilessly, I dissect myself."
+    },
+    "author": "鲁迅 (Lu Xun)",
+    "source": "写在《坟》后面",
+    "year": 1926,
+    "tags": [
+      "time",
+      "self"
+    ]
+  },
+  {
+    "id": "mp-011",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "我与父亲不相见已二年余了，我最不能忘记的是他的背影。",
+    "translations": {
+      "zh": "我和父亲已经两年多没见了，我最不能忘记的是他的背影。",
+      "en": "I have not seen my father for over two years; what I cannot forget most is his back."
+    },
+    "author": "朱自清 (Zhu Ziqing)",
+    "source": "背影",
+    "year": 1925,
+    "tags": [
+      "home",
+      "family",
+      "time"
+    ]
+  },
+  {
+    "id": "mp-012",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "这几天心里颇不宁静。",
+    "translations": {
+      "zh": "这几天心里很不平静。",
+      "en": "These past days my heart has been quite unsettled."
+    },
+    "author": "朱自清 (Zhu Ziqing)",
+    "source": "荷塘月色",
+    "year": 1927,
+    "tags": [
+      "night",
+      "moon",
+      "home"
+    ]
+  },
+  {
+    "id": "mp-013",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "燕子去了，有再来的时候；杨柳枯了，有再青的时候；桃花谢了，有再开的时候。",
+    "translations": {
+      "zh": "燕子去了，还有再来的时候；杨柳枯了，还有再青的时候；桃花谢了，还有再开的时候。",
+      "en": "Swallows go, but they return again; willows wither, but they green again; peach blossoms fall, but they bloom again."
+    },
+    "author": "朱自清 (Zhu Ziqing)",
+    "source": "匆匆",
+    "year": 1922,
+    "tags": [
+      "spring",
+      "time",
+      "nature"
+    ]
+  },
+  {
+    "id": "mp-014",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "我说你是人间的四月天；",
+    "translations": {
+      "zh": "我说你就是人间的四月天；",
+      "en": "I say you are the April day of the human world;"
+    },
+    "author": "林徽因 (Lin Huiyin)",
+    "source": "你是人间的四月天",
+    "year": 1934,
+    "tags": [
+      "spring",
+      "love"
+    ]
+  },
+  {
+    "id": "mp-015",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "你是一树一树的花开，是燕在梁间呢喃；",
+    "translations": {
+      "zh": "你像一树一树的花开放，像燕子在房梁间呢喃；",
+      "en": "You are blossoms blooming tree by tree, swallows murmuring between the beams;"
+    },
+    "author": "林徽因 (Lin Huiyin)",
+    "source": "你是人间的四月天",
+    "year": 1934,
+    "tags": [
+      "spring",
+      "love",
+      "home"
+    ]
+  },
+  {
+    "id": "mp-017",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "醉过才知酒浓，爱过才知情重——\n你不能做我的诗，正如我不能做你的梦。",
+    "translations": {
+      "zh": "醉过才知道酒浓，爱过才知道情重——你不能成为我的诗，正如我不能成为你的梦。",
+      "en": "Only drunk do I know wine is strong, only loved do I know love is deep—you cannot be my poem, just as I cannot be your dream."
+    },
+    "author": "胡适 (Hu Shi)",
+    "source": "梦与诗",
+    "year": 1920,
+    "tags": [
+      "love",
+      "night"
+    ]
+  },
+  {
+    "id": "mp-018",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "怕什么真理无穷，\n进一寸有进一寸的欢喜。",
+    "translations": {
+      "zh": "怕什么真理无穷无尽，前进一步就有一分欢喜。",
+      "en": "What fear of endless truth? Advance an inch, gain an inch of joy."
+    },
+    "author": "胡适 (Hu Shi)",
+    "source": "努力歌",
+    "year": 1919,
+    "tags": [
+      "journey",
+      "time",
+      "courage"
+    ]
+  },
+  {
+    "id": "mp-019",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "天上飘着些微云，\n地上吹着些微风。",
+    "translations": {
+      "zh": "天上飘着一点微云，地上吹着一点微风。",
+      "en": "In the sky drift a few wisps of cloud, on the ground blow a few wisps of wind."
+    },
+    "author": "刘半农 (Liu Bannong)",
+    "source": "教我如何不想她",
+    "year": 1920,
+    "tags": [
+      "love",
+      "spring",
+      "wind"
+    ]
+  },
+  {
+    "id": "mp-020",
+    "category": "modern-poem",
+    "lang": "zh",
+    "text": "面朝大海，春暖花开。",
+    "translations": {
+      "zh": "面朝大海，春天温暖花开。",
+      "en": "Facing the sea, spring is warm and flowers bloom."
+    },
+    "author": "海子 (Haizi)",
+    "source": "面朝大海，春暖花开",
+    "year": 1989,
+    "tags": [
+      "sea",
+      "spring",
+      "home"
+    ]
+  },
+  {
+    "id": "sj-021",
+    "category": "modern-poem",
+    "lang": "ko",
+    "text": "죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를",
+    "translations": {
+      "zh": "直到死去的那一天，仰望天空\n愿没有一丝羞愧",
+      "en": "Until the day I die, looking up at the sky,\nmay I have not a single trace of shame."
+    },
+    "author": "윤동주 (Yun Dong-ju)",
+    "source": "서시",
+    "year": 1941,
+    "tags": [
+      "sky",
+      "conscience",
+      "life"
+    ]
+  },
+  {
+    "id": "sj-022",
+    "category": "modern-poem",
+    "lang": "ko",
+    "text": "별 하나에 추억과\n별 하나에 사랑과",
+    "translations": {
+      "zh": "一颗星里有回忆\n一颗星里有爱情",
+      "en": "In one star, a memory;\nin one star, love."
+    },
+    "author": "윤동주 (Yun Dong-ju)",
+    "source": "별 헤는 밤",
+    "year": 1941,
+    "tags": [
+      "star",
+      "night",
+      "love",
+      "memory"
+    ]
+  },
+  {
+    "id": "sj-023",
+    "category": "modern-poem",
+    "lang": "ko",
+    "text": "나 보기가 역겨워\n가실 때에는\n말없이 고이 보내 드리우리다",
+    "translations": {
+      "zh": "你看我厌烦了\n要离去时\n我会默默地好好送你",
+      "en": "When you grow weary of seeing me\nand are about to leave,\nI will quietly, gently send you off."
+    },
+    "author": "김소월 (Kim Sowol)",
+    "source": "진달래꽃",
+    "year": 1922,
+    "tags": [
+      "love",
+      "farewell",
+      "sorrow"
+    ]
+  },
+  {
+    "id": "sj-024",
+    "category": "modern-poem",
+    "lang": "ko",
+    "text": "엄마야 누나야 강변 살자\n뜰에는 반짝이는 금모래빛\n뒷문 밖에는 갈잎의 노래",
+    "translations": {
+      "zh": "妈妈呀，姐姐呀，我们住在江边吧\n庭院里闪烁着金色的沙光\n后门外有枯叶的歌声",
+      "en": "Mother, sister, let us live by the river.\nIn the yard, glittering golden sand;\noutside the back gate, the song of fallen leaves."
+    },
+    "author": "김소월 (Kim Sowol)",
+    "source": "엄마야 누나야",
+    "year": 1922,
+    "tags": [
+      "home",
+      "river",
+      "family"
+    ]
+  },
+  {
+    "id": "sj-025",
+    "category": "modern-poem",
+    "lang": "ko",
+    "text": "님은 갔습니다. 아아, 사랑하는 나의 님은 갔습니다.",
+    "translations": {
+      "zh": "你走了。啊，我亲爱的你走了。",
+      "en": "You have gone. Ah, my beloved, you have gone."
+    },
+    "author": "한용운 (Han Yong-un)",
+    "source": "님의 침묵",
+    "year": 1926,
+    "tags": [
+      "love",
+      "farewell",
+      "sorrow"
+    ]
+  },
+  {
+    "id": "sj-026",
+    "category": "modern-poem",
+    "lang": "ko",
+    "text": "넓은 벌 동쪽 끝으로\n옛이야기 지줄대는 실개천이 휘돌아 나가고",
+    "translations": {
+      "zh": "广阔原野的东端\n流淌着古老故事的小溪蜿蜒而去",
+      "en": "At the eastern edge of the broad plain,\na stream murmuring old tales winds away."
+    },
+    "author": "정지용 (Jeong Ji-yong)",
+    "source": "향수",
+    "year": 1927,
+    "tags": [
+      "river",
+      "home",
+      "memory",
+      "nature"
+    ]
+  },
+  {
+    "id": "sj-027",
+    "category": "modern-poem",
+    "lang": "ko",
+    "text": "내 고장 칠월은\n청포도가 익어 가는 시절",
+    "translations": {
+      "zh": "我的故乡七月\n是青葡萄渐渐成熟的时节",
+      "en": "In my hometown, July\nis the season when green grapes ripen."
+    },
+    "author": "이육사 (Yi Yuk-sa)",
+    "source": "청포도",
+    "year": 1939,
+    "tags": [
+      "home",
+      "summer",
+      "grapes"
+    ]
+  },
+  {
+    "id": "sj-028",
+    "category": "modern-poem",
+    "lang": "ko",
+    "text": "돌담에 속삭이는 햇발같이\n풀 아래 웃음 짓는 샘물같이",
+    "translations": {
+      "zh": "如同在石墙上低语的阳光\n如同在草下微笑的泉水",
+      "en": "Like sunlight whispering on a stone wall,\nlike spring water smiling beneath the grass."
+    },
+    "author": "김영랑 (Kim Yeong-nang)",
+    "source": "돌담에 속삭이는 햇발같이",
+    "year": 1930,
+    "tags": [
+      "nature",
+      "light",
+      "spring"
+    ]
+  }
+]

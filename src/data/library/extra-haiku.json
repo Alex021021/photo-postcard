@@ -1,0 +1,686 @@
+[
+  {
+    "id": "hk-001",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "古池や蛙飛び込む水の音",
+    "translations": {
+      "zh": "古池边，青蛙跳入，水声响起。",
+      "en": "An old pond — a frog jumps in, the sound of water."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "春の日",
+    "year": 1686,
+    "tags": [
+      "spring",
+      "pond",
+      "nature",
+      "water"
+    ]
+  },
+  {
+    "id": "hk-002",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "閑さや岩にしみ入る蝉の声",
+    "translations": {
+      "zh": "寂静啊，蝉声渗入岩石之中。",
+      "en": "Stillness — the cicada's voice sinks into the rock."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "奥の細道",
+    "year": 1689,
+    "tags": [
+      "summer",
+      "mountain",
+      "nature",
+      "quiet"
+    ]
+  },
+  {
+    "id": "hk-003",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "荒海や佐渡に横たう天の川",
+    "translations": {
+      "zh": "荒海之上，银河横贯佐渡岛。",
+      "en": "The rough sea — the Milky Way lies across Sado."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "奥の細道",
+    "year": 1689,
+    "tags": [
+      "sea",
+      "night",
+      "journey",
+      "autumn"
+    ]
+  },
+  {
+    "id": "hk-004",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "五月雨を集めて早し最上川",
+    "translations": {
+      "zh": "汇集五月雨水，最上川水流湍急。",
+      "en": "Gathering the May rains, the Mogami River runs swift."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "奥の細道",
+    "year": 1689,
+    "tags": [
+      "rain",
+      "river",
+      "journey",
+      "spring"
+    ]
+  },
+  {
+    "id": "hk-005",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "旅に病んで夢は枯野をかけ廻る",
+    "translations": {
+      "zh": "旅途染病，梦中奔驰于枯野之上。",
+      "en": "Sick on a journey, my dreams run over the withered field."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "笈日記",
+    "year": 1694,
+    "tags": [
+      "journey",
+      "winter",
+      "dream",
+      "home"
+    ]
+  },
+  {
+    "id": "hk-006",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "秋深き隣は何をする人ぞ",
+    "translations": {
+      "zh": "秋意深了，邻家的人在做些什么呢？",
+      "en": "Deep autumn — what is my neighbor doing?"
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "笈日記",
+    "year": 1694,
+    "tags": [
+      "autumn",
+      "home",
+      "night",
+      "city"
+    ]
+  },
+  {
+    "id": "hk-007",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "枯枝に烏のとまりけり秋の暮れ",
+    "translations": {
+      "zh": "枯枝之上乌鸦停栖，秋日暮色。",
+      "en": "On a bare branch a crow has settled — autumn evening."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "曠野",
+    "year": 1685,
+    "tags": [
+      "autumn",
+      "night",
+      "nature",
+      "time"
+    ]
+  },
+  {
+    "id": "hk-008",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "海くれて鴨の声ほのかに白し",
+    "translations": {
+      "zh": "海色昏暗，鸭声隐约泛白。",
+      "en": "The sea darkens — faintly white, the ducks' cries."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "野ざらし紀行",
+    "year": 1684,
+    "tags": [
+      "sea",
+      "winter",
+      "night",
+      "nature"
+    ]
+  },
+  {
+    "id": "hk-009",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "夏草や兵どもが夢の跡",
+    "translations": {
+      "zh": "夏草丛生，战士们的梦已成遗迹。",
+      "en": "Summer grasses — the traces of warriors' dreams."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "奥の細道",
+    "year": 1689,
+    "tags": [
+      "summer",
+      "journey",
+      "time",
+      "history"
+    ]
+  },
+  {
+    "id": "hk-010",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "塚も動け我が泣く声は秋の風",
+    "translations": {
+      "zh": "坟冢啊请动一动，我的哭声是秋风。",
+      "en": "Move, O mound — my weeping voice is the autumn wind."
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "奥の細道",
+    "year": 1689,
+    "tags": [
+      "autumn",
+      "journey",
+      "grief",
+      "wind"
+    ]
+  },
+  {
+    "id": "hk-011",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "菜の花や月は東に日は西に",
+    "translations": {
+      "zh": "油菜花开，月在东边，日在西边。",
+      "en": "Rapeseed flowers — the moon in the east, the sun in the west."
+    },
+    "author": "与謝蕪村 (Yosa Buson)",
+    "source": "蕪村句集",
+    "year": null,
+    "tags": [
+      "spring",
+      "moon",
+      "nature",
+      "evening"
+    ]
+  },
+  {
+    "id": "hk-012",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "春の海ひねもすのたりのたりかな",
+    "translations": {
+      "zh": "春天的海，整日懒洋洋地起伏。",
+      "en": "The spring sea — all day long, gently rolling."
+    },
+    "author": "与謝蕪村 (Yosa Buson)",
+    "source": "蕪村句集",
+    "year": null,
+    "tags": [
+      "spring",
+      "sea",
+      "nature",
+      "calm"
+    ]
+  },
+  {
+    "id": "hk-013",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "露の世は露の世ながらさりながら",
+    "translations": {
+      "zh": "露水之世，毕竟是露水之世，却又不舍离去。",
+      "en": "This dew-world is a dew-world, and yet — and yet."
+    },
+    "author": "小林一茶 (Kobayashi Issa)",
+    "source": "おらが春",
+    "year": 1820,
+    "tags": [
+      "nature",
+      "time",
+      "life",
+      "autumn"
+    ]
+  },
+  {
+    "id": "hk-014",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "我と来て遊べや親のない雀",
+    "translations": {
+      "zh": "来和我一起玩吧，没有父母的小麻雀。",
+      "en": "Come and play with me, little sparrow without parents."
+    },
+    "author": "小林一茶 (Kobayashi Issa)",
+    "source": "七番日記",
+    "year": null,
+    "tags": [
+      "friendship",
+      "spring",
+      "birds",
+      "kindness"
+    ]
+  },
+  {
+    "id": "hk-015",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "雪とけて村いっぱいの子どもかな",
+    "translations": {
+      "zh": "雪融化了，村子里满是孩子。",
+      "en": "The snow has melted — the village is full of children."
+    },
+    "author": "小林一茶 (Kobayashi Issa)",
+    "source": "七番日記",
+    "year": null,
+    "tags": [
+      "snow",
+      "spring",
+      "home",
+      "village"
+    ]
+  },
+  {
+    "id": "hk-016",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "朝顔に釣瓶とられて貰い水",
+    "translations": {
+      "zh": "朝颜缠住水桶，只好去讨水喝。",
+      "en": "The morning glory took my bucket — I beg water from others."
+    },
+    "author": "加賀千代女 (Kaga no Chiyo)",
+    "source": "千代尼句集",
+    "year": null,
+    "tags": [
+      "summer",
+      "home",
+      "nature",
+      "morning"
+    ]
+  },
+  {
+    "id": "hk-017",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "柿食えば鐘が鳴るなり法隆寺",
+    "translations": {
+      "zh": "吃着柿子，法隆寺的钟声响起。",
+      "en": "Eating a persimmon — the bell of Horyu-ji rings."
+    },
+    "author": "正岡子規 (Masaoka Shiki)",
+    "source": "法隆寺の茶店 (柿くへば)",
+    "year": 1895,
+    "tags": [
+      "autumn",
+      "temple",
+      "food",
+      "time"
+    ]
+  },
+  {
+    "id": "hk-018",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "糸瓜咲いて痰のつまりし仏かな",
+    "translations": {
+      "zh": "丝瓜花开了，痰堵住喉咙的佛啊。",
+      "en": "The loofah blooms — O Buddha with phlegm stuck in your throat."
+    },
+    "author": "正岡子規 (Masaoka Shiki)",
+    "source": "絶筆三句",
+    "year": 1902,
+    "tags": [
+      "summer",
+      "illness",
+      "life",
+      "humor"
+    ]
+  },
+  {
+    "id": "hk-019",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "山路来て何やらゆかしすみれ草",
+    "translations": {
+      "zh": "走在山路上，不知为何令人心动，紫罗兰草",
+      "en": "Coming along a mountain path, somehow endearing—violet grass"
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "野ざらし紀行",
+    "year": 1684,
+    "tags": [
+      "mountain",
+      "spring",
+      "nature"
+    ]
+  },
+  {
+    "id": "hk-020",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "行く春や鳥啼き魚の目は泪",
+    "translations": {
+      "zh": "春将逝去，鸟在啼叫，鱼儿的眼中含泪",
+      "en": "Spring is passing—birds cry, and tears are in the fishes' eyes"
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "奥の細道",
+    "year": 1689,
+    "tags": [
+      "spring",
+      "nature",
+      "time"
+    ]
+  },
+  {
+    "id": "hk-021",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "物言へば唇寒し秋の風",
+    "translations": {
+      "zh": "一开口，唇边便觉寒意，秋风",
+      "en": "When I speak, my lips feel cold—autumn wind"
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "座右之銘",
+    "year": null,
+    "tags": [
+      "autumn",
+      "wind",
+      "nature"
+    ]
+  },
+  {
+    "id": "hk-022",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "象潟や雨に西施がねぶの花",
+    "translations": {
+      "zh": "象潟啊，雨中西施花在沉睡",
+      "en": "Kisakata—sleeping in the rain, the Xishi flowers"
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "奥の細道",
+    "year": 1689,
+    "tags": [
+      "rain",
+      "nature",
+      "flower"
+    ]
+  },
+  {
+    "id": "hk-023",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "蛸壺やはかなき夢を夏の月",
+    "translations": {
+      "zh": "章鱼壶啊，夏夜的月亮里藏着虚幻的梦",
+      "en": "Octopus pot—fleeting dreams in the summer moon"
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "猿蓑",
+    "year": 1691,
+    "tags": [
+      "moon",
+      "summer",
+      "dream"
+    ]
+  },
+  {
+    "id": "hk-024",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "菊の香や奈良には古き仏たち",
+    "translations": {
+      "zh": "菊花香啊，奈良有古老的佛像",
+      "en": "Scent of chrysanthemums—ancient Buddhas in Nara"
+    },
+    "author": "松尾芭蕉 (Matsuo Basho)",
+    "source": "芭蕉句集",
+    "year": 1694,
+    "tags": [
+      "autumn",
+      "flower",
+      "history"
+    ]
+  },
+  {
+    "id": "hk-025",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "月天心貧しき町を通りけり",
+    "translations": {
+      "zh": "月到中天，我穿过贫穷的街镇",
+      "en": "The moon at its zenith—I pass through a poor town"
+    },
+    "author": "与謝蕪村 (Yosa Buson)",
+    "source": "蕪村句集",
+    "year": null,
+    "tags": [
+      "moon",
+      "night",
+      "city"
+    ]
+  },
+  {
+    "id": "hk-026",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "愁ひつつ岡にのぼれば花いばら",
+    "translations": {
+      "zh": "带着愁绪登上山冈，野蔷薇花开",
+      "en": "Full of sorrow, climbing the hill—wild rose blossoms"
+    },
+    "author": "与謝蕪村 (Yosa Buson)",
+    "source": "蕪村句集",
+    "year": null,
+    "tags": [
+      "sorrow",
+      "flower",
+      "nature"
+    ]
+  },
+  {
+    "id": "hk-027",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "牡丹散つてうちかさなりぬ二三片",
+    "translations": {
+      "zh": "牡丹花瓣散落，重叠在一起两三片",
+      "en": "Peonies scattered, overlapping—two or three petals"
+    },
+    "author": "与謝蕪村 (Yosa Buson)",
+    "source": "蕪村句集",
+    "year": null,
+    "tags": [
+      "flower",
+      "spring",
+      "nature"
+    ]
+  },
+  {
+    "id": "hk-028",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "五月雨や大河を前に家二軒",
+    "translations": {
+      "zh": "五月雨啊，大河之前有两户人家",
+      "en": "May rain—before the great river, two houses"
+    },
+    "author": "与謝蕪村 (Yosa Buson)",
+    "source": "蕪村句集",
+    "year": null,
+    "tags": [
+      "rain",
+      "river",
+      "home"
+    ]
+  },
+  {
+    "id": "hk-029",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "やせ蛙負けるな一茶これにあり",
+    "translations": {
+      "zh": "瘦青蛙，别输啊，一茶在这里",
+      "en": "Skinny frog, don't lose—Issa is here"
+    },
+    "author": "小林一茶 (Kobayashi Issa)",
+    "source": "七番日記",
+    "year": 1816,
+    "tags": [
+      "frog",
+      "encouragement",
+      "nature"
+    ]
+  },
+  {
+    "id": "hk-030",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "是がまあつひの栖か雪五尺",
+    "translations": {
+      "zh": "这就是最后的栖身之处吗，雪深五尺",
+      "en": "So this is my final dwelling—snow five feet deep"
+    },
+    "author": "小林一茶 (Kobayashi Issa)",
+    "source": "七番日記",
+    "year": 1819,
+    "tags": [
+      "snow",
+      "home",
+      "winter"
+    ]
+  },
+  {
+    "id": "hk-031",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "大根引き大根で道を教へけり",
+    "translations": {
+      "zh": "拔起萝卜，用萝卜指路",
+      "en": "Pulling up a radish, showing the way with the radish"
+    },
+    "author": "小林一茶 (Kobayashi Issa)",
+    "source": "一茶句集",
+    "year": null,
+    "tags": [
+      "radish",
+      "journey",
+      "nature"
+    ]
+  },
+  {
+    "id": "hk-032",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "蟻の道雲の峰より続きけり",
+    "translations": {
+      "zh": "蚂蚁的路，从云峰那边一直延续过来",
+      "en": "The ants' path continues from the cloud-capped peak"
+    },
+    "author": "小林一茶 (Kobayashi Issa)",
+    "source": "一茶句集",
+    "year": null,
+    "tags": [
+      "ants",
+      "mountain",
+      "nature"
+    ]
+  },
+  {
+    "id": "hk-033",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "鶏頭の十四五本もありぬべし",
+    "translations": {
+      "zh": "鸡冠花，大约有十四五株吧",
+      "en": "Cockscombs—there must be fourteen or fifteen of them"
+    },
+    "author": "正岡子規 (Masaoka Shiki)",
+    "source": "子規句集",
+    "year": 1900,
+    "tags": [
+      "flower",
+      "autumn",
+      "garden"
+    ]
+  },
+  {
+    "id": "hk-034",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "赤とんぼ筑波に雲もなかりけり",
+    "translations": {
+      "zh": "红蜻蜓，筑波山上空连一朵云也没有",
+      "en": "A red dragonfly—over Tsukuba, not a cloud in the sky"
+    },
+    "author": "正岡子規 (Masaoka Shiki)",
+    "source": "子規句集",
+    "year": null,
+    "tags": [
+      "dragonfly",
+      "mountain",
+      "autumn"
+    ]
+  },
+  {
+    "id": "hk-035",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "梅一輪一輪ほどの暖かさ",
+    "translations": {
+      "zh": "梅花一轮，带来一轮的暖意",
+      "en": "One plum blossom—warmth enough for one blossom"
+    },
+    "author": "服部嵐雪 (Hattori Ransetsu)",
+    "source": "嵐雪句集",
+    "year": null,
+    "tags": [
+      "plum",
+      "spring",
+      "warmth"
+    ]
+  },
+  {
+    "id": "hk-037",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "岩鼻やここにもひとり月の客",
+    "translations": {
+      "zh": "岩鼻啊，这里也有一个孤独的赏月客",
+      "en": "Rocky cape—here too, a lone guest of the moon"
+    },
+    "author": "向井去来 (Mukai Kyorai)",
+    "source": "猿蓑",
+    "year": 1691,
+    "tags": [
+      "moon",
+      "night",
+      "solitude"
+    ]
+  },
+  {
+    "id": "hk-038",
+    "category": "haiku",
+    "lang": "ja",
+    "text": "行水の捨てどころなし虫の声",
+    "translations": {
+      "zh": "沐浴的水无处可倒，听见虫鸣",
+      "en": "Nowhere to pour the bath water—sounds of insects"
+    },
+    "author": "上島鬼貫 (Uejima Onitsura)",
+    "source": "鬼貫句集",
+    "year": null,
+    "tags": [
+      "summer",
+      "insects",
+      "night"
+    ]
+  }
+]
