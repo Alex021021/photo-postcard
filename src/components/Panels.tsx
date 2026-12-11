@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { POEMS, filterLibrary, type LibraryCategory } from '../core/poems'
 import { PRESET_GROUPS, type PresetGroupId } from '../core/presets'
 import { langLabel, LANG_INFO } from '../core/langInfo'
+import { POSTCARD_SWATCHES, normalizeHex, type Swatch } from '../core/palette'
 import { ADJUSTMENT_KEYS, ADJUSTMENT_RANGES, type BorderSide, type PoemLang, type Writing } from '../core/types'
 import { PresetThumb } from './PresetThumb'
 import { useEditor } from '../editor'
@@ -10,7 +11,6 @@ import type { TranslateOrigin } from '../core/translate'
 import { FONT_CHOICES } from '../fonts'
 import { formatSlider, SliderField } from './SliderField'
 
-const SWATCHES = ['#ffffff', '#f6f1e7', '#241c17', '#a67c52', '#a33b32', '#243044']
 const SIDES: BorderSide[] = ['top', 'right', 'bottom', 'left']
 const GROUP_LABEL = {
   classic: 'groupClassic',
@@ -275,7 +275,8 @@ export function Panels() {
             </label>
           ))}
         </div>
-        <ColorRow label={c.borderColor} value={editor.borderColor} onChange={editor.setBorderColor} />
+        <ColorRow kind="inner" label={c.borderColor} value={editor.borderColor} ui={editor.lang} onChange={editor.setBorderColor} />
+        {editor.inkAdjusted ? <p className="hint">{c.inkAdjusted}</p> : null}
         <p className="hint">{c.outerHint}</p>
         <SliderField
           label={c.outerWidth}
@@ -285,7 +286,7 @@ export function Panels() {
           display={`${editor.outerBorders.top} px`}
           onChange={editor.setOuterWidth}
         />
-        <ColorRow label={c.outerColor} value={editor.outerColor} onChange={editor.setOuterColor} />
+        <ColorRow kind="outer" label={c.outerColor} value={editor.outerColor} ui={editor.lang} onChange={editor.setOuterColor} />
       </section>
 
       <section className="card" data-testid="writing-section">
@@ -308,6 +309,48 @@ export function Panels() {
       <section className="card">
         <h2>{c.wordsTitle}</h2>
         <p className="hint">{c.wordsBody}</p>
+        <div className="button-row">
+          <button
+            type="button"
+            data-testid="write-own"
+            className={editor.customCaption ? 'chip active' : 'chip'}
+            onClick={editor.startCustomCaption}
+          >
+            {c.writeOwn}
+          </button>
+        </div>
+        {editor.customCaption ? (
+          <div data-testid="custom-caption">
+            <p className="hint">{c.writeOwnBody}</p>
+            <label className="field">
+              <span>{langLabel(editor.customLang, editor.lang)}</span>
+              <textarea
+                data-testid="custom-caption-input"
+                rows={3}
+                value={editor.texts[editor.customLang] ?? ''}
+                placeholder={c.writeOwn}
+                onChange={(event) => editor.setText(editor.customLang, event.target.value)}
+                onBlur={() => editor.rememberCustomCaption()}
+              />
+            </label>
+            {editor.recentCaptions.length > 0 ? (
+              <div className="recent-captions" data-testid="recent-captions">
+                <p className="hint">{c.recentCaptions}</p>
+                {editor.recentCaptions.map((item) => (
+                  <button
+                    key={`${item.lang}:${item.text}`}
+                    type="button"
+                    className="poem-item"
+                    data-testid="recent-caption"
+                    onClick={() => editor.useRecentCaption(item)}
+                  >
+                    <strong className="poem-original">{item.text}</strong>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
         <div className="group-tabs" data-testid="category-filters">
           {libraryCategories().map((item) => (
             <button
@@ -398,7 +441,7 @@ export function Panels() {
           {c.literary}
         </label>
         <p className="hint">{editor.apiKey.trim() ? c.literaryHint : c.literaryNeedsKey}</p>
-        {editor.langs.map((lang) => (
+        {editor.langs.filter((lang) => !(editor.customCaption && lang === editor.customLang)).map((lang) => (
           <div key={lang} className="caption-line" data-testid={`caption-${lang}`}>
             <label className="check">
               <input
@@ -453,7 +496,7 @@ export function Panels() {
             </button>
           ))}
         </div>
-        <ColorRow label={c.textColor} value={editor.textColor} onChange={editor.setTextColor} />
+        <ColorRow kind="text" label={c.textColor} value={editor.textColor} ui={editor.lang} onChange={editor.setTextColor} />
         <label className="check">
           <input type="checkbox" checked={editor.showAuthor} onChange={(event) => editor.setShowAuthor(event.target.checked)} />
           {c.showAuthor}
@@ -516,27 +559,46 @@ function categoryName(category: string | undefined, c: Copy): string {
   return category
 }
 
-function ColorRow({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+function ColorRow({
+  kind,
+  label,
+  value,
+  ui,
+  onChange,
+}: {
+  kind: 'inner' | 'outer' | 'text'
+  label: string
+  value: string
+  ui: 'zh' | 'en'
+  onChange: (value: string) => void
+}) {
+  const current = normalizeHex(value)
   return (
-    <div className="color-row">
+    <div className="color-row" data-testid={`colors-${kind}`}>
       <label className="field grow">
         <span>{label}</span>
-        <input type="color" value={safeColor(value)} onChange={(event) => onChange(event.target.value)} />
+        <input data-testid={`picker-${kind}`} type="color" value={safeColor(value)} onChange={(event) => onChange(event.target.value)} />
       </label>
       <div className="swatches">
-        {SWATCHES.map((swatch) => (
+        {POSTCARD_SWATCHES.map((swatch) => (
           <button
-            key={swatch}
+            key={swatch.id}
             type="button"
-            className="dot"
-            style={{ background: swatch }}
-            aria-label={swatch}
-            onClick={() => onChange(swatch)}
+            data-testid={`swatch-${kind}-${swatch.id}`}
+            className={current === swatch.hex ? 'dot active' : 'dot'}
+            style={{ background: swatch.hex }}
+            aria-label={swatchLabel(swatch, ui)}
+            aria-pressed={current === swatch.hex}
+            onClick={() => onChange(swatch.hex)}
           />
         ))}
       </div>
     </div>
   )
+}
+
+function swatchLabel(swatch: Swatch, ui: 'zh' | 'en'): string {
+  return ui === 'zh' ? swatch.zh : swatch.en
 }
 
 function safeColor(value: string): string {
