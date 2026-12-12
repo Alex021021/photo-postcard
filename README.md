@@ -72,9 +72,9 @@ Then open [http://127.0.0.1:5173](http://127.0.0.1:5173). Drop in a JPEG or PNG,
 - **影调预设**：分三组。经典（原片、柔光清晨、黄金时刻、胶片、冷调电影、日系清透、黑白），电影感（王家卫、韦斯·安德森、橙青、矩阵绿、艾米莉、是枝裕和、张艺谋红），杂志与获奖（波特拉、维尔维亚、国家地理、马格南、风光）。这些是滑块参数做出的近似，不是电影或杂志的原片，仓库里也不放那些图片。缩略图用自带的示例照片现算。喜欢某一幕，把截图当作参考图上传即可。
 - **参照样片**：上传一张喜欢的照片，用 Lab 色彩统计（Reinhard）或直方图匹配把它的颜色迁过来，强度可调。迁移之后滑块仍然有效。
 - **肤色柔化**：可选。只模糊检测到的肤色，并尽量保住轮廓。没有人脸时几乎看不出变化。
-- **双层边框**：内框四边各自调像素，文字写在内框里。外面再加一圈外框，宽度统一，颜色可以选（白、米、黑、牛皮纸色、深红、海军蓝，或自己用取色器）。
+- **双层边框**：内框四边各自调像素，文字写在内框里。外面再加一圈外框，宽度统一。内框、外框和字色各有二十多种明信片常用色（象牙、奶油、牛皮、炭黑、海军蓝、酒红、森绿、橄榄、鼠尾草、灰玫瑰、赤陶、芥末、薰衣草、石板蓝、棕褐等），也可以用取色器选任意颜色。字色如果和内框太接近，会自动改成深色或浅色，保证能读。
 - **排字方向**：横排或竖排的开关在「题字」那一栏的前面。竖排时中文和日文自上而下、列从右到左，标点用竖排字形。传统蒙古文本身就是竖写，列从左到右。英文、藏文、阿拉伯文、泰文等整行旋转。选了某种文字才加载对应字体。
-- **题字**：横排或竖排。竖排时中文和日文自上而下、列从右到左，标点用竖排字形；英文、法文和韩文改成整行旋转。可以调字体（宋体、黑体、行书）、字号、颜色、行距和对齐。选竖排且还没手动改过边框时，靠右的白边会自动加宽。
+- **题字**：可以从诗库选，也可以点「自己写」自己打字或粘贴。自己写的句子同样能翻译、横排或竖排、放在任意一边，并调整字体。最近写过的句子记在这台浏览器里。竖排时中文和日文自上而下、列从右到左，标点用竖排字形；英文、法文和韩文改成整行旋转。可以调字体（宋体、黑体、行书）、字号、颜色、行距和对齐。选竖排且还没手动改过边框时，靠右的白边会自动加宽。
 - **文字库**：条目放在 `src/data/library/*.json`。每条有 id、category、lang、text、translations（至少中文和英文）、author、source、year、tags。时调里的换行会按行排。没有年份的条目不显示年份。类别有古诗、新诗、俳句、时调、西诗、谚语、行旅、电影、歌词。语言还可以选拉丁语、梵语、土耳其语、波斯语、斯瓦希里语、爱尔兰语、希腊语、希伯来语。AI 只翻译勾选的语言。
 - **一键翻译**：在题字里点「翻译」，把当前这句译成已勾选的其他语言。每条译文可以改，取消勾选就不再印到明信片上。顺序是：诗库里已有的译文优先；没有的走免密钥的 [MyMemory](https://mymemory.translated.net/doc/spec.php)（`api.mymemory.translated.net`，匿名大约每天 5000 字符，按 IP 计）；设置里保存了 OpenRouter 密钥并勾选「文学翻译」时，改用免费模型，失败再退回 MyMemory。译文缓存在这台浏览器的 localStorage。传统蒙古文先译成西里尔蒙古语，再用 [gege-converter](https://github.com/gege-mn/gege-converter)（MIT）转成传统蒙古文，这是词典转写，请核对。某个语言译不出来时那一栏会标明，其他语言照常留下。照片不会因为翻译被上传。
 - **字体**：打包了 Noto Serif SC、Noto Serif JP、Noto Sans KR、Noto Sans SC、Noto Serif 和马善政楷书，中日韩都能画。
@@ -105,7 +105,9 @@ An OpenRouter key is optional and stays in this browser. Free models still requi
 
 Presets are grouped: Classic, Film looks (inspired by Wong Kar-wai, Wes Anderson, an orange-and-teal grade, The Matrix, Amélie, Kore-eda, and Zhang Yimou), and Magazine & awards (Portra, Velvia, National Geographic, Magnum, landscape). They are slider grades, not film stills or magazine photos, and the repo does not ship those pictures. Thumbnails are rendered from the bundled sample. Upload your own screenshot of a scene as the reference photo.
 
-The postcard has two borders. The inner border is still sized per side and holds the words. The outer border has one width and its own color (white, cream, black, kraft, deep red, navy, or a picked color).
+The postcard has two borders. The inner border is still sized per side and holds the words. The outer border has one width and its own color. The inner border, the outer border, and the type each offer the same set of more than twenty postcard colors (ivory, cream, kraft, charcoal, navy, burgundy, forest, olive, sage, dusty rose, terracotta, mustard, lavender, slate blue, sepia, and others), plus a color picker for any other color. If the type is too close to the inner border, it switches to a dark or light ink so it stays readable.
+
+**Write my own** sits above the library. A typed or pasted line can be translated, set horizontally or vertically, and placed on any side, with the same fonts as a library line. Recent custom lines stay in this browser.
 
 The horizontal / vertical control sits above the caption section. Vertical Chinese and Japanese run top to bottom in right-to-left columns. Traditional Mongolian stays in its own vertical writing, columns left to right. Arabic and the other new scripts rotate as a line in vertical mode, and Arabic stays right to left when horizontal. Fonts for Tibetan, Mongolian, Arabic, Thai, Devanagari, Cyrillic, and Vietnamese load only after that language is selected.
 

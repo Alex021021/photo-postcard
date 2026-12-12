@@ -19,6 +19,15 @@ import { widenForVertical } from './core/captionLayout'
 import { IDENTITY_ADJUSTMENTS, type Adjustments, type Align, type BorderSide, type Borders, type PoemLang, type Raster, type StyleMethod, type Writing } from './core/types'
 import { matchingPreset, presetById } from './core/presets'
 import { equalizeBorders, normalizeBorders } from './core/postcard'
+import {
+  CUSTOM_CAPTION_KEY,
+  parseCustomCaptions,
+  preferredCustomLang,
+  rememberCaption,
+  serializeCustomCaptions,
+  type CustomCaption,
+} from './core/customCaption'
+import { ensureLegible, normalizeHex } from './core/palette'
 import { emptyLines, linesOfPoem, matchPoemLine, normalizePoemKey, poemById, POEMS } from './core/poems'
 import {
   browserTranslationCache,
@@ -60,8 +69,12 @@ export interface EditorApi {
   borderColor: string
   outerBorders: Borders
   outerColor: string
+  inkAdjusted: boolean
   texts: Record<PoemLang, string>
   poemId: string | null
+  customCaption: boolean
+  customLang: PoemLang
+  recentCaptions: CustomCaption[]
   langs: PoemLang[]
   fontId: FontId
   fontSize: number
@@ -108,6 +121,9 @@ export interface EditorApi {
   setBorderColor: (value: string) => void
   setOuterWidth: (value: number) => void
   setOuterColor: (value: string) => void
+  startCustomCaption: () => void
+  rememberCustomCaption: () => void
+  useRecentCaption: (caption: CustomCaption) => void
   setText: (lang: PoemLang, value: string) => void
   selectPoem: (id: string) => void
   toggleLang: (lang: PoemLang) => void
@@ -196,15 +212,24 @@ export function EditorProvider({ children }: { children: ReactNode }) {
   const [beautyAmount, setBeautyAmount] = useState(35)
   const [borders, setBorders] = useState<Borders>({ top: 72, right: 72, bottom: 200, left: 72 })
   const [linked, setLinkedState] = useState(false)
-  const [borderColor, setBorderColor] = useState('#ffffff')
+  const [borderColor, setBorderColorState] = useState('#ffffff')
   const [outerWidth, setOuterWidth] = useState(48)
   const [outerColor, setOuterColor] = useState('#a67c52')
+  const [inkAdjusted, setInkAdjusted] = useState(false)
+  const [customCaption, setCustomCaption] = useState(false)
+  const [recentCaptions, setRecentCaptions] = useState<CustomCaption[]>(() => {
+    try {
+      return parseCustomCaptions(localStorage.getItem(CUSTOM_CAPTION_KEY))
+    } catch {
+      return []
+    }
+  })
   const [texts, setTexts] = useState<Record<PoemLang, string>>({ ...linesOfPoem(START_POEM) })
   const [poemId, setPoemId] = useState<string | null>(START_POEM.id)
   const [langs, setLangs] = useState<PoemLang[]>(['zh', 'en'])
   const [fontId, setFontId] = useState<FontId>('serif')
   const [fontSize, setFontSizeState] = useState(64)
-  const [textColor, setTextColor] = useState('#241c17')
+  const [textColor, setTextColorState] = useState('#241c17')
   const [side, setSide] = useState<BorderSide>('bottom')
   const [align, setAlign] = useState<Align>('center')
   const [writing, setWritingState] = useState<Writing>('horizontal')
@@ -349,6 +374,67 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     if (value) setBorders((prev) => equalizeBorders(prev.top))
   }
 
+  function setBorderColor(value: string) {
+    setBorderColorState(value)
+    const next = ensureLegible(value, textColor)
+    setInkAdjusted(next.toLowerCase() !== textColor.toLowerCase())
+    setTextColorState(next)
+  }
+
+  function setTextColor(value: string) {
+    const next = ensureLegible(borderColor, value)
+    setTextColorState(next)
+    setInkAdjusted(next !== normalizeHex(value))
+  }
+
+  const customLang = preferredCustomLang(langs, lang)
+
+  function storeRecent(list: CustomCaption[]) {
+    setRecentCaptions(list)
+    try {
+      localStorage.setItem(CUSTOM_CAPTION_KEY, serializeCustomCaptions(list))
+    } catch {
+      // The phone is out of room. The line still stays on the card.
+    }
+  }
+
+  function rememberCustomCaption() {
+    const text = texts[customLang] ?? ''
+    storeRecent(rememberCaption(recentCaptions, { text, lang: customLang }))
+  }
+
+  function startCustomCaption() {
+    const poem = poemId ? poemById(poemId) : null
+    const libraryLang = poem?.lang && texts[poem.lang as PoemLang] !== undefined ? (poem.lang as PoemLang) : 'zh'
+    const stillLibrary = Boolean(
+      poem &&
+        normalizePoemKey(texts[libraryLang] || '') &&
+        normalizePoemKey(texts[libraryLang] || '') === normalizePoemKey(poem.lines[libraryLang] || ''),
+    )
+    setCustomCaption(true)
+    setPoemId(null)
+    setOrigins({})
+    setTranslateMessage('')
+    setShowAuthor(false)
+    if (stillLibrary) setTexts(emptyLines())
+    if (langs.length === 0) setLangs([lang === 'en' ? 'en' : 'zh'])
+  }
+
+  function useRecentCaption(caption: CustomCaption) {
+    setCustomCaption(true)
+    setPoemId(null)
+    setOrigins({})
+    setTranslateMessage('')
+    setShowAuthor(false)
+    setTexts(() => {
+      const next = emptyLines()
+      next[caption.lang] = caption.text
+      return next
+    })
+    setLangs((prev) => (prev.includes(caption.lang) ? prev : [caption.lang, ...prev]))
+    storeRecent(rememberCaption(recentCaptions, caption))
+  }
+
   function setText(language: PoemLang, value: string) {
     setTexts((prev) => ({ ...prev, [language]: value }))
     setOrigins((prev) => {
@@ -359,7 +445,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     })
     if (language === 'zh') {
       const match = matchPoemLine(value)
-      setPoemId(match && normalizePoemKey(match.lines.zh) === normalizePoemKey(value) ? match.id : null)
+      const matched = Boolean(match && normalizePoemKey(match.lines.zh) === normalizePoemKey(value))
+      setPoemId(matched && match ? match.id : null)
+      if (matched) setCustomCaption(false)
     }
   }
 
@@ -367,6 +455,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     const poem = poemById(id)
     if (!poem) return
     setPoemId(poem.id)
+    setCustomCaption(false)
     setTexts(linesOfPoem(poem))
     setOrigins({})
     setTranslateMessage('')
@@ -399,6 +488,7 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 
   async function translateSelected() {
     const text = copy[langRef.current]
+    if (customCaption) rememberCustomCaption()
     const poem = poemId ? poemById(poemId) ?? null : null
     const source = captionSource(texts, langs, poem)
     if (!source) {
@@ -656,8 +746,12 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     borderColor,
     outerBorders: equalizeBorders(outerWidth),
     outerColor,
+    inkAdjusted,
     texts,
     poemId,
+    customCaption,
+    customLang,
+    recentCaptions,
     langs,
     fontId,
     fontSize,
@@ -707,6 +801,9 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     setBorderColor,
     setOuterWidth,
     setOuterColor,
+    startCustomCaption,
+    rememberCustomCaption,
+    useRecentCaption,
     setText,
     selectPoem,
     toggleLang,
